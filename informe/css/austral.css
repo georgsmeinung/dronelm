@@ -173,12 +173,30 @@
       content: none;
     }
 
-    /* Número solo, centrado, en Inter, tamaño menor al cuerpo */
-    @bottom-center {
-      content: counter(page);
+    /* Encabezado: título de la tesis, centrado */
+    @top-center {
+      content: "Navegación Autónoma de Drones en Entornos Urbanos Simulados con Visión Monocular";
       font-family: "Inter", sans-serif;
       font-size: 8.5pt;
       color: #666;
+    }
+
+    /* Pie: leyenda y número de página, centrado, en Inter, tamaño menor al cuerpo */
+    @bottom-center {
+      content: "Tesis para MEDGC - 2026, Jorge Nicolau - " counter(page);
+      font-family: "Inter", sans-serif;
+      font-size: 8.5pt;
+      color: #666;
+    }
+  }
+
+  /* Carátula (primera página): sin encabezado ni pie */
+  @page :first {
+    @top-center {
+      content: none;
+    }
+    @bottom-center {
+      content: none;
     }
   }
 
