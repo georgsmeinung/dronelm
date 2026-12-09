@@ -179,5 +179,3 @@ El análisis de los seis lotes se reproduce con `airsim-loop/experiments/analyze
 ## 📄 Licencia
 
 Este proyecto está bajo la [Licencia MIT](LICENSE.md).
-
-"Under Construction" Image by <a href="https://pixabay.com/users/josethestoryteller-5100055/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=2408061">Jose R. Cabello</a> from <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=2408061">Pixabay</a>
