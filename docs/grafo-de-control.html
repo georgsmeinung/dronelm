@@ -9,44 +9,34 @@
   <title>Grafo de Control Táctico — Navegación Autónoma de Drones con SLM/VLM</title>
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="js/theme-init.js"></script>
 </head>
 
 <body>
-  <div class="container">
-    <!-- Sidebar Navigation -->
-    <aside id="sidebar">
-      <div class="university-logo-container">
-        <img class="university-logo"
-          src="https://www.austral.edu.ar/wp-content/uploads/2022/10/facultades-horizontales-03.png"
-          alt="Universidad Austral - Facultad de Ingeniería" />
-      </div>
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-brand" href="index.html"><img src="favicon.svg" alt="" width="20" height="20" /><span>dronelm</span></a>
+      <nav class="nav-links" aria-label="Sitio">
+        <a href="index.html">Resumen</a>
+        <a href="grafo-de-control.html" aria-current="page">Grafo de control</a>
+        <a href="explorador.html">Explorador 3D</a>
+        <a href="informe/00-COVER.html">Informe</a>
+        <a class="out" href="https://github.com/georgsmeinung/dronelm" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar modo claro u oscuro">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+      </button>
+    </div>
+  </header>
 
-      <div class="thesis-meta">
-        <h4>Tesis de Maestría</h4>
-        <div class="thesis-meta-item">
-          <span class="meta-label">Alumno</span>
-          <span class="meta-value"><a href="https://www.linkedin.com/in/jorgenicolau/" target="_blank">Jorge E.
-              Nicolau</a></span>
-        </div>
-        <div class="thesis-meta-item">
-          <span class="meta-label">Directores</span>
-          <span class="meta-value">
-            <a href="https://www.linkedin.com/in/rodrigodelrosso/" target="_blank">Rodrigo Del Rosso</a><br />
-            <a href="https://www.linkedin.com/in/ezequiel-nuske-15137862/" target="_blank">Ezequiel Nuske</a>
-          </span>
-        </div>
-        <div class="thesis-meta-item">
-          <span class="meta-label">Documento</span>
-          <span class="meta-value">Referencia técnica<br />Estado al 2026-10-27</span>
-        </div>
-      </div>
-
-      <nav>
-        <h5>Contenido</h5>
+  <nav class="subnav" aria-label="Contenido">
+    <div class="wrap">
+      <h5>Contenido</h5>
         <ul>
           <li><a href="#panorama" class="active">1 · Panorama</a></li>
           <li><a href="#topologia">2 · Topología</a></li>
@@ -61,14 +51,14 @@
           <li><a href="#invariantes">11 · Invariantes</a></li>
           <li><a href="#limitaciones">12 · Limitaciones</a></li>
         </ul>
-        <a class="nav-page" href="explorador.html">Explorador interactivo (3D)</a>
-        <a class="nav-page" href="index.html">Volver al resumen del proyecto</a>
-      </nav>
-    </aside>
+    </div>
+  </nav>
 
-    <!-- Main Content Area -->
-    <main>
-      <header>
+  <main>
+    <header class="hero">
+      <div class="wrap">
+        <img class="university-logo" src="https://www.austral.edu.ar/wp-content/uploads/2022/10/facultades-horizontales-03.png"
+          alt="Universidad Austral - Facultad de Ingeniería" />
         <p class="eyebrow">airsim-loop · lazo táctico · 2026-10-27</p>
         <h1>Configuración del grafo de control</h1>
         <p class="lead-subtitle">
@@ -95,7 +85,19 @@
             href="https://github.com/georgsmeinung/dronelm/tree/main/airsim-loop">Módulo: airsim-loop</a>
           <span class="badge-pill badge-teal">LangGraph · Depth Anything V2 · LFM2.5-VL-1.6B (plan de ruta) · Cosys-AirSim · UE 5.5</span>
         </div>
-      </header>
+      </div>
+    </header>
+
+    <div class="thesis-meta">
+      <div class="wrap">
+        <h4>Tesis de Maestría</h4>
+        <dl class="facts">
+          <div><dt>Alumno</dt><dd><a href="https://www.linkedin.com/in/jorgenicolau/" target="_blank">Jorge E. Nicolau</a></dd></div>
+          <div><dt>Directores</dt><dd><a href="https://www.linkedin.com/in/rodrigodelrosso/" target="_blank">Rodrigo Del Rosso</a><br /> <a href="https://www.linkedin.com/in/ezequiel-nuske-15137862/" target="_blank">Ezequiel Nuske</a></dd></div>
+          <div><dt>Documento</dt><dd>Referencia técnica<br />Estado al 2026-10-27</dd></div>
+        </dl>
+      </div>
+    </div>
 
       <!-- 1 -->
       <section id="panorama">
@@ -144,7 +146,7 @@
 
         <figure>
           <div class="fig-scroll">
-            <svg viewBox="0 0 1040 430" role="img"
+            <svg viewBox="0 0 1040 456" role="img"
               aria-label="Topología del grafo: capture alimenta un router de degradación que deriva a hover de seguridad o a percepción; percepción alimenta navigate, que contiene el lazo rápido y consulta de forma asíncrona a la capa estratégica del VLM; navigate alimenta motor y motor termina el ciclo. Las sub-metas del VLM vuelven al WaypointTracker del lazo externo.">
               <defs>
                 <marker id="ar" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
@@ -158,82 +160,83 @@
                 </marker>
               </defs>
 
+              <!-- aristas primero: los nodos quedan por encima -->
+              <line class="dg-edge" data-edge="capture>degraded_router" x1="128" y1="202" x2="158" y2="202" marker-end="url(#ar)" />
+              <line class="dg-edge" data-edge="degraded_router>perception" x1="312" y1="202" x2="344" y2="202" marker-end="url(#ar)" />
+              <text class="dg-lab" x="328" y="193" text-anchor="middle">ok</text>
+              <line class="dg-edge" data-edge="perception>navigate" x1="488" y1="202" x2="520" y2="202" marker-end="url(#ar)" />
+              <line class="dg-edge" data-edge="navigate>motor" x1="740" y1="202" x2="772" y2="202" marker-end="url(#ar)" />
+              <line class="dg-edge" data-edge="motor>END" x1="936" y1="202" x2="962" y2="202" marker-end="url(#ar)" />
+
+              <path class="dg-edge" data-edge="degraded_router>degraded_hover" d="M238 176 V50 H344" marker-end="url(#ar)" />
+              <text class="dg-lab" x="248" y="122">degradado</text>
+              <path class="dg-edge" data-edge="degraded_hover>motor" d="M548 50 H856 V170" marker-end="url(#ar)" />
+
               <!-- lazo rapido (cada nodo es seleccionable; el panel de abajo marca el camino de un estado) -->
               <g class="dg-node" data-node="capture" tabindex="0" role="button" aria-label="Nodo capture">
-                <rect class="dg-box" x="20" y="148" width="104" height="44" rx="3" />
-                <text class="dg-name" x="72" y="175" text-anchor="middle">capture</text>
+                <rect class="dg-box" x="16" y="176" width="112" height="52" rx="10" />
+                <text class="dg-name" x="72" y="207" text-anchor="middle">capture</text>
               </g>
 
               <g class="dg-node" data-node="degraded_router" tabindex="0" role="button" aria-label="Arista condicional degraded_router">
-                <rect class="dg-router" x="150" y="148" width="124" height="44" rx="3" />
-                <text class="dg-name" x="212" y="168" text-anchor="middle">degraded</text>
-                <text class="dg-name" x="212" y="183" text-anchor="middle">_router</text>
+                <rect class="dg-router" x="162" y="176" width="150" height="52" rx="10" />
+                <text class="dg-name" x="237" y="207" text-anchor="middle">degraded_router</text>
               </g>
 
               <g class="dg-node" data-node="perception" tabindex="0" role="button" aria-label="Nodo perception">
-                <rect class="dg-box" x="300" y="148" width="120" height="44" rx="3" />
-                <text class="dg-name" x="360" y="167" text-anchor="middle">perception</text>
-                <text class="dg-sub" x="360" y="182" text-anchor="middle">ObstacleField</text>
+                <rect class="dg-box" x="348" y="176" width="140" height="52" rx="10" />
+                <text class="dg-name" x="418" y="198" text-anchor="middle">perception</text>
+                <text class="dg-sub" x="418" y="216" text-anchor="middle">ObstacleField</text>
               </g>
 
+              <text class="dg-lab-a dg-out" id="dg-out-nav" x="632" y="140" text-anchor="middle"></text>
               <g class="dg-node" data-node="navigate" tabindex="0" role="button" aria-label="Nodo navigate">
-                <rect class="dg-box" x="450" y="132" width="210" height="76" rx="3" />
-                <text class="dg-name" x="555" y="156" text-anchor="middle">navigate</text>
-                <text class="dg-sub" x="555" y="174" text-anchor="middle">StallDetector · 8 reglas</text>
-                <text class="dg-sub" x="555" y="190" text-anchor="middle">reactive · evasive · GIRAR_90 · deadlock</text>
+                <rect class="dg-box" x="524" y="152" width="216" height="100" rx="10" />
+                <text class="dg-name" x="632" y="178" text-anchor="middle">navigate</text>
+                <text class="dg-sub" x="632" y="198" text-anchor="middle">StallDetector · 8 reglas</text>
+                <text class="dg-sub" x="632" y="216" text-anchor="middle">reactive · evasive ·</text>
+                <text class="dg-sub" x="632" y="233" text-anchor="middle">GIRAR_90 · deadlock</text>
               </g>
-              <text class="dg-lab-a dg-out" id="dg-out-nav" x="555" y="226" text-anchor="middle"></text>
 
               <g class="dg-node" data-node="degraded_hover" tabindex="0" role="button" aria-label="Nodo degraded_hover">
-                <rect class="dg-box" x="300" y="16" width="180" height="44" rx="3" />
-                <text class="dg-name" x="390" y="35" text-anchor="middle">degraded_hover</text>
-                <text class="dg-sub" x="390" y="50" text-anchor="middle">FRENAR, sin percepción</text>
+                <rect class="dg-box" x="348" y="24" width="200" height="52" rx="10" />
+                <text class="dg-name" x="448" y="46" text-anchor="middle">degraded_hover</text>
+                <text class="dg-sub" x="448" y="64" text-anchor="middle">FRENAR, sin percepción</text>
               </g>
 
               <g class="dg-node" data-node="motor" tabindex="0" role="button" aria-label="Nodo motor">
-                <rect class="dg-box" x="700" y="146" width="140" height="48" rx="3" />
-                <text class="dg-name" x="770" y="166" text-anchor="middle">motor</text>
-                <text class="dg-sub" x="770" y="181" text-anchor="middle">gobernador · 1 cmd/ciclo</text>
+                <rect class="dg-box" x="776" y="174" width="160" height="56" rx="10" />
+                <text class="dg-name" x="856" y="197" text-anchor="middle">motor</text>
+                <text class="dg-sub" x="856" y="215" text-anchor="middle">gobernador · 1 cmd/ciclo</text>
               </g>
-              <text class="dg-lab-a dg-out" id="dg-out-motor" x="770" y="214" text-anchor="middle"></text>
+              <text class="dg-lab-a dg-out" id="dg-out-motor" x="856" y="252" text-anchor="middle"></text>
 
               <g class="dg-node" data-node="END" tabindex="0" role="button" aria-label="Fin del ciclo">
-                <rect class="dg-box" x="872" y="159" width="52" height="22" rx="11" />
-                <text class="dg-lab" x="898" y="174" text-anchor="middle">END</text>
+                <rect class="dg-box" x="966" y="189" width="58" height="26" rx="13" />
+                <text class="dg-lab" x="995" y="206" text-anchor="middle">END</text>
               </g>
-
-              <line class="dg-edge" data-edge="capture>degraded_router" x1="124" y1="170" x2="146" y2="170" marker-end="url(#ar)" />
-              <line class="dg-edge" data-edge="degraded_router>perception" x1="274" y1="170" x2="296" y2="170" marker-end="url(#ar)" />
-              <text class="dg-lab" x="285" y="162" text-anchor="middle">ok</text>
-              <line class="dg-edge" data-edge="perception>navigate" x1="420" y1="170" x2="446" y2="170" marker-end="url(#ar)" />
-              <line class="dg-edge" data-edge="navigate>motor" x1="660" y1="170" x2="696" y2="170" marker-end="url(#ar)" />
-              <line class="dg-edge" data-edge="motor>END" x1="840" y1="170" x2="868" y2="170" marker-end="url(#ar)" />
-
-              <path class="dg-edge" data-edge="degraded_router>degraded_hover" d="M212 148 L212 38 L296 38" marker-end="url(#ar)" />
-              <text class="dg-lab" x="218" y="100">degradado</text>
-              <path class="dg-edge" data-edge="degraded_hover>motor" d="M480 38 L770 38 L770 142" marker-end="url(#ar)" />
 
               <!-- lazo lento -->
+              <path class="dg-edge-a dg-slow" data-edge="navigate>strategic" d="M600 252 V316" marker-end="url(#ara)" />
+              <text class="dg-lab" x="590" y="290" text-anchor="end">frame + pose (ancla)</text>
+              <path class="dg-edge-a dg-slow" data-edge="strategic>navigate" d="M664 320 V256" marker-end="url(#ara)" />
+              <text class="dg-lab" x="674" y="290">respuesta → sub-meta</text>
+
               <g class="dg-node dg-slow" data-node="strategic" tabindex="0" role="button" aria-label="Capa estratégica">
-                <rect class="dg-focus" x="450" y="290" width="210" height="60" rx="3" />
-                <text class="dg-name-a" x="555" y="313" text-anchor="middle">capa estratégica (profundidad)</text>
-                <text class="dg-sub" x="555" y="331" text-anchor="middle">hilo asíncrono · ~110 ms por consulta</text>
+                <rect class="dg-focus" x="500" y="320" width="264" height="64" rx="10" />
+                <text class="dg-name-a" x="632" y="346" text-anchor="middle">capa estratégica (profundidad)</text>
+                <text class="dg-sub" x="632" y="366" text-anchor="middle">hilo asíncrono · ~110 ms por consulta</text>
               </g>
 
-              <path class="dg-edge-a dg-slow" data-edge="navigate>strategic" d="M520 208 L520 286" marker-end="url(#ara)" />
-              <text class="dg-lab" x="512" y="252" text-anchor="end">frame + pose (ancla)</text>
-              <path class="dg-edge-a dg-slow" data-edge="strategic>navigate" d="M590 286 L590 212" marker-end="url(#ara)" />
-              <text class="dg-lab" x="600" y="252">respuesta → sub-meta</text>
-
+              <path class="dg-edge-a dg-slow" data-edge="strategic>tracker" d="M764 352 H808" marker-end="url(#ara)" />
               <g class="dg-node dg-slow" data-node="tracker" tabindex="0" role="button" aria-label="WaypointTracker">
-                <rect class="dg-box" x="700" y="296" width="180" height="48" rx="3" />
-                <text class="dg-name" x="790" y="316" text-anchor="middle">WaypointTracker</text>
-                <text class="dg-sub" x="790" y="331" text-anchor="middle">lazo externo · inject_corner</text>
+                <rect class="dg-box" x="812" y="326" width="196" height="52" rx="10" />
+                <text class="dg-name" x="910" y="348" text-anchor="middle">WaypointTracker</text>
+                <text class="dg-sub" x="910" y="366" text-anchor="middle">lazo externo · inject_corner</text>
               </g>
-              <path class="dg-edge-a dg-slow" data-edge="strategic>tracker" d="M660 320 L696 320" marker-end="url(#ara)" />
 
-              <text class="dg-lab" x="20" y="400">Lazo rápido: 5 Hz, único que comanda velocidades. Clic en un nodo para ver qué lee y qué escribe.</text>
-              <text class="dg-lab" x="20" y="418">Lazo lento (azul): propone sub-metas en coordenadas del mundo; nunca comanda velocidades.</text>
+              <text class="dg-lab" x="16" y="424">Lazo rápido: 5 Hz, único que comanda velocidades. Clic en un nodo para ver qué lee y qué escribe.</text>
+              <text class="dg-lab" x="16" y="444">Lazo lento (azul): propone sub-metas en coordenadas del mundo; nunca comanda velocidades.</text>
             </svg>
           </div>
 
@@ -313,7 +316,7 @@
 
         <figure>
           <div class="fig-scroll">
-            <svg class="dg-wide" viewBox="0 0 1040 712" role="img"
+            <svg class="dg-wide" viewBox="0 0 1040 858" role="img"
               aria-label="El grafo de control en tres capas: el lazo externo da una vuelta cada 200 ms e invoca un ciclo del grafo; el grafo captura, percibe, decide con ocho reglas en orden y emite un comando; el lazo lento corre en un hilo aparte y devuelve sub-metas en coordenadas del mundo. Abajo, una línea de tiempo muestra que el dron sigue volando mientras espera la respuesta.">
               <defs>
                 <marker id="ar2" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
@@ -325,164 +328,163 @@
               </defs>
 
               <!-- A. lazo externo -->
-              <rect class="dg-band" x="10" y="8" width="1020" height="60" rx="6" />
-              <text class="dg-head" x="24" y="25">LAZO EXTERNO · main.py / runner.py · una vuelta cada 200 ms</text>
-              <rect class="dg-chip" x="24" y="32" width="168" height="28" rx="14" />
-              <text class="dg-name" x="108" y="50" text-anchor="middle">① tracker.update()</text>
-              <rect class="dg-chip" x="206" y="32" width="168" height="28" rx="14" />
-              <text class="dg-name" x="290" y="50" text-anchor="middle">② compute_guidance()</text>
-              <rect class="dg-chip-on" x="388" y="32" width="168" height="28" rx="14" />
-              <text class="dg-name" x="472" y="50" text-anchor="middle">③ graph.invoke()</text>
-              <rect class="dg-chip-on" x="570" y="32" width="200" height="28" rx="14" />
-              <text class="dg-name" x="670" y="50" text-anchor="middle">④ inject_corner</text>
-              <rect class="dg-chip" x="784" y="32" width="150" height="28" rx="14" />
-              <text class="dg-name" x="859" y="50" text-anchor="middle">⑤ registro · sleep</text>
-              <text class="dg-lab" x="946" y="50">↻ 200 ms</text>
-              <line class="dg-edge" x1="192" y1="46" x2="204" y2="46" marker-end="url(#ar2)" />
-              <line class="dg-edge" x1="374" y1="46" x2="386" y2="46" marker-end="url(#ar2)" />
-              <line class="dg-edge" x1="556" y1="46" x2="568" y2="46" marker-end="url(#ar2)" />
-              <line class="dg-edge" x1="770" y1="46" x2="782" y2="46" marker-end="url(#ar2)" />
+              <rect class="dg-band" x="10" y="8" width="1020" height="80" rx="14" />
+              <text class="dg-head" x="26" y="31">LAZO EXTERNO · main.py / runner.py · una vuelta cada 200 ms</text>
+              <rect class="dg-chip" x="24" y="44" width="170" height="30" rx="15" />
+              <text class="dg-name" x="109" y="63.5" text-anchor="middle">① tracker.update()</text>
+              <rect class="dg-chip" x="216" y="44" width="180" height="30" rx="15" />
+              <text class="dg-name" x="306" y="63.5" text-anchor="middle">② compute_guidance()</text>
+              <rect class="dg-chip-on" x="418" y="44" width="160" height="30" rx="15" />
+              <text class="dg-name" x="498" y="63.5" text-anchor="middle">③ graph.invoke()</text>
+              <rect class="dg-chip-on" x="600" y="44" width="160" height="30" rx="15" />
+              <text class="dg-name" x="680" y="63.5" text-anchor="middle">④ inject_corner</text>
+              <rect class="dg-chip" x="782" y="44" width="160" height="30" rx="15" />
+              <text class="dg-name" x="862" y="63.5" text-anchor="middle">⑤ registro · sleep</text>
+              <text class="dg-lab" x="956" y="63.5">↻ 200 ms</text>
+              <line class="dg-edge" x1="194" y1="59" x2="213" y2="59" marker-end="url(#ar2)" />
+              <line class="dg-edge" x1="396" y1="59" x2="415" y2="59" marker-end="url(#ar2)" />
+              <line class="dg-edge" x1="578" y1="59" x2="597" y2="59" marker-end="url(#ar2)" />
+              <line class="dg-edge" x1="760" y1="59" x2="779" y2="59" marker-end="url(#ar2)" />
 
               <!-- ③ invoca un ciclo del grafo -->
-              <path class="dg-edge" d="M430 60 V88 H74 V156" marker-end="url(#ar2)" />
-              <text class="dg-lab" x="252" y="83" text-anchor="middle">③ ejecuta un ciclo del grafo</text>
+              <path class="dg-edge" d="M498 74 V108 H84 V192" marker-end="url(#ar2)" />
+              <text class="dg-lab" x="290" y="101" text-anchor="middle">③ ejecuta un ciclo del grafo</text>
 
               <!-- sub-metas del lazo lento hacia ④ -->
-              <path class="dg-edge-d" d="M1000 138 V84 H670 V62" marker-end="url(#ara2)" />
-              <path class="dg-edge-d" d="M1015 350 H1024 V84 H1000" />
-              <text class="dg-lab-a" x="662" y="80" text-anchor="end">sub-meta (x, y, z) en el mundo</text>
+              <path class="dg-edge-d" d="M960 128 V108 H680 V78" marker-end="url(#ara2)" />
+              <text class="dg-lab-a" x="694" y="101">sub-meta (x, y, z) en el mundo</text>
 
               <!-- B. grafo LangGraph -->
-              <rect class="dg-band-n" x="10" y="100" width="660" height="392" rx="6" />
-              <text class="dg-head" x="96" y="122">GRAFO LANGGRAPH · un ciclo · el único que comanda velocidades</text>
+              <rect class="dg-band-n" x="10" y="128" width="650" height="468" rx="14" />
+              <text class="dg-head" x="108" y="151">GRAFO LANGGRAPH · un ciclo · el único que comanda velocidades</text>
 
-              <rect class="dg-box" x="24" y="160" width="100" height="46" rx="4" />
-              <text class="dg-name" x="74" y="180" text-anchor="middle">capture</text>
-              <text class="dg-sub" x="74" y="196" text-anchor="middle">RGB + telemetría</text>
+              <rect class="dg-box" x="26" y="196" width="116" height="52" rx="10" />
+              <text class="dg-name" x="84" y="218" text-anchor="middle">capture</text>
+              <text class="dg-sub" x="84" y="236" text-anchor="middle">RGB + telemetría</text>
 
-              <polygon class="dg-router" points="172,163 200,183 172,203 144,183" />
-              <text class="dg-lab" x="172" y="187" text-anchor="middle">¿img?</text>
-              <line class="dg-edge" x1="124" y1="183" x2="142" y2="183" marker-end="url(#ar2)" />
-              <line class="dg-edge" x1="200" y1="183" x2="216" y2="183" marker-end="url(#ar2)" />
-              <text class="dg-lab" x="208" y="176" text-anchor="middle">sí</text>
+              <line class="dg-edge" x1="142" y1="222" x2="155" y2="222" marker-end="url(#ar2)" />
+              <polygon class="dg-router" points="190,197 224,222 190,247 156,222" />
+              <text class="dg-lab" x="190" y="226" text-anchor="middle">¿img?</text>
+              <line class="dg-edge" x1="224" y1="222" x2="249" y2="222" marker-end="url(#ar2)" />
+              <text class="dg-lab" x="236" y="213" text-anchor="middle">sí</text>
 
-              <rect class="dg-box" x="218" y="160" width="140" height="46" rx="4" />
-              <text class="dg-name" x="288" y="180" text-anchor="middle">perception</text>
-              <text class="dg-sub" x="288" y="196" text-anchor="middle">flujo → ObstacleField</text>
+              <rect class="dg-box" x="252" y="196" width="160" height="52" rx="10" />
+              <text class="dg-name" x="332" y="218" text-anchor="middle">perception</text>
+              <text class="dg-sub" x="332" y="236" text-anchor="middle">flujo → ObstacleField</text>
 
-              <path class="dg-edge" d="M172 163 V142 H580 V158" marker-end="url(#ar2)" />
-              <text class="dg-lab" x="376" y="137" text-anchor="middle">no: sin imagen ni telemetría</text>
-              <rect class="dg-box" x="500" y="160" width="160" height="46" rx="4" />
-              <text class="dg-name" x="580" y="180" text-anchor="middle">degraded_hover</text>
-              <text class="dg-sub" x="580" y="196" text-anchor="middle">FRENAR: no se mueve</text>
-              <path class="dg-edge" d="M650 206 V390" marker-end="url(#ar2)" />
+              <path class="dg-edge" d="M190 197 V178 H580 V193" marker-end="url(#ar2)" />
+              <text class="dg-lab" x="385" y="172" text-anchor="middle">no: sin imagen ni telemetría</text>
+              <rect class="dg-box" x="508" y="196" width="140" height="52" rx="10" />
+              <text class="dg-name" x="578" y="218" text-anchor="middle">degraded_hover</text>
+              <text class="dg-sub" x="578" y="236" text-anchor="middle">FRENAR: no se mueve</text>
+              <path class="dg-edge" d="M638 248 V436" marker-end="url(#ar2)" />
 
-              <line class="dg-edge" x1="288" y1="206" x2="288" y2="228" marker-end="url(#ar2)" />
+              <line class="dg-edge" x1="332" y1="248" x2="332" y2="269" marker-end="url(#ar2)" />
 
               <!-- navigate: cascada de reglas -->
-              <rect class="dg-box" x="24" y="230" width="450" height="248" rx="4" />
-              <text class="dg-name" x="40" y="252">navigate · brazo depth2loop (slm)</text>
-              <text class="dg-sub" x="40" y="270">antes de las reglas: StallDetector.update() · StrategicLayer.tick()</text>
-              <text class="dg-sub" x="40" y="288">gana la primera regla que se cumple ↓</text>
+              <rect class="dg-box" x="26" y="272" width="470" height="304" rx="10" />
+              <text class="dg-name" x="44" y="298">navigate · brazo depth2loop (slm)</text>
+              <text class="dg-sub" x="44" y="320">antes de las reglas: StallDetector.update() · StrategicLayer.tick()</text>
+              <text class="dg-sub" x="44" y="340">gana la primera regla que se cumple ↓</text>
 
-              <g class="dg-rule"><circle class="dg-badge" cx="46" cy="302" r="9" /><text class="dg-badge-t" x="46" y="305.5" text-anchor="middle">1</text>
-                <text class="dg-txt" x="62" y="306">barrido de deadlock en curso</text><text class="dg-act dg-c-crit" x="290" y="306">→ seguir el barrido</text></g>
-              <g class="dg-rule"><circle class="dg-badge" cx="46" cy="321" r="9" /><text class="dg-badge-t" x="46" y="324.5" text-anchor="middle">2</text>
-                <text class="dg-txt" x="62" y="325">trabado 10 ciclos / 10 s sin avance</text><text class="dg-act dg-c-crit" x="290" y="325">→ DEADLOCK: barrido</text></g>
-              <g class="dg-rule"><circle class="dg-badge" cx="46" cy="340" r="9" /><text class="dg-badge-t" x="46" y="343.5" text-anchor="middle">3</text>
-                <text class="dg-txt" x="62" y="344">maniobra comprometida</text><text class="dg-act dg-c-mut" x="290" y="344">→ continuarla</text></g>
-              <g class="dg-rule"><circle class="dg-badge" cx="46" cy="359" r="9" /><text class="dg-badge-t" x="46" y="362.5" text-anchor="middle">4</text>
-                <text class="dg-txt" x="62" y="363">contacto IMU o muro ciego</text><text class="dg-act dg-c-warn" x="290" y="363">→ evasive_node</text></g>
-              <g class="dg-rule"><circle class="dg-badge" cx="46" cy="378" r="9" /><text class="dg-badge-t" x="46" y="381.5" text-anchor="middle">5</text>
-                <text class="dg-txt" x="62" y="382">altitud &lt; 4.5 m (piso óptico)</text><text class="dg-act dg-c-safe" x="290" y="382">→ reactive_node</text></g>
-              <g class="dg-rule"><circle class="dg-badge" cx="46" cy="397" r="9" /><text class="dg-badge-t" x="46" y="400.5" text-anchor="middle">6</text>
-                <text class="dg-txt" x="62" y="401">waypoint bajo un techo</text><text class="dg-act dg-c-warn" x="290" y="401">→ PERDER_ALTURA</text></g>
-              <g class="dg-rule"><circle class="dg-badge" cx="46" cy="416" r="9" /><text class="dg-badge-t" x="46" y="419.5" text-anchor="middle">7</text>
-                <text class="dg-txt" x="62" y="420">TTC centro ≤ 3.2 s</text><text class="dg-act dg-c-warn" x="290" y="420">→ evadir / GIRAR_90 *</text></g>
-              <g class="dg-rule"><circle class="dg-badge" cx="46" cy="435" r="9" /><text class="dg-badge-t" x="46" y="438.5" text-anchor="middle">7b</text>
-                <text class="dg-txt" x="62" y="439">TTC ≤ 4.6 s o centro bloqueado</text><text class="dg-act dg-c-warn" x="290" y="439">→ evasive_node</text></g>
-              <g class="dg-rule"><circle class="dg-badge" cx="46" cy="454" r="9" /><text class="dg-badge-t" x="46" y="457.5" text-anchor="middle">8</text>
-                <text class="dg-txt" x="62" y="458">nada de lo anterior</text><text class="dg-act dg-c-safe" x="290" y="458">→ guiado nominal</text></g>
-              <text class="dg-lab" x="40" y="473">* GIRAR_90 si el muro tapa &gt; 60 %; consulta ya al lazo lento</text>
+              <g class="dg-rule"><circle class="dg-badge" cx="50" cy="364" r="9" /><text class="dg-badge-t" x="50" y="367.5" text-anchor="middle">1</text>
+                <text class="dg-txt" x="66" y="368">barrido de deadlock en curso</text><text class="dg-act dg-c-crit" x="300" y="368">→ seguir el barrido</text></g>
+              <g class="dg-rule"><circle class="dg-badge" cx="50" cy="385" r="9" /><text class="dg-badge-t" x="50" y="388.5" text-anchor="middle">2</text>
+                <text class="dg-txt" x="66" y="389">trabado 10 ciclos / 10 s sin avance</text><text class="dg-act dg-c-crit" x="300" y="389">→ DEADLOCK: barrido</text></g>
+              <g class="dg-rule"><circle class="dg-badge" cx="50" cy="406" r="9" /><text class="dg-badge-t" x="50" y="409.5" text-anchor="middle">3</text>
+                <text class="dg-txt" x="66" y="410">maniobra comprometida</text><text class="dg-act dg-c-mut" x="300" y="410">→ continuarla</text></g>
+              <g class="dg-rule"><circle class="dg-badge" cx="50" cy="427" r="9" /><text class="dg-badge-t" x="50" y="430.5" text-anchor="middle">4</text>
+                <text class="dg-txt" x="66" y="431">contacto IMU o muro ciego</text><text class="dg-act dg-c-warn" x="300" y="431">→ evasive_node</text></g>
+              <g class="dg-rule"><circle class="dg-badge" cx="50" cy="448" r="9" /><text class="dg-badge-t" x="50" y="451.5" text-anchor="middle">5</text>
+                <text class="dg-txt" x="66" y="452">altitud &lt; 4.5 m (piso óptico)</text><text class="dg-act dg-c-safe" x="300" y="452">→ reactive_node</text></g>
+              <g class="dg-rule"><circle class="dg-badge" cx="50" cy="469" r="9" /><text class="dg-badge-t" x="50" y="472.5" text-anchor="middle">6</text>
+                <text class="dg-txt" x="66" y="473">waypoint bajo un techo</text><text class="dg-act dg-c-warn" x="300" y="473">→ PERDER_ALTURA</text></g>
+              <g class="dg-rule"><circle class="dg-badge" cx="50" cy="490" r="9" /><text class="dg-badge-t" x="50" y="493.5" text-anchor="middle">7</text>
+                <text class="dg-txt" x="66" y="494">TTC centro ≤ 3.2 s</text><text class="dg-act dg-c-warn" x="300" y="494">→ evadir / GIRAR_90 *</text></g>
+              <g class="dg-rule"><circle class="dg-badge" cx="50" cy="511" r="9" /><text class="dg-badge-t" x="50" y="514.5" text-anchor="middle">7b</text>
+                <text class="dg-txt" x="66" y="515">TTC ≤ 4.6 s o centro bloqueado</text><text class="dg-act dg-c-warn" x="300" y="515">→ evasive_node</text></g>
+              <g class="dg-rule"><circle class="dg-badge" cx="50" cy="532" r="9" /><text class="dg-badge-t" x="50" y="535.5" text-anchor="middle">8</text>
+                <text class="dg-txt" x="66" y="536">nada de lo anterior</text><text class="dg-act dg-c-safe" x="300" y="536">→ guiado nominal</text></g>
+              <text class="dg-lab" x="44" y="562">* GIRAR_90 si el muro tapa &gt; 60 %; consulta ya al lazo lento</text>
 
               <!-- motor -->
-              <line class="dg-edge" x1="474" y1="427" x2="498" y2="427" marker-end="url(#ar2)" />
-              <rect class="dg-box" x="500" y="392" width="160" height="70" rx="4" />
-              <text class="dg-name" x="580" y="414" text-anchor="middle">motor</text>
-              <text class="dg-sub" x="580" y="432" text-anchor="middle">acción → velocidades</text>
-              <text class="dg-sub" x="580" y="448" text-anchor="middle">1 comando por ciclo</text>
-              <text class="dg-lab" x="580" y="482" text-anchor="middle">END → vuelve a ④</text>
+              <line class="dg-edge" x1="496" y1="478" x2="509" y2="478" marker-end="url(#ar2)" />
+              <rect class="dg-box" x="512" y="440" width="136" height="76" rx="10" />
+              <text class="dg-name" x="580" y="464" text-anchor="middle">motor</text>
+              <text class="dg-sub" x="580" y="484" text-anchor="middle">acción → velocidades</text>
+              <text class="dg-sub" x="580" y="502" text-anchor="middle">1 comando por ciclo</text>
+              <text class="dg-lab" x="580" y="540" text-anchor="middle">END → vuelve a ④</text>
 
               <!-- llamadas al lazo lento -->
-              <line class="dg-edge-d" x1="474" y1="262" x2="692" y2="262" marker-end="url(#ara2)" />
-              <text class="dg-lab-a" x="566" y="256" text-anchor="middle">tick(): frame + pose</text>
-              <line class="dg-edge-d" x1="474" y1="321" x2="692" y2="321" marker-end="url(#ara2)" />
-              <text class="dg-lab-a" x="566" y="315" text-anchor="middle">regla 2</text>
+              <line class="dg-edge-d" x1="496" y1="300" x2="690" y2="300" marker-end="url(#ara2)" />
+              <text class="dg-lab-a" x="564" y="292" text-anchor="middle">tick(): frame + pose</text>
+              <line class="dg-edge-d" x1="496" y1="385" x2="690" y2="385" marker-end="url(#ara2)" />
+              <text class="dg-lab-a" x="564" y="377" text-anchor="middle">regla 2</text>
 
               <!-- C. lazo lento -->
-              <rect class="dg-band-a" x="680" y="100" width="350" height="392" rx="6" />
-              <text class="dg-head dg-head-a" x="696" y="122">LAZO LENTO · hilo aparte · nunca comanda</text>
+              <rect class="dg-band-a" x="676" y="128" width="354" height="468" rx="14" />
+              <text class="dg-head dg-head-a" x="692" y="151">LAZO LENTO · hilo aparte · nunca comanda</text>
 
-              <rect class="dg-focus" x="695" y="138" width="320" height="142" rx="4" />
-              <text class="dg-name-a" x="711" y="160">Capa estratégica</text>
-              <text class="dg-txt" x="711" y="181">fuente: profundidad estimada (DA-V2)</text>
-              <text class="dg-txt" x="711" y="198">cada 1 s · ~110 ms por consulta</text>
-              <text class="dg-txt" x="711" y="215">grilla 3×3: libre si p5 ≥ 15 m</text>
-              <text class="dg-txt" x="711" y="232">ancla: la pose del fotograma pedido</text>
-              <text class="dg-txt" x="711" y="249">→ sub-meta a 15 m hacia el sector libre</text>
-              <text class="dg-txt" x="711" y="266">   más cercano a la meta</text>
+              <rect class="dg-focus" x="694" y="168" width="320" height="156" rx="10" />
+              <text class="dg-name-a" x="712" y="192">Capa estratégica</text>
+              <text class="dg-txt" x="712" y="216">fuente: profundidad estimada (DA-V2)</text>
+              <text class="dg-txt" x="712" y="235">cada 1 s · ~110 ms por consulta</text>
+              <text class="dg-txt" x="712" y="254">grilla 3×3: libre si p5 ≥ 15 m</text>
+              <text class="dg-txt" x="712" y="273">ancla: la pose del fotograma pedido</text>
+              <text class="dg-txt" x="712" y="292">→ sub-meta a 15 m hacia el sector libre</text>
+              <text class="dg-txt" x="712" y="311">   más cercano a la meta</text>
 
-              <rect class="dg-focus" x="695" y="298" width="320" height="110" rx="4" />
-              <text class="dg-name-a" x="711" y="320">Barrido de deadlock</text>
-              <text class="dg-txt" x="711" y="341">gira a 4 rumbos y asienta en cada uno</text>
-              <text class="dg-txt" x="711" y="358">profundidad: transitable si p5 ≥ 15 m</text>
-              <text class="dg-txt" x="711" y="375">→ sub-meta al rumbo más cercano a la meta</text>
-              <text class="dg-txt" x="711" y="392">sin ninguno o con falla: GANAR_ALTURA</text>
+              <rect class="dg-focus" x="694" y="344" width="320" height="124" rx="10" />
+              <text class="dg-name-a" x="712" y="368">Barrido de deadlock</text>
+              <text class="dg-txt" x="712" y="392">gira a 4 rumbos y asienta en cada uno</text>
+              <text class="dg-txt" x="712" y="411">profundidad: transitable si p5 ≥ 15 m</text>
+              <text class="dg-txt" x="712" y="430">→ sub-meta al rumbo más cercano a la meta</text>
+              <text class="dg-txt" x="712" y="449">sin ninguno o con falla: GANAR_ALTURA</text>
 
-              <rect class="dg-box" x="695" y="424" width="320" height="54" rx="4" />
-              <text class="dg-name" x="711" y="445">DeliberationService</text>
-              <text class="dg-sub" x="711" y="465">hilo worker · cola de 1 · descarta &gt; 10 s</text>
+              <rect class="dg-box" x="694" y="488" width="320" height="68" rx="10" />
+              <text class="dg-name" x="712" y="514">DeliberationService</text>
+              <text class="dg-sub" x="712" y="536">hilo worker · cola de 1 · descarta &gt; 10 s</text>
 
               <!-- D. linea de tiempo -->
-              <rect class="dg-band" x="10" y="506" width="1020" height="198" rx="6" />
-              <text class="dg-head" x="24" y="528">POR QUÉ EL DRON NO FRENA · un pedido al lazo lento a lo largo de 10 ciclos</text>
-              <circle class="dg-c-safe" cx="640" cy="524" r="5" /><text class="dg-lab" x="650" y="528">guiado</text>
-              <circle class="dg-c-warn" cx="712" cy="524" r="5" /><text class="dg-lab" x="722" y="528">evasión / giro</text>
-              <circle class="dg-c-crit" cx="834" cy="524" r="5" /><text class="dg-lab" x="844" y="528">deadlock</text>
-              <circle class="dg-c-acc" cx="924" cy="524" r="5" /><text class="dg-lab" x="934" y="528">lazo lento</text>
+              <rect class="dg-band" x="10" y="616" width="1020" height="234" rx="14" />
+              <text class="dg-head" x="26" y="641">POR QUÉ EL DRON NO FRENA · un pedido al lazo lento a lo largo de 10 ciclos</text>
+              <circle class="dg-c-safe" cx="640" cy="637" r="5" /><text class="dg-lab" x="650" y="641">guiado</text>
+              <circle class="dg-c-warn" cx="712" cy="637" r="5" /><text class="dg-lab" x="722" y="641">evasión / giro</text>
+              <circle class="dg-c-crit" cx="834" cy="637" r="5" /><text class="dg-lab" x="844" y="641">deadlock</text>
+              <circle class="dg-c-acc" cx="924" cy="637" r="5" /><text class="dg-lab" x="934" y="641">lazo lento</text>
 
-              <text class="dg-txt" x="24" y="563">lazo rápido · 5 Hz</text>
-              <text class="dg-txt" x="24" y="603">profundidad · 1 s</text>
-              <text class="dg-txt" x="24" y="643">vlm · 3 s (opcional)</text>
+              <text class="dg-txt" x="26" y="679">lazo rápido · 5 Hz</text>
+              <text class="dg-txt" x="26" y="733">profundidad · 1 s</text>
+              <text class="dg-txt" x="26" y="779">vlm · 3 s (opcional)</text>
 
-              <rect class="dg-cyc" x="160" y="546" width="81" height="26" rx="3" /><text class="dg-lab" x="200" y="563" text-anchor="middle">ciclo 0</text>
-              <rect class="dg-cyc" x="245" y="546" width="81" height="26" rx="3" /><text class="dg-lab" x="285" y="563" text-anchor="middle">ciclo 1</text>
-              <rect class="dg-cyc" x="330" y="546" width="81" height="26" rx="3" /><text class="dg-lab" x="370" y="563" text-anchor="middle">ciclo 2</text>
-              <rect class="dg-cyc" x="415" y="546" width="81" height="26" rx="3" /><text class="dg-lab" x="455" y="563" text-anchor="middle">ciclo 3</text>
-              <rect class="dg-cyc" x="500" y="546" width="81" height="26" rx="3" /><text class="dg-lab" x="540" y="563" text-anchor="middle">ciclo 4</text>
-              <rect class="dg-cyc" x="585" y="546" width="81" height="26" rx="3" /><text class="dg-lab" x="625" y="563" text-anchor="middle">ciclo 5</text>
-              <rect class="dg-cyc" x="670" y="546" width="81" height="26" rx="3" /><text class="dg-lab" x="710" y="563" text-anchor="middle">ciclo 6</text>
-              <rect class="dg-cyc" x="755" y="546" width="81" height="26" rx="3" /><text class="dg-lab" x="795" y="563" text-anchor="middle">ciclo 7</text>
-              <rect class="dg-cyc" x="840" y="546" width="81" height="26" rx="3" /><text class="dg-lab" x="880" y="563" text-anchor="middle">ciclo 8</text>
-              <rect class="dg-cyc" x="925" y="546" width="81" height="26" rx="3" /><text class="dg-lab" x="965" y="563" text-anchor="middle">ciclo 9</text>
+              <rect class="dg-cyc" x="160" y="660" width="81" height="28" rx="6" /><text class="dg-lab" x="200.5" y="678.5" text-anchor="middle">ciclo 0</text>
+              <rect class="dg-cyc" x="245" y="660" width="81" height="28" rx="6" /><text class="dg-lab" x="285.5" y="678.5" text-anchor="middle">ciclo 1</text>
+              <rect class="dg-cyc" x="330" y="660" width="81" height="28" rx="6" /><text class="dg-lab" x="370.5" y="678.5" text-anchor="middle">ciclo 2</text>
+              <rect class="dg-cyc" x="415" y="660" width="81" height="28" rx="6" /><text class="dg-lab" x="455.5" y="678.5" text-anchor="middle">ciclo 3</text>
+              <rect class="dg-cyc" x="500" y="660" width="81" height="28" rx="6" /><text class="dg-lab" x="540.5" y="678.5" text-anchor="middle">ciclo 4</text>
+              <rect class="dg-cyc" x="585" y="660" width="81" height="28" rx="6" /><text class="dg-lab" x="625.5" y="678.5" text-anchor="middle">ciclo 5</text>
+              <rect class="dg-cyc" x="670" y="660" width="81" height="28" rx="6" /><text class="dg-lab" x="710.5" y="678.5" text-anchor="middle">ciclo 6</text>
+              <rect class="dg-cyc" x="755" y="660" width="81" height="28" rx="6" /><text class="dg-lab" x="795.5" y="678.5" text-anchor="middle">ciclo 7</text>
+              <rect class="dg-cyc" x="840" y="660" width="81" height="28" rx="6" /><text class="dg-lab" x="880.5" y="678.5" text-anchor="middle">ciclo 8</text>
+              <rect class="dg-cyc" x="925" y="660" width="81" height="28" rx="6" /><text class="dg-lab" x="965.5" y="678.5" text-anchor="middle">ciclo 9</text>
 
-              <line class="dg-tick" x1="160" y1="540" x2="160" y2="660" />
-              <text class="dg-lab-a" x="164" y="584">ancla: pose del ciclo 0</text>
+              <line class="dg-tick" x1="160" y1="654" x2="160" y2="792" />
+              <text class="dg-lab-a" x="166" y="707">ancla: pose del ciclo 0</text>
 
-              <rect class="dg-bar-a" x="160" y="591" width="47" height="18" rx="3" />
-              <polygon class="dg-c-acc" points="250,592 258,600 250,608 242,600" />
-              <text class="dg-lab" x="266" y="604">sub-meta aplicada en el ciclo 1</text>
-              <rect class="dg-bar-a" x="585" y="591" width="47" height="18" rx="3" />
-              <polygon class="dg-c-acc" points="675,592 683,600 675,608 667,600" />
-              <text class="dg-lab" x="691" y="604">siguiente consulta, 1 s después</text>
+              <rect class="dg-bar-a" x="160" y="720" width="47" height="18" rx="4" />
+              <polygon class="dg-c-acc" points="250,721 258,729 250,737 242,729" />
+              <text class="dg-lab" x="266" y="733">sub-meta aplicada en el ciclo 1</text>
+              <rect class="dg-bar-a" x="585" y="720" width="47" height="18" rx="4" />
+              <polygon class="dg-c-acc" points="675,721 683,729 675,737 667,729" />
+              <text class="dg-lab" x="691" y="733">siguiente consulta, 1 s después</text>
 
-              <rect class="dg-bar-m" x="160" y="631" width="340" height="18" rx="3" />
-              <text class="dg-bar-t" x="330" y="644" text-anchor="middle">inferencia ~0.8 s · el dron sigue volando</text>
-              <polygon class="dg-c-acc" points="590,632 598,640 590,648 582,640" />
-              <text class="dg-lab" x="606" y="644">sub-meta en el ciclo 5, calculada con la pose del ciclo 0</text>
+              <rect class="dg-bar-m" x="160" y="766" width="340" height="18" rx="4" />
+              <text class="dg-bar-t" x="330" y="779" text-anchor="middle">inferencia ~0.8 s · el dron sigue volando</text>
+              <polygon class="dg-c-acc" points="590,767 598,775 590,783 582,775" />
+              <text class="dg-lab" x="606" y="779">sub-meta en el ciclo 5, calculada con la pose del ciclo 0</text>
 
-              <text class="dg-txt" x="24" y="680">Mientras el pedido está en vuelo, el lazo rápido comanda un ciclo cada 200 ms. La respuesta se descarta si tiene</text>
-              <text class="dg-txt" x="24" y="697">más de 10 s, si cambió el waypoint o si la sub-meta ya quedó atrás; nunca se reemplaza por un valor por defecto.</text>
+              <text class="dg-txt" x="26" y="816">Mientras el pedido está en vuelo, el lazo rápido comanda un ciclo cada 200 ms. La respuesta se descarta si tiene</text>
+              <text class="dg-txt" x="26" y="835">más de 10 s, si cambió el waypoint o si la sub-meta ya quedó atrás; nunca se reemplaza por un valor por defecto.</text>
             </svg>
           </div>
           <figcaption><b>El grafo de control en tres capas.</b> Arriba, el lazo externo da una vuelta cada 200 ms; en el paso ③
@@ -1339,35 +1341,23 @@
         </ul>
       </section>
 
-      <footer>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-meta">
         <p>Facultad de Ingeniería — Maestría en Ciencia de Datos — Universidad Austral</p>
         <p>airsim-loop · lazo táctico</p>
         <p>Estado al 2026-10-27</p>
-      </footer>
-    </main>
-  </div>
+      </div>
+      <nav aria-label="Páginas del sitio">
+        <a class="nav-page" href="explorador.html">Explorador interactivo (3D)</a>
+        <a class="nav-page" href="index.html">Volver al resumen del proyecto</a>
+      </nav>
+    </div>
+  </footer>
 
-  <script>
-    window.addEventListener('DOMContentLoaded', () => {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          const id = entry.target.getAttribute('id');
-          if (entry.intersectionRatio > 0.1) {
-            document.querySelectorAll('nav a').forEach(a => {
-              a.classList.remove('active');
-              if (a.getAttribute('href') === `#${id}`) {
-                a.classList.add('active');
-              }
-            });
-          }
-        });
-      }, { threshold: [0.1, 0.2, 0.3], rootMargin: "0px 0px -70% 0px" });
-
-      document.querySelectorAll('main > section').forEach((section) => {
-        observer.observe(section);
-      });
-    });
-  </script>
+  <script src="js/site.js"></script>
 
   <script>
     // Diagrama de topologia interactivo: el estado de entrada de un ciclo decide el camino,

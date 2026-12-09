@@ -5,30 +5,30 @@
    ========================================================================== */
 
 :root {
-  --paper:        #F4F6F9;
+  --paper:        #F5F5F7;
   --surface:      #FFFFFF;
-  --surface-2:    #F6F8FA;
-  --surface-3:    #EAEEF2;
-  --ink:          #1A202C;
-  --ink-soft:     #4A5568;
-  --muted:        #718096;
-  --rule:         #E2E8F0;
+  --surface-2:    #F5F5F7;
+  --surface-3:    #E8E8ED;
+  --ink:          #1D1D1F;
+  --ink-soft:     #6E6E73;
+  --muted:        #86868B;
+  --rule:         #D2D2D7;
 
   --accent:       #0066CC;
-  --accent-wash:  #E6F2FF;
-  --accent-ink:   #003D99;
+  --accent-wash:  #E8F1FB;
+  --accent-ink:   #004E9E;
   --teal:         #0F9488;
   --teal-wash:    #E3F6F3;
 
-  --safe:         #259E5F;
-  --safe-wash:    #E3F6EC;
-  --warn:         #D97706;
-  --warn-wash:    #FDF3DF;
-  --crit:         #DC2626;
-  --crit-wash:    #FDE4E4;
+  --safe:         #248A3D;
+  --safe-wash:    #E9F6EC;
+  --warn:         #B25000;
+  --warn-wash:    #FDF1E3;
+  --crit:         #D70015;
+  --crit-wash:    #FDEAEA;
 
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "Noto Sans Mono", ui-monospace, "Courier New", monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Noto Sans Mono", monospace;
   --radius: 10px;
   --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .06);
   color-scheme: light;
@@ -36,50 +36,50 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper:       #0F1419;
-    --surface:     #171C23;
-    --surface-2:   #1F252E;
-    --surface-3:   #2A323C;
-    --ink:         #E8EAED;
-    --ink-soft:    #B8BCBF;
-    --muted:       #868B92;
-    --rule:        #333B45;
-    --accent:      #4A9EFF;
-    --accent-wash: #1A2D4D;
-    --accent-ink:  #9CC8FF;
+    --paper:       #000000;
+    --surface:     #161617;
+    --surface-2:   #1D1D1F;
+    --surface-3:   #2C2C2E;
+    --ink:         #F5F5F7;
+    --ink-soft:    #A1A1A6;
+    --muted:       #86868B;
+    --rule:        #424245;
+    --accent:      #2997FF;
+    --accent-wash: #0D2A47;
+    --accent-ink:  #6CB6FF;
     --teal:        #2DD4BF;
     --teal-wash:   #10302C;
-    --safe:        #34D399;
-    --safe-wash:   #0F2D22;
-    --warn:        #FBBF24;
-    --warn-wash:   #33270C;
-    --crit:        #F87171;
-    --crit-wash:   #3A1616;
+    --safe:        #30D158;
+    --safe-wash:   #0D2A17;
+    --warn:        #FF9F0A;
+    --warn-wash:   #33230A;
+    --crit:        #FF453A;
+    --crit-wash:   #3A1414;
     --shadow: none;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --paper:       #0F1419;
-  --surface:     #171C23;
-  --surface-2:   #1F252E;
-  --surface-3:   #2A323C;
-  --ink:         #E8EAED;
-  --ink-soft:    #B8BCBF;
-  --muted:       #868B92;
-  --rule:        #333B45;
-  --accent:      #4A9EFF;
-  --accent-wash: #1A2D4D;
-  --accent-ink:  #9CC8FF;
+  --paper:       #000000;
+  --surface:     #161617;
+  --surface-2:   #1D1D1F;
+  --surface-3:   #2C2C2E;
+  --ink:         #F5F5F7;
+  --ink-soft:    #A1A1A6;
+  --muted:       #86868B;
+  --rule:        #424245;
+  --accent:      #2997FF;
+  --accent-wash: #0D2A47;
+  --accent-ink:  #6CB6FF;
   --teal:        #2DD4BF;
   --teal-wash:   #10302C;
-  --safe:        #34D399;
-  --safe-wash:   #0F2D22;
-  --warn:        #FBBF24;
-  --warn-wash:   #33270C;
-  --crit:        #F87171;
-  --crit-wash:   #3A1616;
+  --safe:        #30D158;
+  --safe-wash:   #0D2A17;
+  --warn:        #FF9F0A;
+  --warn-wash:   #33230A;
+  --crit:        #FF453A;
+  --crit-wash:   #3A1414;
   --shadow: none;
   color-scheme: dark;
 }
@@ -103,18 +103,25 @@ code { font-family: var(--font-mono); font-size: .88em; background: var(--surfac
 
 /* ---------- barra superior ---------- */
 .topbar {
+  position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 10px 20px; background: var(--surface); border-bottom: 1px solid var(--rule);
+  height: 48px; padding: 0 22px;
+  background: rgba(255, 255, 255, 0.78); border-bottom: 1px solid var(--rule);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
 }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); }
+:root[data-theme="dark"] .topbar { background: rgba(22, 22, 23, 0.78); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .topbar { background: rgba(22, 22, 23, 0.78); }
+}
+.brand { display: flex; align-items: center; gap: 8px; color: var(--ink); }
 .brand:hover { text-decoration: none; }
-.brand-name { font-weight: 800; font-size: 17px; letter-spacing: -.02em; }
+.brand-name { font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
 .brand-tag {
-  font-size: 12px; color: var(--muted); border-left: 1px solid var(--rule); padding-left: 10px;
+  font-size: 12px; color: var(--muted); border-left: 1px solid var(--rule); padding-left: 8px;
 }
-.topnav { display: flex; gap: 18px; font-size: 13px; font-weight: 500; }
-.topnav a { color: var(--ink-soft); }
-.topnav a:hover { color: var(--accent); }
+.topnav { display: flex; gap: 28px; font-size: 13px; }
+.topnav a { color: var(--ink); opacity: .8; }
+.topnav a:hover { opacity: 1; text-decoration: none; }
 
 /* ---------- hero ---------- */
 .hero {

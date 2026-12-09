@@ -11,42 +11,32 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="js/theme-init.js"></script>
 </head>
 
 <body>
-  <div class="container">
-    <!-- Sidebar Navigation -->
-    <aside id="sidebar">
-      <div class="university-logo-container">
-        <img class="university-logo"
-          src="https://www.austral.edu.ar/wp-content/uploads/2022/10/facultades-horizontales-03.png"
-          alt="Universidad Austral - Facultad de Ingeniería" />
-      </div>
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-brand" href="index.html"><img src="favicon.svg" alt="" width="20" height="20" /><span>dronelm</span></a>
+      <nav class="nav-links" aria-label="Sitio">
+        <a href="index.html" aria-current="page">Resumen</a>
+        <a href="grafo-de-control.html">Grafo de control</a>
+        <a href="explorador.html">Explorador 3D</a>
+        <a href="informe/00-COVER.html">Informe</a>
+        <a class="out" href="https://github.com/georgsmeinung/dronelm" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar modo claro u oscuro">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+      </button>
+    </div>
+  </header>
 
-      <div class="thesis-meta">
-        <h4>Tesis de Maestría</h4>
-        <div class="thesis-meta-item">
-          <span class="meta-label">Alumno</span>
-          <span class="meta-value"><a href="https://jorgenicolau.ar/" target="_blank">Jorge E.
-              Nicolau</a></span>
-        </div>
-        <div class="thesis-meta-item">
-          <span class="meta-label">Directores</span>
-          <span class="meta-value">
-            <a href="https://www.linkedin.com/in/rodrigodelrosso/" target="_blank">Rodrigo Del Rosso</a><br />
-            <a href="https://www.linkedin.com/in/ezequiel-nuske-15137862/" target="_blank">Ezequiel Nuske</a>
-          </span>
-        </div>
-        <div class="thesis-meta-item">
-          <span class="meta-label">Período</span>
-          <span class="meta-value">2024 / 2026</span>
-        </div>
-      </div>
-
-      <nav>
-        <h5>Navegación</h5>
+  <nav class="subnav" aria-label="Navegación">
+    <div class="wrap">
+      <h5>Navegación</h5>
         <ul>
           <li><a href="#actualizaciones">Actualizaciones Recientes</a></li>
           <li><a href="#introduccion" class="active">Resumen Ejecutivo</a></li>
@@ -60,17 +50,14 @@
           <li><a href="#instalacion">Instalación y Uso</a></li>
           <li><a href="#informe">Informe de Tesis</a></li>
         </ul>
-        <a class="nav-page" href="grafo-de-control.html">Grafo de Control Táctico</a>
-        <a class="nav-page" href="explorador.html">Explorador interactivo (3D)</a>
-        <a class="nav-page" href="informe/00-COVER.html">Informe de Tesis (HTML)</a>
-        <a class="nav-page" href="informe/tesis-dronelm.pdf">Informe de Tesis (PDF)</a>
-        <a class="nav-page" href="https://github.com/georgsmeinung/dronelm" target="_blank" rel="noopener">Repositorio en GitHub</a>
-      </nav>
-    </aside>
+    </div>
+  </nav>
 
-    <!-- Main Content Area -->
-    <main>
-      <header>
+  <main>
+    <header class="hero">
+      <div class="wrap">
+        <img class="university-logo" src="https://www.austral.edu.ar/wp-content/uploads/2022/10/facultades-horizontales-03.png"
+          alt="Universidad Austral - Facultad de Ingeniería" />
         <h1>Navegación Autónoma de Drones en Entornos Urbanos Simulados con Visión Monocular: Flujo Óptico, Profundidad Estimada y los Límites de un Modelo de Visión-Lenguaje Pequeño</h1>
         <p class="lead-subtitle">
           Documentación técnica y resumen de la tesis de posgrado de la <strong>Maestría en Ciencia de Datos</strong> de
@@ -88,7 +75,19 @@
           <span class="badge-pill badge-green">TTC AUC: 0.96–0.97</span>
           <span class="badge-pill badge-teal">FastAPI WebDCS</span>
         </div>
-      </header>
+      </div>
+    </header>
+
+    <div class="thesis-meta">
+      <div class="wrap">
+        <h4>Tesis de Maestría</h4>
+        <dl class="facts">
+          <div><dt>Alumno</dt><dd><a href="https://jorgenicolau.ar/" target="_blank">Jorge E. Nicolau</a></dd></div>
+          <div><dt>Directores</dt><dd><a href="https://www.linkedin.com/in/rodrigodelrosso/" target="_blank">Rodrigo Del Rosso</a><br /> <a href="https://www.linkedin.com/in/ezequiel-nuske-15137862/" target="_blank">Ezequiel Nuske</a></dd></div>
+          <div><dt>Período</dt><dd>2024 / 2026</dd></div>
+        </dl>
+      </div>
+    </div>
 
       <!-- Últimas actualizaciones -->
       <section id="actualizaciones">
@@ -221,9 +220,133 @@
           frecuencia dividiendo la inteligencia en dos dominios estrictamente desacoplados:
         </p>
 
-        <figure style="margin: 28px 0; background-color: var(--surface); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden;">
-          <img src="https://raw.githubusercontent.com/georgsmeinung/dronelm/refs/heads/main/informe/2026-1028 dos_cerebros.png" alt="Arquitectura en tres fases: planificación en tierra, lazo táctico a bordo y auditoría" style="width: 100%; height: auto; display: block; object-fit: contain;">
-          <figcaption style="padding: 16px; border-top: 1px solid var(--rule); text-align: left; color: var(--muted); font-size: 13px;">
+        <figure>
+          <div class="fig-scroll">
+            <svg class="dg-wide" viewBox="0 0 1040 1014" role="img" aria-label="Arquitectura en tres fases: planificación en tierra, lazo táctico a bordo y auditoría">
+            <defs>
+            <marker id="arxA" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto"><polygon class="dg-arrow" points="0 0, 10 4, 0 8" /></marker>
+            </defs>
+            <rect class="dg-band" x="8" y="8" width="298" height="656" rx="14" />
+            <text class="dg-head dg-head-g" x="24" y="38">ANTES DEL VUELO · EN TIERRA</text>
+            <text class="dg-sub" x="24" y="57">airsim-plan · WebDCS · se toleran segundos</text>
+            <rect class="dg-band" x="370" y="8" width="298" height="656" rx="14" />
+            <text class="dg-head dg-head-a" x="386" y="38">EN VUELO · A BORDO</text>
+            <text class="dg-sub" x="386" y="57">airsim-loop · 5 Hz · sin enlace con tierra</text>
+            <rect class="dg-band" x="732" y="8" width="298" height="656" rx="14" />
+            <text class="dg-head" x="748" y="38">DESPUÉS · AUDITORÍA</text>
+            <text class="dg-sub" x="748" y="57">airsim-runs · finalize_run</text>
+            <rect class="dg-box-g" x="22" y="76" width="270" height="146" rx="10" />
+            <text class="dg-title" x="38" y="106">1 · Definir la misión</text>
+            <text class="dg-txt" x="38" y="132">el operador define los waypoints</text>
+            <text class="dg-txt" x="38" y="150">a mano sobre la carta de WebDCS</text>
+            <text class="dg-txt" x="38" y="168">→ MissionManifest, validado con</text>
+            <text class="dg-txt" x="38" y="186">Pydantic: waypoints NED dentro</text>
+            <text class="dg-txt" x="38" y="204">del mapa, con z &lt; 0</text>
+            <rect class="dg-box-g" x="22" y="236" width="270" height="272" rx="10" />
+            <text class="dg-title" x="38" y="266">2 · Plan de ruta con el VLM</text>
+            <text class="dg-txt" x="38" y="292">por tramo: recta, dos en L,</text>
+            <text class="dg-txt" x="38" y="310">desvíos paralelos</text>
+            <text class="dg-txt" x="38" y="328">parche de 16 m cada 8 m sobre</text>
+            <text class="dg-txt" x="38" y="346">el mapa cenital</text>
+            <text class="dg-txt" x="38" y="364">el VLM clasifica: calle, edificio,</text>
+            <text class="dg-txt" x="38" y="382">árboles, estacionamiento,</text>
+            <text class="dg-txt" x="38" y="400">autopista elevada</text>
+            <text class="dg-txt" x="38" y="418">puntaje = P(calle) media, de los logprobs</text>
+            <text class="dg-txt" x="38" y="436">gana la mejor → waypoints VIA_*</text>
+            <text class="dg-txt" x="38" y="454">al manifiesto</text>
+            <text class="dg-txt" x="38" y="472">una vez por misión: todo el lote,</text>
+            <text class="dg-txt" x="38" y="490">mismo plan</text>
+            <rect class="dg-box" x="22" y="522" width="270" height="124" rx="10" />
+            <rect class="dg-mapbg" x="32" y="532" width="250" height="104" rx="6" />
+            <rect class="dg-bldg" x="56" y="538" width="40" height="22" rx="3" />
+            <rect class="dg-bldg" x="126" y="552" width="96" height="44" rx="3" />
+            <text class="dg-lab" x="132" y="568">edificio</text>
+            <rect class="dg-bldg" x="172" y="584" width="40" height="22" rx="3" />
+            <path class="dg-route-x" d="M48 614 L272 546" />
+            <path class="dg-route-x" d="M48 614 V546 H272" />
+            <path class="dg-route" d="M48 614 H272 V546" />
+            <circle class="dg-c-safe" cx="48" cy="614" r="6" />
+            <circle class="dg-c-acc" cx="272" cy="546" r="6" />
+            <circle class="dg-c-safe" cx="272" cy="614" r="3.5" />
+            <text class="dg-lab" x="60" y="630">inicio</text>
+            <text class="dg-lab dg-lab-g" x="264" y="608" text-anchor="end">VIA</text>
+            <rect class="dg-box" x="384" y="76" width="270" height="110" rx="10" />
+            <text class="dg-title" x="400" y="106">Sensores</text>
+            <text class="dg-txt" x="400" y="132">una cámara RGB frontal + telemetría</text>
+            <text class="dg-txt" x="400" y="150">sin LiDAR ni profundidad</text>
+            <text class="dg-txt" x="400" y="168">del simulador</text>
+            <line class="dg-edge" x1="519.0" y1="186" x2="519.0" y2="213" marker-end="url(#arxA)" />
+            <rect class="dg-focus" x="384" y="216" width="270" height="136" rx="10" />
+            <text class="dg-title" x="400" y="246">Lazo rápido · cada 200 ms</text>
+            <text class="dg-txt" x="400" y="272">flujo óptico → ObstacleField (TTC 3×3)</text>
+            <text class="dg-txt" x="400" y="290">navigate: 8 reglas en orden fijo</text>
+            <text class="dg-txt" x="400" y="308">motor: un comando por ciclo</text>
+            <text class="dg-lab-a dg-strong" x="400" y="334">el único que comanda velocidades</text>
+            <line class="dg-edge" x1="469.0" y1="352" x2="469.0" y2="401" marker-end="url(#arxA)" />
+            <line class="dg-edge" x1="569.0" y1="404" x2="569.0" y2="355" marker-end="url(#arxA)" />
+            <text class="dg-lab" x="461" y="382" text-anchor="end">frame + pose</text>
+            <text class="dg-lab" x="577" y="382">sub-meta</text>
+            <rect class="dg-box" x="384" y="404" width="270" height="172" rx="10" />
+            <text class="dg-title" x="400" y="434">Lazo lento · hilo aparte</text>
+            <text class="dg-txt" x="400" y="460">profundidad estimada desde</text>
+            <text class="dg-txt" x="400" y="478">el mismo RGB</text>
+            <text class="dg-txt" x="400" y="496">sub-metas en el mundo,</text>
+            <text class="dg-txt" x="400" y="514">ancladas a la pose</text>
+            <text class="dg-txt" x="400" y="532">barrido de 4 rumbos si el dron se traba</text>
+            <text class="dg-lab-a dg-strong" x="400" y="558">nunca frena al dron</text>
+            <text class="dg-sub" x="519" y="606" text-anchor="middle">en la configuración final, el VLM no vuela</text>
+            <rect class="dg-box" x="746" y="76" width="270" height="190" rx="10" />
+            <text class="dg-title" x="762" y="106">Registro de la corrida</text>
+            <text class="dg-txt" x="762" y="132">traza JSONL: DroneState por ciclo</text>
+            <text class="dg-txt" x="762" y="150">CSV plano y summary.json</text>
+            <text class="dg-txt" x="762" y="168">videos frontal y FollowCam</text>
+            <text class="dg-txt" x="762" y="186">fotogramas de cada consulta</text>
+            <text class="dg-txt" x="762" y="212">DistMin: hilo de auditoría aislado,</text>
+            <text class="dg-txt" x="762" y="230">la única lectura de profundidad</text>
+            <text class="dg-txt" x="762" y="248">del simulador (fuera del lazo)</text>
+            <rect class="dg-box" x="746" y="280" width="270" height="146" rx="10" />
+            <text class="dg-title" x="762" y="310">Visor HTML por corrida</text>
+            <text class="dg-txt" x="762" y="336">dos videos sincronizados por ciclo</text>
+            <text class="dg-txt" x="762" y="354">campo de obstáculos, consulta</text>
+            <text class="dg-txt" x="762" y="372">y estado</text>
+            <text class="dg-txt" x="762" y="390">tabla de ciclos navegable</text>
+            <text class="dg-txt" x="762" y="408">se abre con doble clic, sin servidor</text>
+            <rect class="dg-box" x="746" y="440" width="270" height="110" rx="10" />
+            <text class="dg-title" x="762" y="470">Análisis por lote</text>
+            <text class="dg-txt" x="762" y="496">analyze_lotes.py: permutación</text>
+            <text class="dg-txt" x="762" y="514">exacta, delta de Cliff con IC</text>
+            <text class="dg-txt" x="762" y="532">y Bonferroni</text>
+            <line class="dg-edge" x1="312" y1="286" x2="364" y2="286" marker-end="url(#arxA)" />
+            <text class="dg-lab" x="338" y="260" text-anchor="middle">manifiesto</text>
+            <text class="dg-lab" x="338" y="276" text-anchor="middle">una vez</text>
+            <line class="dg-edge" x1="674" y1="286" x2="726" y2="286" marker-end="url(#arxA)" />
+            <text class="dg-lab" x="700" y="260" text-anchor="middle">traza</text>
+            <text class="dg-lab" x="700" y="276" text-anchor="middle">por ciclo</text>
+            <rect class="dg-band" x="8" y="688" width="1024" height="318" rx="14" />
+            <text class="dg-head" x="24" y="718">QUÉ MODELO TRABAJA DÓNDE</text>
+            <rect class="dg-box-g" x="22" y="736" width="491" height="120" rx="10" />
+            <text class="dg-title" x="38" y="766">Operador (sin modelo)</text>
+            <text class="dg-txt" x="38" y="792">tierra · define los waypoints</text>
+            <text class="dg-txt" x="38" y="810">a mano, sobre la carta de WebDCS</text>
+            <text class="dg-code" x="38" y="838">manifiesto validado por esquema</text>
+            <rect class="dg-box-g" x="527" y="736" width="491" height="120" rx="10" />
+            <text class="dg-title" x="543" y="766">VLM LFM2.5-VL-1.6B</text>
+            <text class="dg-txt" x="543" y="792">tierra · plan de ruta sobre el mapa</text>
+            <text class="dg-txt" x="543" y="810">clasifica parches cenitales</text>
+            <text class="dg-code" x="543" y="838">AUC 0.81 con parches</text>
+            <rect class="dg-focus" x="22" y="870" width="491" height="120" rx="10" />
+            <text class="dg-title" x="38" y="900">Flujo óptico (DIS)</text>
+            <text class="dg-txt" x="38" y="926">a bordo · lazo rápido, 5 Hz</text>
+            <text class="dg-txt" x="38" y="944">TTC por celda, sin redes neuronales</text>
+            <text class="dg-code" x="38" y="972">AUC 0.96–0.97 guiado; en vuelo, ~azar</text>
+            <rect class="dg-focus" x="527" y="870" width="491" height="120" rx="10" />
+            <text class="dg-title" x="543" y="900">Depth Anything V2</text>
+            <text class="dg-txt" x="543" y="926">a bordo · lazo lento, ~110 ms</text>
+            <text class="dg-txt" x="543" y="944">qué sectores son volables</text>
+            <text class="dg-code" x="543" y="972">AUC 0.83–0.87 (VLM: 0.53)</text>
+            </svg>
+          </div>
+          <figcaption>
             <strong>Arquitectura desacoplada:</strong> en tierra el operador define la misión y el VLM planifica la ruta sobre el mapa cenital; a bordo, el lazo rápido es el único que comanda velocidades y el lazo lento propone sub-metas con la profundidad estimada; después, cada corrida queda auditada por ciclo.
           </figcaption>
         </figure>
@@ -284,9 +407,180 @@
             ofrece el contraste sin VLM en ningún punto.</li>
         </ul>
 
-        <figure style="margin: 28px 0; background-color: var(--surface); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden;">
-          <img src="https://raw.githubusercontent.com/georgsmeinung/dronelm/refs/heads/main/informe/2026-1028 grafo_control.png" alt="Grafo de control" style="width: 100%; height: auto; display: block; max-height: 600px; object-fit: contain;">
-          <figcaption style="padding: 16px; border-top: 1px solid var(--rule); text-align: left; color: var(--muted); font-size: 13px;">
+        <figure>
+          <div class="fig-scroll">
+            <svg class="dg-wide" viewBox="0 0 1040 858" role="img"
+              aria-label="El grafo de control en tres capas: el lazo externo da una vuelta cada 200 ms e invoca un ciclo del grafo; el grafo captura, percibe, decide con ocho reglas en orden y emite un comando; el lazo lento corre en un hilo aparte y devuelve sub-metas en coordenadas del mundo. Abajo, una línea de tiempo muestra que el dron sigue volando mientras espera la respuesta.">
+              <defs>
+                <marker id="ar2" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
+                  <polygon class="dg-arrow" points="0 0, 10 4, 0 8" />
+                </marker>
+                <marker id="ara2" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto">
+                  <polygon class="dg-arrow-a" points="0 0, 10 4, 0 8" />
+                </marker>
+              </defs>
+
+              <!-- A. lazo externo -->
+              <rect class="dg-band" x="10" y="8" width="1020" height="80" rx="14" />
+              <text class="dg-head" x="26" y="31">LAZO EXTERNO · main.py / runner.py · una vuelta cada 200 ms</text>
+              <rect class="dg-chip" x="24" y="44" width="170" height="30" rx="15" />
+              <text class="dg-name" x="109" y="63.5" text-anchor="middle">① tracker.update()</text>
+              <rect class="dg-chip" x="216" y="44" width="180" height="30" rx="15" />
+              <text class="dg-name" x="306" y="63.5" text-anchor="middle">② compute_guidance()</text>
+              <rect class="dg-chip-on" x="418" y="44" width="160" height="30" rx="15" />
+              <text class="dg-name" x="498" y="63.5" text-anchor="middle">③ graph.invoke()</text>
+              <rect class="dg-chip-on" x="600" y="44" width="160" height="30" rx="15" />
+              <text class="dg-name" x="680" y="63.5" text-anchor="middle">④ inject_corner</text>
+              <rect class="dg-chip" x="782" y="44" width="160" height="30" rx="15" />
+              <text class="dg-name" x="862" y="63.5" text-anchor="middle">⑤ registro · sleep</text>
+              <text class="dg-lab" x="956" y="63.5">↻ 200 ms</text>
+              <line class="dg-edge" x1="194" y1="59" x2="213" y2="59" marker-end="url(#ar2)" />
+              <line class="dg-edge" x1="396" y1="59" x2="415" y2="59" marker-end="url(#ar2)" />
+              <line class="dg-edge" x1="578" y1="59" x2="597" y2="59" marker-end="url(#ar2)" />
+              <line class="dg-edge" x1="760" y1="59" x2="779" y2="59" marker-end="url(#ar2)" />
+
+              <!-- ③ invoca un ciclo del grafo -->
+              <path class="dg-edge" d="M498 74 V108 H84 V192" marker-end="url(#ar2)" />
+              <text class="dg-lab" x="290" y="101" text-anchor="middle">③ ejecuta un ciclo del grafo</text>
+
+              <!-- sub-metas del lazo lento hacia ④ -->
+              <path class="dg-edge-d" d="M960 128 V108 H680 V78" marker-end="url(#ara2)" />
+              <text class="dg-lab-a" x="694" y="101">sub-meta (x, y, z) en el mundo</text>
+
+              <!-- B. grafo LangGraph -->
+              <rect class="dg-band-n" x="10" y="128" width="650" height="468" rx="14" />
+              <text class="dg-head" x="108" y="151">GRAFO LANGGRAPH · un ciclo · el único que comanda velocidades</text>
+
+              <rect class="dg-box" x="26" y="196" width="116" height="52" rx="10" />
+              <text class="dg-name" x="84" y="218" text-anchor="middle">capture</text>
+              <text class="dg-sub" x="84" y="236" text-anchor="middle">RGB + telemetría</text>
+
+              <line class="dg-edge" x1="142" y1="222" x2="155" y2="222" marker-end="url(#ar2)" />
+              <polygon class="dg-router" points="190,197 224,222 190,247 156,222" />
+              <text class="dg-lab" x="190" y="226" text-anchor="middle">¿img?</text>
+              <line class="dg-edge" x1="224" y1="222" x2="249" y2="222" marker-end="url(#ar2)" />
+              <text class="dg-lab" x="236" y="213" text-anchor="middle">sí</text>
+
+              <rect class="dg-box" x="252" y="196" width="160" height="52" rx="10" />
+              <text class="dg-name" x="332" y="218" text-anchor="middle">perception</text>
+              <text class="dg-sub" x="332" y="236" text-anchor="middle">flujo → ObstacleField</text>
+
+              <path class="dg-edge" d="M190 197 V178 H580 V193" marker-end="url(#ar2)" />
+              <text class="dg-lab" x="385" y="172" text-anchor="middle">no: sin imagen ni telemetría</text>
+              <rect class="dg-box" x="508" y="196" width="140" height="52" rx="10" />
+              <text class="dg-name" x="578" y="218" text-anchor="middle">degraded_hover</text>
+              <text class="dg-sub" x="578" y="236" text-anchor="middle">FRENAR: no se mueve</text>
+              <path class="dg-edge" d="M638 248 V436" marker-end="url(#ar2)" />
+
+              <line class="dg-edge" x1="332" y1="248" x2="332" y2="269" marker-end="url(#ar2)" />
+
+              <!-- navigate: cascada de reglas -->
+              <rect class="dg-box" x="26" y="272" width="470" height="304" rx="10" />
+              <text class="dg-name" x="44" y="298">navigate · brazo depth2loop (slm)</text>
+              <text class="dg-sub" x="44" y="320">antes de las reglas: StallDetector.update() · StrategicLayer.tick()</text>
+              <text class="dg-sub" x="44" y="340">gana la primera regla que se cumple ↓</text>
+
+              <g class="dg-rule"><circle class="dg-badge" cx="50" cy="364" r="9" /><text class="dg-badge-t" x="50" y="367.5" text-anchor="middle">1</text>
+                <text class="dg-txt" x="66" y="368">barrido de deadlock en curso</text><text class="dg-act dg-c-crit" x="300" y="368">→ seguir el barrido</text></g>
+              <g class="dg-rule"><circle class="dg-badge" cx="50" cy="385" r="9" /><text class="dg-badge-t" x="50" y="388.5" text-anchor="middle">2</text>
+                <text class="dg-txt" x="66" y="389">trabado 10 ciclos / 10 s sin avance</text><text class="dg-act dg-c-crit" x="300" y="389">→ DEADLOCK: barrido</text></g>
+              <g class="dg-rule"><circle class="dg-badge" cx="50" cy="406" r="9" /><text class="dg-badge-t" x="50" y="409.5" text-anchor="middle">3</text>
+                <text class="dg-txt" x="66" y="410">maniobra comprometida</text><text class="dg-act dg-c-mut" x="300" y="410">→ continuarla</text></g>
+              <g class="dg-rule"><circle class="dg-badge" cx="50" cy="427" r="9" /><text class="dg-badge-t" x="50" y="430.5" text-anchor="middle">4</text>
+                <text class="dg-txt" x="66" y="431">contacto IMU o muro ciego</text><text class="dg-act dg-c-warn" x="300" y="431">→ evasive_node</text></g>
+              <g class="dg-rule"><circle class="dg-badge" cx="50" cy="448" r="9" /><text class="dg-badge-t" x="50" y="451.5" text-anchor="middle">5</text>
+                <text class="dg-txt" x="66" y="452">altitud &lt; 4.5 m (piso óptico)</text><text class="dg-act dg-c-safe" x="300" y="452">→ reactive_node</text></g>
+              <g class="dg-rule"><circle class="dg-badge" cx="50" cy="469" r="9" /><text class="dg-badge-t" x="50" y="472.5" text-anchor="middle">6</text>
+                <text class="dg-txt" x="66" y="473">waypoint bajo un techo</text><text class="dg-act dg-c-warn" x="300" y="473">→ PERDER_ALTURA</text></g>
+              <g class="dg-rule"><circle class="dg-badge" cx="50" cy="490" r="9" /><text class="dg-badge-t" x="50" y="493.5" text-anchor="middle">7</text>
+                <text class="dg-txt" x="66" y="494">TTC centro ≤ 3.2 s</text><text class="dg-act dg-c-warn" x="300" y="494">→ evadir / GIRAR_90 *</text></g>
+              <g class="dg-rule"><circle class="dg-badge" cx="50" cy="511" r="9" /><text class="dg-badge-t" x="50" y="514.5" text-anchor="middle">7b</text>
+                <text class="dg-txt" x="66" y="515">TTC ≤ 4.6 s o centro bloqueado</text><text class="dg-act dg-c-warn" x="300" y="515">→ evasive_node</text></g>
+              <g class="dg-rule"><circle class="dg-badge" cx="50" cy="532" r="9" /><text class="dg-badge-t" x="50" y="535.5" text-anchor="middle">8</text>
+                <text class="dg-txt" x="66" y="536">nada de lo anterior</text><text class="dg-act dg-c-safe" x="300" y="536">→ guiado nominal</text></g>
+              <text class="dg-lab" x="44" y="562">* GIRAR_90 si el muro tapa &gt; 60 %; consulta ya al lazo lento</text>
+
+              <!-- motor -->
+              <line class="dg-edge" x1="496" y1="478" x2="509" y2="478" marker-end="url(#ar2)" />
+              <rect class="dg-box" x="512" y="440" width="136" height="76" rx="10" />
+              <text class="dg-name" x="580" y="464" text-anchor="middle">motor</text>
+              <text class="dg-sub" x="580" y="484" text-anchor="middle">acción → velocidades</text>
+              <text class="dg-sub" x="580" y="502" text-anchor="middle">1 comando por ciclo</text>
+              <text class="dg-lab" x="580" y="540" text-anchor="middle">END → vuelve a ④</text>
+
+              <!-- llamadas al lazo lento -->
+              <line class="dg-edge-d" x1="496" y1="300" x2="690" y2="300" marker-end="url(#ara2)" />
+              <text class="dg-lab-a" x="564" y="292" text-anchor="middle">tick(): frame + pose</text>
+              <line class="dg-edge-d" x1="496" y1="385" x2="690" y2="385" marker-end="url(#ara2)" />
+              <text class="dg-lab-a" x="564" y="377" text-anchor="middle">regla 2</text>
+
+              <!-- C. lazo lento -->
+              <rect class="dg-band-a" x="676" y="128" width="354" height="468" rx="14" />
+              <text class="dg-head dg-head-a" x="692" y="151">LAZO LENTO · hilo aparte · nunca comanda</text>
+
+              <rect class="dg-focus" x="694" y="168" width="320" height="156" rx="10" />
+              <text class="dg-name-a" x="712" y="192">Capa estratégica</text>
+              <text class="dg-txt" x="712" y="216">fuente: profundidad estimada (DA-V2)</text>
+              <text class="dg-txt" x="712" y="235">cada 1 s · ~110 ms por consulta</text>
+              <text class="dg-txt" x="712" y="254">grilla 3×3: libre si p5 ≥ 15 m</text>
+              <text class="dg-txt" x="712" y="273">ancla: la pose del fotograma pedido</text>
+              <text class="dg-txt" x="712" y="292">→ sub-meta a 15 m hacia el sector libre</text>
+              <text class="dg-txt" x="712" y="311">   más cercano a la meta</text>
+
+              <rect class="dg-focus" x="694" y="344" width="320" height="124" rx="10" />
+              <text class="dg-name-a" x="712" y="368">Barrido de deadlock</text>
+              <text class="dg-txt" x="712" y="392">gira a 4 rumbos y asienta en cada uno</text>
+              <text class="dg-txt" x="712" y="411">profundidad: transitable si p5 ≥ 15 m</text>
+              <text class="dg-txt" x="712" y="430">→ sub-meta al rumbo más cercano a la meta</text>
+              <text class="dg-txt" x="712" y="449">sin ninguno o con falla: GANAR_ALTURA</text>
+
+              <rect class="dg-box" x="694" y="488" width="320" height="68" rx="10" />
+              <text class="dg-name" x="712" y="514">DeliberationService</text>
+              <text class="dg-sub" x="712" y="536">hilo worker · cola de 1 · descarta &gt; 10 s</text>
+
+              <!-- D. linea de tiempo -->
+              <rect class="dg-band" x="10" y="616" width="1020" height="234" rx="14" />
+              <text class="dg-head" x="26" y="641">POR QUÉ EL DRON NO FRENA · un pedido al lazo lento a lo largo de 10 ciclos</text>
+              <circle class="dg-c-safe" cx="640" cy="637" r="5" /><text class="dg-lab" x="650" y="641">guiado</text>
+              <circle class="dg-c-warn" cx="712" cy="637" r="5" /><text class="dg-lab" x="722" y="641">evasión / giro</text>
+              <circle class="dg-c-crit" cx="834" cy="637" r="5" /><text class="dg-lab" x="844" y="641">deadlock</text>
+              <circle class="dg-c-acc" cx="924" cy="637" r="5" /><text class="dg-lab" x="934" y="641">lazo lento</text>
+
+              <text class="dg-txt" x="26" y="679">lazo rápido · 5 Hz</text>
+              <text class="dg-txt" x="26" y="733">profundidad · 1 s</text>
+              <text class="dg-txt" x="26" y="779">vlm · 3 s (opcional)</text>
+
+              <rect class="dg-cyc" x="160" y="660" width="81" height="28" rx="6" /><text class="dg-lab" x="200.5" y="678.5" text-anchor="middle">ciclo 0</text>
+              <rect class="dg-cyc" x="245" y="660" width="81" height="28" rx="6" /><text class="dg-lab" x="285.5" y="678.5" text-anchor="middle">ciclo 1</text>
+              <rect class="dg-cyc" x="330" y="660" width="81" height="28" rx="6" /><text class="dg-lab" x="370.5" y="678.5" text-anchor="middle">ciclo 2</text>
+              <rect class="dg-cyc" x="415" y="660" width="81" height="28" rx="6" /><text class="dg-lab" x="455.5" y="678.5" text-anchor="middle">ciclo 3</text>
+              <rect class="dg-cyc" x="500" y="660" width="81" height="28" rx="6" /><text class="dg-lab" x="540.5" y="678.5" text-anchor="middle">ciclo 4</text>
+              <rect class="dg-cyc" x="585" y="660" width="81" height="28" rx="6" /><text class="dg-lab" x="625.5" y="678.5" text-anchor="middle">ciclo 5</text>
+              <rect class="dg-cyc" x="670" y="660" width="81" height="28" rx="6" /><text class="dg-lab" x="710.5" y="678.5" text-anchor="middle">ciclo 6</text>
+              <rect class="dg-cyc" x="755" y="660" width="81" height="28" rx="6" /><text class="dg-lab" x="795.5" y="678.5" text-anchor="middle">ciclo 7</text>
+              <rect class="dg-cyc" x="840" y="660" width="81" height="28" rx="6" /><text class="dg-lab" x="880.5" y="678.5" text-anchor="middle">ciclo 8</text>
+              <rect class="dg-cyc" x="925" y="660" width="81" height="28" rx="6" /><text class="dg-lab" x="965.5" y="678.5" text-anchor="middle">ciclo 9</text>
+
+              <line class="dg-tick" x1="160" y1="654" x2="160" y2="792" />
+              <text class="dg-lab-a" x="166" y="707">ancla: pose del ciclo 0</text>
+
+              <rect class="dg-bar-a" x="160" y="720" width="47" height="18" rx="4" />
+              <polygon class="dg-c-acc" points="250,721 258,729 250,737 242,729" />
+              <text class="dg-lab" x="266" y="733">sub-meta aplicada en el ciclo 1</text>
+              <rect class="dg-bar-a" x="585" y="720" width="47" height="18" rx="4" />
+              <polygon class="dg-c-acc" points="675,721 683,729 675,737 667,729" />
+              <text class="dg-lab" x="691" y="733">siguiente consulta, 1 s después</text>
+
+              <rect class="dg-bar-m" x="160" y="766" width="340" height="18" rx="4" />
+              <text class="dg-bar-t" x="330" y="779" text-anchor="middle">inferencia ~0.8 s · el dron sigue volando</text>
+              <polygon class="dg-c-acc" points="590,767 598,775 590,783 582,775" />
+              <text class="dg-lab" x="606" y="779">sub-meta en el ciclo 5, calculada con la pose del ciclo 0</text>
+
+              <text class="dg-txt" x="26" y="816">Mientras el pedido está en vuelo, el lazo rápido comanda un ciclo cada 200 ms. La respuesta se descarta si tiene</text>
+              <text class="dg-txt" x="26" y="835">más de 10 s, si cambió el waypoint o si la sub-meta ya quedó atrás; nunca se reemplaza por un valor por defecto.</text>
+            </svg>
+          </div>
+          <figcaption>
             <strong>Grafo de control:</strong> el lazo rápido es el único que comanda velocidades; el lazo lento consulta a su fuente (hoy, la profundidad estimada) de forma asíncrona y devuelve sub-metas en coordenadas del mundo, que el bucle externo inserta en el <code>WaypointTracker</code>.
           </figcaption>
         </figure>
@@ -315,9 +609,140 @@
           de su profundidad estimada es ≥ 15 m: AUC 0.83 contra la etiqueta de referencia, frente a 0.53 del VLM.
         </p>
 
-        <figure style="margin: 28px 0; background-color: var(--surface); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden;">
-          <img src="https://raw.githubusercontent.com/georgsmeinung/dronelm/refs/heads/main/informe/2026-1028 pipeline_percepcion.png" alt="Pipeline de percepción del lazo rápido: flujo óptico, derotación, foco de expansión, TTC y ObstacleField" style="width: 100%; height: auto; display: block; object-fit: contain;">
-          <figcaption style="padding: 16px; border-top: 1px solid var(--rule); text-align: left; color: var(--muted); font-size: 13px;">
+        <figure>
+          <div class="fig-scroll">
+            <svg class="dg-wide" viewBox="0 0 1040 788" role="img" aria-label="Pipeline de percepción del lazo rápido: flujo óptico, derotación, foco de expansión, TTC y ObstacleField">
+            <defs>
+            <marker id="arxP" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto"><polygon class="dg-arrow" points="0 0, 10 4, 0 8" /></marker>
+            <marker id="arvP" viewBox="0 0 10 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><polygon class="dg-arrow-a" points="0 0, 10 4, 0 8" /></marker>
+            </defs>
+            <text class="dg-head dg-head-a" x="10" y="28">LAZO RÁPIDO · CADA CICLO DE 200 MS · SIN REDES NEURONALES</text>
+            <text class="dg-code" x="10" y="48">airsim-loop/src/perception/flow_ttc.py · FlowTTCEstimator</text>
+            <rect class="dg-box-b" x="8" y="68" width="309" height="150" rx="10" />
+            <circle class="dg-c-acc" cx="34" cy="94" r="12" />
+            <text class="dg-num" x="34" y="98.5" text-anchor="middle">1</text>
+            <text class="dg-title" x="54" y="99">Par de fotogramas</text>
+            <text class="dg-txt" x="148" y="140">RGB a 640 px de ancho</text>
+            <text class="dg-txt" x="148" y="158">más la actitud de la</text>
+            <text class="dg-txt" x="148" y="176">telemetría (φ, θ, ψ)</text>
+            <rect class="dg-frame" x="28" y="124" width="66" height="48" rx="4" />
+            <text class="dg-code" x="34" y="140">t-1</text>
+            <rect class="dg-frame" x="58" y="148" width="72" height="52" rx="4" />
+            <text class="dg-code" x="66" y="165">t</text>
+            <rect class="dg-box-b" x="365" y="68" width="309" height="150" rx="10" />
+            <circle class="dg-c-acc" cx="391" cy="94" r="12" />
+            <text class="dg-num" x="391" y="98.5" text-anchor="middle">2</text>
+            <text class="dg-title" x="411" y="99">Flujo óptico</text>
+            <text class="dg-txt" x="505" y="140">denso, con DIS (OpenCV):</text>
+            <text class="dg-txt" x="505" y="158">un vector de movimiento</text>
+            <text class="dg-txt" x="505" y="176">por píxel</text>
+            <line class="dg-vec" x1="401.8" y1="136.8" x2="390.5" y2="125.5" marker-end="url(#arvP)" />
+            <line class="dg-vec" x1="435.0" y1="138.0" x2="435.0" y2="122.0" marker-end="url(#arvP)" />
+            <line class="dg-vec" x1="468.2" y1="136.8" x2="479.5" y2="125.5" marker-end="url(#arvP)" />
+            <line class="dg-vec" x1="403.0" y1="162.0" x2="387.0" y2="162.0" marker-end="url(#arvP)" />
+            <circle class="dg-c-acc" cx="435" cy="162" r="2.5" />
+            <line class="dg-vec" x1="467.0" y1="162.0" x2="483.0" y2="162.0" marker-end="url(#arvP)" />
+            <line class="dg-vec" x1="401.8" y1="187.2" x2="390.5" y2="198.5" marker-end="url(#arvP)" />
+            <line class="dg-vec" x1="435.0" y1="186.0" x2="435.0" y2="202.0" marker-end="url(#arvP)" />
+            <line class="dg-vec" x1="468.2" y1="187.2" x2="479.5" y2="198.5" marker-end="url(#arvP)" />
+            <rect class="dg-box-b" x="722" y="68" width="309" height="150" rx="10" />
+            <circle class="dg-c-acc" cx="748" cy="94" r="12" />
+            <text class="dg-num" x="748" y="98.5" text-anchor="middle">3</text>
+            <text class="dg-title" x="768" y="99">Derotación</text>
+            <text class="dg-txt" x="862" y="140">proyecta Δφ, Δθ, Δψ sobre</text>
+            <text class="dg-txt" x="862" y="158">el plano focal y lo resta:</text>
+            <text class="dg-txt" x="862" y="176">queda solo el avance</text>
+            <text class="dg-code" x="794" y="136" text-anchor="middle">flujo medido</text>
+            <text class="dg-code" x="794" y="156" text-anchor="middle">− rotación (IMU)</text>
+            <line class="dg-rule-l" x1="738" y1="168" x2="850" y2="168" />
+            <text class="dg-code dg-code-a" x="794" y="188" text-anchor="middle">= traslación</text>
+            <rect class="dg-box-b" x="8" y="262" width="309" height="150" rx="10" />
+            <circle class="dg-c-acc" cx="34" cy="288" r="12" />
+            <text class="dg-num" x="34" y="292.5" text-anchor="middle">4</text>
+            <text class="dg-title" x="54" y="293">Foco de expansión</text>
+            <text class="dg-txt" x="148" y="334">punto de fuga del avance:</text>
+            <text class="dg-txt" x="148" y="352">mínimos cuadrados con</text>
+            <text class="dg-txt" x="148" y="370">recorte de atípicos</text>
+            <line class="dg-vec" x1="90" y1="352" x2="114" y2="352" marker-end="url(#arvP)" />
+            <line class="dg-vec" x1="70" y1="352" x2="46" y2="352" marker-end="url(#arvP)" />
+            <line class="dg-vec" x1="80" y1="362" x2="80" y2="386" marker-end="url(#arvP)" />
+            <line class="dg-vec" x1="80" y1="342" x2="80" y2="318" marker-end="url(#arvP)" />
+            <line class="dg-vec" x1="87" y1="359" x2="103.8" y2="375.8" marker-end="url(#arvP)" />
+            <line class="dg-vec" x1="73" y1="359" x2="56.2" y2="375.8" marker-end="url(#arvP)" />
+            <line class="dg-vec" x1="87" y1="345" x2="103.8" y2="328.2" marker-end="url(#arvP)" />
+            <line class="dg-vec" x1="73" y1="345" x2="56.2" y2="328.2" marker-end="url(#arvP)" />
+            <circle class="dg-foe" cx="80" cy="352" r="6" />
+            <text class="dg-lab dg-lab-c" x="120" y="398" text-anchor="middle">FOE</text>
+            <rect class="dg-box-b" x="365" y="262" width="309" height="150" rx="10" />
+            <circle class="dg-c-acc" cx="391" cy="288" r="12" />
+            <text class="dg-num" x="391" y="292.5" text-anchor="middle">5</text>
+            <text class="dg-title" x="411" y="293">TTC por píxel</text>
+            <text class="dg-txt" x="505" y="334">lo que se expande rápido</text>
+            <text class="dg-txt" x="505" y="352">está cerca: tiempo a</text>
+            <text class="dg-txt" x="505" y="370">colisión en segundos</text>
+            <text class="dg-code" x="437" y="330" text-anchor="middle">TTC(p) =</text>
+            <text class="dg-code" x="437" y="352" text-anchor="middle">‖p − FOE‖ · Δt</text>
+            <line class="dg-rule-l" x1="381" y1="362" x2="493" y2="362" />
+            <text class="dg-code" x="437" y="382" text-anchor="middle">‖v_tras(p)‖</text>
+            <rect class="dg-box-b" x="722" y="262" width="309" height="150" rx="10" />
+            <circle class="dg-c-acc" cx="748" cy="288" r="12" />
+            <text class="dg-num" x="748" y="292.5" text-anchor="middle">6</text>
+            <text class="dg-title" x="768" y="293">ObstacleField</text>
+            <text class="dg-txt" x="862" y="334">grilla 3×3: ocupación,</text>
+            <text class="dg-txt" x="862" y="352">TTC, divergencia y</text>
+            <text class="dg-txt" x="862" y="370">confianza → navigate</text>
+            <rect class="dg-cell-s" x="746" y="312" width="29" height="27" rx="4" />
+            <rect class="dg-cell-s" x="778" y="312" width="29" height="27" rx="4" />
+            <rect class="dg-cell-s" x="810" y="312" width="29" height="27" rx="4" />
+            <rect class="dg-cell-w" x="746" y="342" width="29" height="27" rx="4" />
+            <rect class="dg-cell-c" x="778" y="342" width="29" height="27" rx="4" />
+            <rect class="dg-cell-s" x="810" y="342" width="29" height="27" rx="4" />
+            <rect class="dg-cell-s" x="746" y="372" width="29" height="27" rx="4" />
+            <rect class="dg-cell-w" x="778" y="372" width="29" height="27" rx="4" />
+            <rect class="dg-cell-s" x="810" y="372" width="29" height="27" rx="4" />
+            <text class="dg-code dg-code-c" x="792.5" y="360" text-anchor="middle">2.4</text>
+            <line class="dg-edge" x1="323" y1="143.0" x2="359" y2="143.0" marker-end="url(#arxP)" />
+            <line class="dg-edge" x1="680" y1="143.0" x2="716" y2="143.0" marker-end="url(#arxP)" />
+            <line class="dg-edge" x1="323" y1="337.0" x2="359" y2="337.0" marker-end="url(#arxP)" />
+            <line class="dg-edge" x1="680" y1="337.0" x2="716" y2="337.0" marker-end="url(#arxP)" />
+            <path class="dg-edge" d="M876.5 222 V240 H162.5 V258" marker-end="url(#arxP)" />
+            <rect class="dg-band" x="8" y="436" width="1024" height="168" rx="14" />
+            <text class="dg-head" x="24" y="466">UMBRALES · ROC CONTRA PROFUNDIDAD DE REFERENCIA (ÍNDICE DE YOUDEN)</text>
+            <rect class="dg-c-crit" x="40" y="484" width="384" height="14" rx="3" />
+            <rect class="dg-c-warn" x="426" y="484" width="166" height="14" rx="3" />
+            <rect class="dg-c-safe" x="594" y="484" width="406" height="14" rx="3" />
+            <text class="dg-code" x="40" y="516" text-anchor="start">0 s</text>
+            <text class="dg-code" x="424" y="516" text-anchor="middle">3.2 s</text>
+            <text class="dg-code" x="592" y="516" text-anchor="middle">4.6 s</text>
+            <text class="dg-code" x="1000" y="516" text-anchor="end">∞</text>
+            <circle class="dg-c-crit" cx="45" cy="538" r="5" />
+            <text class="dg-txt" x="58" y="542">peligro frontal (τ = 2 s, AUC 0.97) → evadir o GIRAR_90</text>
+            <circle class="dg-c-warn" cx="45" cy="560" r="5" />
+            <text class="dg-txt" x="58" y="564">advertencia (τ = 3 s, AUC 0.96)</text>
+            <circle class="dg-c-safe" cx="45" cy="582" r="5" />
+            <text class="dg-txt" x="58" y="586">despejado o sin evidencia → guiado nominal</text>
+            <rect class="dg-band" x="8" y="624" width="504" height="156" rx="14" />
+            <text class="dg-head dg-head-c" x="24" y="654">PUNTOS CIEGOS DEL FLUJO</text>
+            <circle class="dg-c-mut" cx="28.0" cy="678" r="2.5" />
+            <text class="dg-txt" x="38" y="682">Sin traslación (hover, giro en el lugar, FRENAR): no hay evidencia</text>
+            <circle class="dg-c-mut" cx="28.0" cy="702" r="2.5" />
+            <text class="dg-txt" x="38" y="706">Obstáculo centrado en el foco de expansión: su flujo se anula</text>
+            <circle class="dg-c-mut" cx="28.0" cy="726" r="2.5" />
+            <text class="dg-txt" x="38" y="730">Estructuras finas (mallas, cables): casi no generan divergencia</text>
+            <circle class="dg-c-mut" cx="28.0" cy="750" r="2.5" />
+            <text class="dg-txt" x="38" y="754">Debajo de 4.5 m, el suelo en movimiento produce TTC falsos</text>
+            <rect class="dg-band" x="528" y="624" width="504" height="156" rx="14" />
+            <text class="dg-head dg-head-g" x="544" y="654">CÓMO SE CUBREN</text>
+            <circle class="dg-c-mut" cx="548.0" cy="678" r="2.5" />
+            <text class="dg-txt" x="558" y="682">StallDetector: contacto IMU y muro ciego (regla 4), bloqueo (regla 2)</text>
+            <circle class="dg-c-mut" cx="548.0" cy="702" r="2.5" />
+            <text class="dg-txt" x="558" y="706">Profundidad estimada en el lazo lento (Depth Anything V2): sale</text>
+            <text class="dg-txt" x="558" y="724">del mismo RGB y no necesita traslación (~110 ms, AUC 0.83–0.87)</text>
+            <circle class="dg-c-mut" cx="548.0" cy="744" r="2.5" />
+            <text class="dg-txt" x="558" y="748">Piso óptico: debajo de 4.5 m, guiado sin evasión por flujo (regla 5)</text>
+            </svg>
+          </div>
+          <figcaption>
             <strong>Pipeline de percepción:</strong> flujo óptico denso, derotación por la actitud, foco de expansión y TTC por celda, sin detectores neuronales; abajo, los umbrales calibrados con ROC y los puntos ciegos del flujo con lo que los cubre.
           </figcaption>
         </figure>
@@ -750,45 +1175,27 @@ python -m uvicorn webdcs.main:app --reload</code></pre>
         <p style="margin-top:1rem;font-size:0.875rem;color:var(--text-muted,#888);">Para regenerar: <code>.\informe\build.ps1</code> desde la raíz del repositorio.</p>
       </section>
 
-      <footer>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-meta">
         <p>Facultad de Ingeniería — Maestría en Ciencia de Datos — Universidad Austral</p>
         <p>Repositorio: georgsmeinung/dronelm</p>
         <p>Fecha de actualización: 2026-11-12</p>
-      </footer>
-    </main>
-  </div>
+      </div>
+      <nav aria-label="Páginas del sitio">
+        <a class="nav-page" href="grafo-de-control.html">Grafo de Control Táctico</a>
+        <a class="nav-page" href="explorador.html">Explorador interactivo (3D)</a>
+        <a class="nav-page" href="informe/00-COVER.html">Informe de Tesis (HTML)</a>
+        <a class="nav-page" href="informe/tesis-dronelm.pdf">Informe de Tesis (PDF)</a>
+        <a class="nav-page" href="https://github.com/georgsmeinung/dronelm" target="_blank" rel="noopener">Repositorio en GitHub</a>
+      </nav>
+    </div>
+  </footer>
 
-  <!-- Responsive Active Section Highlight script -->
-  <script id="active-nav-script">
-    (function() {
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initNav);
-      } else {
-        initNav();
-      }
+  <script src="js/site.js"></script>
 
-      function initNav() {
-        const observer = new IntersectionObserver(function(entries) {
-          entries.forEach(function(entry) {
-            const id = entry.target.getAttribute('id');
-            if (entry.intersectionRatio > 0.1) {
-              document.querySelectorAll('nav a').forEach(function(a) {
-                a.classList.remove('active');
-                if (a.getAttribute('href') === '#' + id) {
-                  a.classList.add('active');
-                }
-              });
-            }
-          });
-        }, { threshold: [0.1, 0.2, 0.3], rootMargin: "0px 0px -70% 0px" });
-
-        const sections = document.querySelectorAll('main > section');
-        sections.forEach(function(section) {
-          observer.observe(section);
-        });
-      }
-    })();
-  </script>
   <script>
     // Evitar cualquier renderizado accidental del documento
     if (window.console && window.console.log) {

@@ -1,168 +1,183 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 712" width="1200" height="712" font-family="Inter, 'Segoe UI', sans-serif">
-  <!-- Arquitectura en tres fases: tierra, a bordo y auditoria. Fuente de informe/2026-1028 dos_cerebros.png -->
-  <style>
-    .bg   { fill: #FFFFFF; }
-    .col  { fill: #F6F8FA; stroke: #E2E8F0; stroke-width: 1.2; }
-    .card { fill: #FFFFFF; stroke: #CBD3DD; stroke-width: 1.2; }
-    .c-teal { stroke: #0F9488; stroke-width: 1.8; }
-    .c-acc  { stroke: #0066CC; stroke-width: 1.8; }
-    .c-ink  { stroke: #4A5568; stroke-width: 1.8; }
-    .w-teal { fill: #E3F6F3; } .w-acc { fill: #E6F2FF; } .w-ink { fill: #EDF0F4; }
-    .head { font-size: 13px; font-weight: 800; letter-spacing: .06em; }
-    .t-teal { fill: #0F9488; } .t-acc { fill: #0066CC; } .t-ink { fill: #2D3748; } .t-mut { fill: #718096; }
-    .sub  { font-size: 12px; fill: #718096; }
-    .ttl  { font-size: 14px; font-weight: 700; fill: #1A202C; }
-    .txt  { font-size: 12.5px; fill: #4A5568; }
-    .mono { font-family: 'Noto Sans Mono', ui-monospace, monospace; font-size: 11.5px; fill: #1A202C; }
-    .lab-s { font-size: 10.5px; fill: #718096; }
-    .lab  { font-family: 'Noto Sans Mono', ui-monospace, monospace; font-size: 11px; fill: #718096; }
-    .arrow { fill: none; stroke: #4A5568; stroke-width: 2; }
-    .big  { font-size: 22px; font-weight: 800; fill: #1A202C; letter-spacing: -.01em; }
-    .ground { fill: #EEF1F5; } .bldg { fill: #CBD3DD; }
-    .cand { fill: none; stroke: #A0AEC0; stroke-width: 2; stroke-dasharray: 5 4; }
-    .best { fill: none; stroke: #0F9488; stroke-width: 3; }
-  </style>
-  <defs>
-    <marker id="ah" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="8" orient="auto">
-      <polygon points="0 0, 10 4, 0 8" fill="#4A5568" />
-    </marker>
-  </defs>
-  <rect class="bg" x="0" y="0" width="1200" height="712" />
-
-  <!-- ===== Columna 1: tierra ===== -->
-  <rect class="col" x="20" y="20" width="370" height="480" rx="10" />
-  <text class="head t-teal" x="38" y="48">ANTES DEL VUELO · EN TIERRA</text>
-  <text class="sub" x="38" y="67">airsim-plan · WebDCS · se toleran segundos</text>
-
-  <rect class="card c-teal" x="36" y="84" width="338" height="112" rx="8" />
-  <text class="ttl" x="52" y="107">1 · Definir la misión</text>
-  <text class="txt" x="52" y="129">el operador define los waypoints a mano</text>
-  <text class="txt" x="52" y="147">   sobre la carta de WebDCS → MissionManifest</text>
-  <text class="txt" x="52" y="165">→ validado con Pydantic: waypoints NED</text>
-  <text class="txt" x="52" y="183">   dentro del mapa, con z &lt; 0</text>
-
-  <rect class="card c-teal" x="36" y="208" width="338" height="168" rx="8" />
-  <text class="ttl" x="52" y="231">2 · Plan de ruta con el VLM</text>
-  <text class="txt" x="52" y="253">por tramo: recta, dos en L, desvíos paralelos</text>
-  <text class="txt" x="52" y="271">parche de 16 m cada 8 m sobre el mapa cenital</text>
-  <text class="txt" x="52" y="289">el VLM clasifica: calle, edificio, árboles,</text>
-  <text class="txt" x="52" y="307">   estacionamiento, autopista elevada</text>
-  <text class="txt" x="52" y="325">puntaje = P(calle) media, de los logprobs</text>
-  <text class="txt" x="52" y="343">gana la mejor → waypoints VIA_* al manifiesto</text>
-  <text class="txt" x="52" y="361">una vez por misión: todo el lote, mismo plan</text>
-
-  <!-- mini mapa con candidatas -->
-  <rect class="card" x="36" y="388" width="338" height="98" rx="8" />
-  <rect class="ground" x="46" y="396" width="318" height="82" rx="4" />
-  <rect class="bldg" x="150" y="414" width="96" height="44" rx="2" />
-  <rect class="bldg" x="84" y="402" width="40" height="24" rx="2" />
-  <rect class="bldg" x="270" y="440" width="44" height="30" rx="2" />
-  <path class="cand" d="M64 466 L330 410" />
-  <path class="cand" d="M64 466 L64 410 L330 410" />
-  <path class="best" d="M64 466 L330 466 L330 410" />
-  <circle cx="64" cy="466" r="6" fill="#259E5F" />
-  <circle cx="330" cy="410" r="6" fill="#0066CC" />
-  <circle cx="330" cy="466" r="4" fill="#0F9488" />
-  <text class="lab" x="338" y="470" text-anchor="start" style="font-size:10px;fill:#0F9488">VIA</text>
-  <text class="lab" x="156" y="425" style="font-size:10px">edificio</text>
-  <text class="lab" x="74" y="477" style="font-size:10px">inicio</text>
-
-  <!-- flecha tierra -> a bordo -->
-  <line class="arrow" x1="392" y1="250" x2="446" y2="250" marker-end="url(#ah)" />
-  <text class="lab-s" x="420" y="226" text-anchor="middle">manifiesto</text>
-  <text class="lab-s" x="420" y="240" text-anchor="middle">una vez</text>
-
-  <!-- ===== Columna 2: a bordo ===== -->
-  <rect class="col" x="450" y="20" width="350" height="480" rx="10" />
-  <text class="head t-acc" x="468" y="48">EN VUELO · A BORDO</text>
-  <text class="sub" x="468" y="67">airsim-loop · 5 Hz · sin enlace con tierra</text>
-
-  <rect class="card" x="466" y="84" width="318" height="72" rx="8" />
-  <text class="ttl" x="482" y="107">Sensores</text>
-  <text class="txt" x="482" y="129">una cámara RGB frontal + telemetría</text>
-  <text class="txt" x="482" y="147">sin LiDAR ni profundidad del simulador</text>
-
-  <line class="arrow" x1="625" y1="156" x2="625" y2="176" marker-end="url(#ah)" />
-
-  <rect class="card c-acc w-acc" x="466" y="178" width="318" height="132" rx="8" />
-  <text class="ttl" x="482" y="201">Lazo rápido · cada 200 ms</text>
-  <text class="txt" x="482" y="223">flujo óptico → ObstacleField (TTC 3×3)</text>
-  <text class="txt" x="482" y="241">navigate: 8 reglas en orden fijo</text>
-  <text class="txt" x="482" y="259">motor: un comando por ciclo</text>
-  <text class="txt" x="482" y="283" style="font-weight:700;fill:#0066CC">el único que comanda velocidades</text>
-
-  <line class="arrow" x1="590" y1="310" x2="590" y2="330" marker-end="url(#ah)" />
-  <line class="arrow" x1="660" y1="330" x2="660" y2="312" marker-end="url(#ah)" />
-  <text class="lab" x="582" y="324" text-anchor="end">frame + pose</text>
-  <text class="lab" x="668" y="324">sub-meta</text>
-
-  <rect class="card c-acc" x="466" y="332" width="318" height="120" rx="8" />
-  <text class="ttl" x="482" y="355">Lazo lento · hilo aparte</text>
-  <text class="txt" x="482" y="377">profundidad estimada desde el mismo RGB</text>
-  <text class="txt" x="482" y="395">sub-metas en el mundo, ancladas a la pose</text>
-  <text class="txt" x="482" y="413">barrido de 4 rumbos si el dron se traba</text>
-  <text class="txt" x="482" y="437" style="font-weight:700;fill:#0066CC">nunca frena al dron</text>
-
-  <text class="sub" x="625" y="482" text-anchor="middle">en la configuración final, el VLM no vuela</text>
-
-  <!-- flecha a bordo -> despues -->
-  <line class="arrow" x1="802" y1="250" x2="856" y2="250" marker-end="url(#ah)" />
-  <text class="lab-s" x="830" y="226" text-anchor="middle">traza</text>
-  <text class="lab-s" x="830" y="240" text-anchor="middle">por ciclo</text>
-
-  <!-- ===== Columna 3: despues ===== -->
-  <rect class="col" x="860" y="20" width="320" height="480" rx="10" />
-  <text class="head t-ink" x="878" y="48">DESPUÉS · AUDITORÍA</text>
-  <text class="sub" x="878" y="67">airsim-runs · finalize_run</text>
-
-  <rect class="card c-ink" x="876" y="84" width="288" height="168" rx="8" />
-  <text class="ttl" x="892" y="107">Registro de la corrida</text>
-  <text class="txt" x="892" y="129">traza JSONL: DroneState por ciclo</text>
-  <text class="txt" x="892" y="147">CSV plano y summary.json</text>
-  <text class="txt" x="892" y="165">videos frontal y FollowCam</text>
-  <text class="txt" x="892" y="183">fotogramas de cada consulta</text>
-  <text class="txt" x="892" y="207">DistMin: hilo de auditoría aislado,</text>
-  <text class="txt" x="892" y="225">   la única lectura de profundidad</text>
-  <text class="txt" x="892" y="243">   del simulador (fuera del lazo)</text>
-
-  <rect class="card c-ink" x="876" y="264" width="288" height="110" rx="8" />
-  <text class="ttl" x="892" y="287">Visor HTML por corrida</text>
-  <text class="txt" x="892" y="309">dos videos sincronizados por ciclo</text>
-  <text class="txt" x="892" y="327">campo de obstáculos, consulta y estado</text>
-  <text class="txt" x="892" y="345">tabla de ciclos navegable</text>
-  <text class="txt" x="892" y="363">se abre con doble clic, sin servidor</text>
-
-  <rect class="card c-ink" x="876" y="386" width="288" height="100" rx="8" />
-  <text class="ttl" x="892" y="409">Análisis por lote</text>
-  <text class="txt" x="892" y="431">analyze_lotes.py: permutación</text>
-  <text class="txt" x="892" y="449">exacta, delta de Cliff con IC</text>
-  <text class="txt" x="892" y="467">y Bonferroni</text>
-
-  <!-- ===== Banda inferior: que modelo trabaja donde ===== -->
-  <rect class="col" x="20" y="520" width="1160" height="172" rx="10" />
-  <text class="head t-ink" x="38" y="548">QUÉ MODELO TRABAJA DÓNDE</text>
-
-  <rect class="card c-teal" x="36" y="562" width="272" height="114" rx="8" />
-  <text class="ttl" x="52" y="586">Operador (sin modelo)</text>
-  <text class="txt" x="52" y="608">tierra · define los waypoints</text>
-  <text class="txt" x="52" y="626">a mano, sobre la carta de WebDCS</text>
-  <text class="lab" x="52" y="660">manifiesto validado por esquema</text>
-
-  <rect class="card c-teal" x="320" y="562" width="272" height="114" rx="8" />
-  <text class="ttl" x="336" y="586">VLM LFM2.5-VL-1.6B</text>
-  <text class="txt" x="336" y="608">tierra · plan de ruta sobre el mapa</text>
-  <text class="txt" x="336" y="626">clasifica parches cenitales</text>
-  <text class="lab" x="336" y="660">AUC 0.81 con parches</text>
-
-  <rect class="card c-acc" x="604" y="562" width="272" height="114" rx="8" />
-  <text class="ttl" x="620" y="586">Flujo óptico (DIS)</text>
-  <text class="txt" x="620" y="608">a bordo · lazo rápido, 5 Hz</text>
-  <text class="txt" x="620" y="626">TTC por celda, sin redes neuronales</text>
-  <text class="lab" x="620" y="660">AUC 0.96–0.97 guiado; en vuelo, ~azar</text>
-
-  <rect class="card c-acc" x="888" y="562" width="276" height="114" rx="8" />
-  <text class="ttl" x="904" y="586">Depth Anything V2</text>
-  <text class="txt" x="904" y="608">a bordo · lazo lento, ~110 ms</text>
-  <text class="txt" x="904" y="626">qué sectores son volables</text>
-  <text class="lab" x="904" y="660">AUC 0.83–0.87 (VLM: 0.53)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1014" viewBox="0 0 1040 1014" role="img" aria-label="Arquitectura en tres fases: planificación en tierra, lazo táctico a bordo y auditoría">
+<!-- Fuente de informe/2026-1028 dos_cerebros.png. Generado desde docs/index.html (mismo dibujo que el sitio). -->
+<style>
+.dg-box    { fill: #ffffff;   stroke: #86868b; stroke-width: 1.2; }
+.dg-router { fill: #f5f5f7; stroke: #86868b; stroke-width: 1.2; stroke-dasharray: 5 3; }
+.dg-focus  { fill: #e8f1fb; stroke: #0066cc; stroke-width: 1.4; }
+.dg-edge   { fill: none; stroke: #6e6e73; stroke-width: 1.3; }
+.dg-edge-a { fill: none; stroke: #0066cc;   stroke-width: 1.8; }
+.dg-name   { font-family: Consolas, "SF Mono", Menlo, "Liberation Mono", monospace; font-size: 13px; font-weight: 500; letter-spacing: 0; fill: #1d1d1f; }
+.dg-name-a { font-family: Consolas, "SF Mono", Menlo, "Liberation Mono", monospace; font-size: 13px; font-weight: 700; letter-spacing: 0; fill: #004e9e; }
+.dg-sub    { font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 12px; letter-spacing: 0; fill: #6e6e73; }
+.dg-lab    { font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 12px; letter-spacing: 0; fill: #6e6e73; }
+.dg-lab-a  { font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 12px; letter-spacing: 0; fill: #0066cc; font-weight: 600; }
+.dg-arrow  { fill: #6e6e73; }
+.dg-arrow-a{ fill: #0066cc; }
+.dg-arrow-h{ fill: #1d1d1f; }
+.dg-band   { fill: #f5f5f7; stroke: none; }
+.dg-band-n { fill: none; stroke: #d2d2d7; stroke-width: 1.2; stroke-dasharray: 6 4; }
+.dg-band-a { fill: #e8f1fb; fill-opacity: .35; stroke: #0066cc; stroke-opacity: .6; stroke-width: 1.2; stroke-dasharray: 6 4; }
+.dg-head   { font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; fill: #6e6e73; }
+.dg-head-a { fill: #0066cc; }
+.dg-chip    { fill: #ffffff; stroke: #d2d2d7; stroke-width: 1.2; }
+.dg-chip-on { fill: #e8f1fb; stroke: #0066cc; stroke-width: 1.4; }
+.dg-txt    { font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 12.5px; letter-spacing: 0; fill: #1d1d1f; }
+.dg-act    { font-family: Consolas, "SF Mono", Menlo, "Liberation Mono", monospace; font-size: 12px; font-weight: 600; letter-spacing: 0; }
+.dg-badge  { fill: #e8e8ed; }
+.dg-badge-t{ font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 9.5px; font-weight: 700; fill: #1d1d1f; }
+.dg-c-safe { fill: #248a3d; }
+.dg-c-warn { fill: #b25000; }
+.dg-c-crit { fill: #d70015; }
+.dg-c-acc  { fill: #0066cc; }
+.dg-c-mut  { fill: #86868b; }
+.dg-edge-d { fill: none; stroke: #0066cc; stroke-width: 1.6; stroke-dasharray: 6 4; }
+.dg-cyc    { fill: #ffffff; stroke: #d2d2d7; stroke-width: 1.2; }
+.dg-tick   { stroke: #0066cc; stroke-width: 1.2; stroke-dasharray: 2 3; }
+.dg-bar-a  { fill: #0066cc; }
+.dg-bar-m  { fill: #86868b; }
+.dg-bar-t  { font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0; fill: #fff; }
+.dg-title   { font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: -.01em; fill: #1d1d1f; }
+.dg-code    { font-family: Consolas, "SF Mono", Menlo, "Liberation Mono", monospace; font-size: 11.5px; letter-spacing: 0; fill: #6e6e73; }
+.dg-code-a  { fill: #0066cc; font-weight: 700; }
+.dg-code-c  { fill: #d70015; font-weight: 600; }
+.dg-strong  { font-weight: 700; }
+.dg-num     { font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #fff; }
+.dg-head-g, .dg-lab-g { fill: #248a3d; }
+.dg-head-c, .dg-lab-c { fill: #d70015; }
+.dg-box-g  { fill: #ffffff; stroke: #248a3d;   stroke-width: 1.4; }
+.dg-box-b  { fill: #ffffff; stroke: #0066cc; stroke-width: 1.4; }
+.dg-mapbg  { fill: #f5f5f7; }
+.dg-bldg   { fill: #e8e8ed; stroke: #d2d2d7; stroke-width: 1; }
+.dg-route   { fill: none; stroke: #248a3d; stroke-width: 3; stroke-linejoin: round; }
+.dg-route-x { fill: none; stroke: #86868b; stroke-width: 1.4; stroke-dasharray: 5 4; }
+.dg-frame  { fill: #e8f1fb; stroke: #6e6e73; stroke-width: 1.2; }
+.dg-vec    { stroke: #0066cc; stroke-width: 1.8; }
+.dg-foe    { fill: #ffffff; stroke: #d70015; stroke-width: 2.4; }
+.dg-rule-l { stroke: #6e6e73; stroke-width: 1.2; }
+.dg-cell-s { fill: #e9f6ec; stroke: #248a3d; stroke-width: 1.2; }
+.dg-cell-w { fill: #fdf1e3; stroke: #b25000; stroke-width: 1.2; }
+.dg-cell-c { fill: #fdeaea; stroke: #d70015; stroke-width: 1.2; }
+</style>
+<rect width="1040" height="1014" fill="#ffffff" />
+<defs>
+<marker id="arxA" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto"><polygon class="dg-arrow" points="0 0, 10 4, 0 8" /></marker>
+</defs>
+<rect class="dg-band" x="8" y="8" width="298" height="656" rx="14" />
+<text class="dg-head dg-head-g" x="24" y="38">ANTES DEL VUELO · EN TIERRA</text>
+<text class="dg-sub" x="24" y="57">airsim-plan · WebDCS · se toleran segundos</text>
+<rect class="dg-band" x="370" y="8" width="298" height="656" rx="14" />
+<text class="dg-head dg-head-a" x="386" y="38">EN VUELO · A BORDO</text>
+<text class="dg-sub" x="386" y="57">airsim-loop · 5 Hz · sin enlace con tierra</text>
+<rect class="dg-band" x="732" y="8" width="298" height="656" rx="14" />
+<text class="dg-head" x="748" y="38">DESPUÉS · AUDITORÍA</text>
+<text class="dg-sub" x="748" y="57">airsim-runs · finalize_run</text>
+<rect class="dg-box-g" x="22" y="76" width="270" height="146" rx="10" />
+<text class="dg-title" x="38" y="106">1 · Definir la misión</text>
+<text class="dg-txt" x="38" y="132">el operador define los waypoints</text>
+<text class="dg-txt" x="38" y="150">a mano sobre la carta de WebDCS</text>
+<text class="dg-txt" x="38" y="168">→ MissionManifest, validado con</text>
+<text class="dg-txt" x="38" y="186">Pydantic: waypoints NED dentro</text>
+<text class="dg-txt" x="38" y="204">del mapa, con z &lt; 0</text>
+<rect class="dg-box-g" x="22" y="236" width="270" height="272" rx="10" />
+<text class="dg-title" x="38" y="266">2 · Plan de ruta con el VLM</text>
+<text class="dg-txt" x="38" y="292">por tramo: recta, dos en L,</text>
+<text class="dg-txt" x="38" y="310">desvíos paralelos</text>
+<text class="dg-txt" x="38" y="328">parche de 16 m cada 8 m sobre</text>
+<text class="dg-txt" x="38" y="346">el mapa cenital</text>
+<text class="dg-txt" x="38" y="364">el VLM clasifica: calle, edificio,</text>
+<text class="dg-txt" x="38" y="382">árboles, estacionamiento,</text>
+<text class="dg-txt" x="38" y="400">autopista elevada</text>
+<text class="dg-txt" x="38" y="418">puntaje = P(calle) media, de los logprobs</text>
+<text class="dg-txt" x="38" y="436">gana la mejor → waypoints VIA_*</text>
+<text class="dg-txt" x="38" y="454">al manifiesto</text>
+<text class="dg-txt" x="38" y="472">una vez por misión: todo el lote,</text>
+<text class="dg-txt" x="38" y="490">mismo plan</text>
+<rect class="dg-box" x="22" y="522" width="270" height="124" rx="10" />
+<rect class="dg-mapbg" x="32" y="532" width="250" height="104" rx="6" />
+<rect class="dg-bldg" x="56" y="538" width="40" height="22" rx="3" />
+<rect class="dg-bldg" x="126" y="552" width="96" height="44" rx="3" />
+<text class="dg-lab" x="132" y="568">edificio</text>
+<rect class="dg-bldg" x="172" y="584" width="40" height="22" rx="3" />
+<path class="dg-route-x" d="M48 614 L272 546" />
+<path class="dg-route-x" d="M48 614 V546 H272" />
+<path class="dg-route" d="M48 614 H272 V546" />
+<circle class="dg-c-safe" cx="48" cy="614" r="6" />
+<circle class="dg-c-acc" cx="272" cy="546" r="6" />
+<circle class="dg-c-safe" cx="272" cy="614" r="3.5" />
+<text class="dg-lab" x="60" y="630">inicio</text>
+<text class="dg-lab dg-lab-g" x="264" y="608" text-anchor="end">VIA</text>
+<rect class="dg-box" x="384" y="76" width="270" height="110" rx="10" />
+<text class="dg-title" x="400" y="106">Sensores</text>
+<text class="dg-txt" x="400" y="132">una cámara RGB frontal + telemetría</text>
+<text class="dg-txt" x="400" y="150">sin LiDAR ni profundidad</text>
+<text class="dg-txt" x="400" y="168">del simulador</text>
+<line class="dg-edge" x1="519.0" y1="186" x2="519.0" y2="213" marker-end="url(#arxA)" />
+<rect class="dg-focus" x="384" y="216" width="270" height="136" rx="10" />
+<text class="dg-title" x="400" y="246">Lazo rápido · cada 200 ms</text>
+<text class="dg-txt" x="400" y="272">flujo óptico → ObstacleField (TTC 3×3)</text>
+<text class="dg-txt" x="400" y="290">navigate: 8 reglas en orden fijo</text>
+<text class="dg-txt" x="400" y="308">motor: un comando por ciclo</text>
+<text class="dg-lab-a dg-strong" x="400" y="334">el único que comanda velocidades</text>
+<line class="dg-edge" x1="469.0" y1="352" x2="469.0" y2="401" marker-end="url(#arxA)" />
+<line class="dg-edge" x1="569.0" y1="404" x2="569.0" y2="355" marker-end="url(#arxA)" />
+<text class="dg-lab" x="461" y="382" text-anchor="end">frame + pose</text>
+<text class="dg-lab" x="577" y="382">sub-meta</text>
+<rect class="dg-box" x="384" y="404" width="270" height="172" rx="10" />
+<text class="dg-title" x="400" y="434">Lazo lento · hilo aparte</text>
+<text class="dg-txt" x="400" y="460">profundidad estimada desde</text>
+<text class="dg-txt" x="400" y="478">el mismo RGB</text>
+<text class="dg-txt" x="400" y="496">sub-metas en el mundo,</text>
+<text class="dg-txt" x="400" y="514">ancladas a la pose</text>
+<text class="dg-txt" x="400" y="532">barrido de 4 rumbos si el dron se traba</text>
+<text class="dg-lab-a dg-strong" x="400" y="558">nunca frena al dron</text>
+<text class="dg-sub" x="519" y="606" text-anchor="middle">en la configuración final, el VLM no vuela</text>
+<rect class="dg-box" x="746" y="76" width="270" height="190" rx="10" />
+<text class="dg-title" x="762" y="106">Registro de la corrida</text>
+<text class="dg-txt" x="762" y="132">traza JSONL: DroneState por ciclo</text>
+<text class="dg-txt" x="762" y="150">CSV plano y summary.json</text>
+<text class="dg-txt" x="762" y="168">videos frontal y FollowCam</text>
+<text class="dg-txt" x="762" y="186">fotogramas de cada consulta</text>
+<text class="dg-txt" x="762" y="212">DistMin: hilo de auditoría aislado,</text>
+<text class="dg-txt" x="762" y="230">la única lectura de profundidad</text>
+<text class="dg-txt" x="762" y="248">del simulador (fuera del lazo)</text>
+<rect class="dg-box" x="746" y="280" width="270" height="146" rx="10" />
+<text class="dg-title" x="762" y="310">Visor HTML por corrida</text>
+<text class="dg-txt" x="762" y="336">dos videos sincronizados por ciclo</text>
+<text class="dg-txt" x="762" y="354">campo de obstáculos, consulta</text>
+<text class="dg-txt" x="762" y="372">y estado</text>
+<text class="dg-txt" x="762" y="390">tabla de ciclos navegable</text>
+<text class="dg-txt" x="762" y="408">se abre con doble clic, sin servidor</text>
+<rect class="dg-box" x="746" y="440" width="270" height="110" rx="10" />
+<text class="dg-title" x="762" y="470">Análisis por lote</text>
+<text class="dg-txt" x="762" y="496">analyze_lotes.py: permutación</text>
+<text class="dg-txt" x="762" y="514">exacta, delta de Cliff con IC</text>
+<text class="dg-txt" x="762" y="532">y Bonferroni</text>
+<line class="dg-edge" x1="312" y1="286" x2="364" y2="286" marker-end="url(#arxA)" />
+<text class="dg-lab" x="338" y="260" text-anchor="middle">manifiesto</text>
+<text class="dg-lab" x="338" y="276" text-anchor="middle">una vez</text>
+<line class="dg-edge" x1="674" y1="286" x2="726" y2="286" marker-end="url(#arxA)" />
+<text class="dg-lab" x="700" y="260" text-anchor="middle">traza</text>
+<text class="dg-lab" x="700" y="276" text-anchor="middle">por ciclo</text>
+<rect class="dg-band" x="8" y="688" width="1024" height="318" rx="14" />
+<text class="dg-head" x="24" y="718">QUÉ MODELO TRABAJA DÓNDE</text>
+<rect class="dg-box-g" x="22" y="736" width="491" height="120" rx="10" />
+<text class="dg-title" x="38" y="766">Operador (sin modelo)</text>
+<text class="dg-txt" x="38" y="792">tierra · define los waypoints</text>
+<text class="dg-txt" x="38" y="810">a mano, sobre la carta de WebDCS</text>
+<text class="dg-code" x="38" y="838">manifiesto validado por esquema</text>
+<rect class="dg-box-g" x="527" y="736" width="491" height="120" rx="10" />
+<text class="dg-title" x="543" y="766">VLM LFM2.5-VL-1.6B</text>
+<text class="dg-txt" x="543" y="792">tierra · plan de ruta sobre el mapa</text>
+<text class="dg-txt" x="543" y="810">clasifica parches cenitales</text>
+<text class="dg-code" x="543" y="838">AUC 0.81 con parches</text>
+<rect class="dg-focus" x="22" y="870" width="491" height="120" rx="10" />
+<text class="dg-title" x="38" y="900">Flujo óptico (DIS)</text>
+<text class="dg-txt" x="38" y="926">a bordo · lazo rápido, 5 Hz</text>
+<text class="dg-txt" x="38" y="944">TTC por celda, sin redes neuronales</text>
+<text class="dg-code" x="38" y="972">AUC 0.96–0.97 guiado; en vuelo, ~azar</text>
+<rect class="dg-focus" x="527" y="870" width="491" height="120" rx="10" />
+<text class="dg-title" x="543" y="900">Depth Anything V2</text>
+<text class="dg-txt" x="543" y="926">a bordo · lazo lento, ~110 ms</text>
+<text class="dg-txt" x="543" y="944">qué sectores son volables</text>
+<text class="dg-code" x="543" y="972">AUC 0.83–0.87 (VLM: 0.53)</text>
 </svg>
