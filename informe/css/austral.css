@@ -311,3 +311,8 @@
     border: 1px solid #ddd !important;
   }
 }
+/* Portada (00-COVER.md): todo centrado, como el logo, en la web y en el PDF */
+.cover { text-align: center; }
+.cover h1, .cover h2, .cover h3, .cover p { text-align: center !important; }
+.cover ul { list-style: none; padding-left: 0; margin-left: 0; }
+.cover ul li { margin-left: 0; }

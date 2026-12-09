@@ -1,3 +1,5 @@
+<div class="cover" markdown>
+
 <div align="center">
   <img src="Austral-Ingenieria.png" width="33%" alt="Universidad Austral - Facultad de Ingeniería">
 </div>
@@ -17,6 +19,8 @@ Directores:
 Alumno:
 
 -   [NICOLAU, Jorge Enrique](https://jorgenicolau.ar/)
+
+</div>
 
 <div class="page-break" style="page-break-before: always; break-before: page;"></div>
 
