@@ -1,0 +1,58 @@
+{
+  "mission_id": "A_DEMO_MISSION",
+  "summary": "Manifiesto de vuelo vacío creado manualmente.",
+  "waypoints": [
+    {
+      "x": 1.0,
+      "y": 16.3,
+      "z": -10.0,
+      "label": "WP_1",
+      "planned_via": null
+    },
+    {
+      "x": 1.0,
+      "y": 78.3,
+      "z": -10.0,
+      "label": "WP_2",
+      "planned_via": null
+    },
+    {
+      "x": 110.5,
+      "y": 79.3,
+      "z": -10.0,
+      "label": "WP_3",
+      "planned_via": null
+    },
+    {
+      "x": 159.81,
+      "y": 87.57,
+      "z": -10.0,
+      "label": "VIA_WP_4_1",
+      "planned_via": true
+    },
+    {
+      "x": 145.31,
+      "y": 174.07,
+      "z": -10.0,
+      "label": "VIA_WP_4_2",
+      "planned_via": true
+    },
+    {
+      "x": 96.0,
+      "y": 165.8,
+      "z": -10.0,
+      "label": "WP_4",
+      "planned_via": null
+    }
+  ],
+  "map": "citysim_ortho.png",
+  "route_plan": {
+    "mode": "vlm",
+    "judge": "patches",
+    "key": "40df1a8167de",
+    "model": "lfm2.5-vl-1.6b:q4km-ctx8k",
+    "map": "citysim_ortho.png",
+    "vias": 2,
+    "legs_rerouted": 1
+  }
+}

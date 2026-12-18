@@ -76,7 +76,7 @@ Este nodo aloja además el **escape de deadlock**: cuando el dron acumula ciclos
 ## Estructura del Código
 
 - [`GRAFO-DE-CONTROL.md`](GRAFO-DE-CONTROL.md): referencia detallada de la configuración del grafo (topología, estado, routers, escape, umbrales, invariantes).
-- [`main.py`](main.py): punto de entrada. Crea el único `AirSimClient` del proceso y lo inyecta en `compile_workflow()`; llama al escaneo espacial pre-vuelo (`spatial_scan_node`) antes de entrar al lazo.
+- [`main.py`](main.py): punto de entrada. Crea el único `AirSimClient` del proceso y lo inyecta en `compile_workflow()`; si `INITIAL_SCAN_ENABLED=true` (apagado por defecto), llama al escaneo espacial pre-vuelo (`run_initial_scan`) antes de entrar al lazo.
 - [`src/agents/graph.py`](src/agents/graph.py): `DroneState`, nodos, `policy_router`, `degraded_router`.
 - [`src/agents/action_map.py`](src/agents/action_map.py): cinemática única por macro-acción.
 - [`src/agents/deliberation_service.py`](src/agents/deliberation_service.py): worker asíncrono para la consulta al SLM.

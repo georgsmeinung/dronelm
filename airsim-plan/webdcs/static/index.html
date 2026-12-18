@@ -72,7 +72,18 @@
                             style="width: 100%; margin-bottom: 0.8rem; padding: 0.75rem; font-weight: bold; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
                             <i class="fa-solid fa-paper-plane"></i> Lanzar Misión
                         </button>
-                        
+                        <!-- Visible solo con una misión en vuelo (se consulta /api/status) -->
+                        <div id="mission-running-bar" class="mission-running-bar hidden">
+                            <span><i class="fa-solid fa-plane-up"></i> En vuelo: <strong id="mission-running-id"></strong></span>
+                            <button id="btn-stop-mission" class="btn btn-danger">
+                                <i class="fa-solid fa-stop"></i> Detener
+                            </button>
+                        </div>
+                        <label class="route-plan-toggle" title="Antes de despegar, el VLM evalúa rutas candidatas sobre el mapa cenital e inserta puntos de paso (VIA) para rodear manzanas.">
+                            <input type="checkbox" id="chk-route-plan" checked>
+                            <span>Plan de ruta con VLM antes de lanzar</span>
+                        </label>
+
                         <!-- Planificación manual (AI Planner sacado por ahora, ver CHANGELOG) -->
                         <div id="tab-content-manual">
                             <!-- Se removieron los botones de selección de modo (Inicio y Waypoints) -->
@@ -152,6 +163,7 @@
                             <i class="fa-solid fa-map"></i> <span id="legend-map-name">map.png</span></div>
                         <div class="legend-item"><span class="legend-dot home"></span> Start/Home</div>
                         <div class="legend-item"><span class="legend-dot waypoint"></span> Waypoint</div>
+                        <div class="legend-item"><span class="legend-dot via"></span> Punto de paso (plan VLM)</div>
                         <div class="legend-item"><span class="legend-dot path"></span> Trayectoria (NED)</div>
                     </div>
                 </div>
@@ -216,6 +228,24 @@
                 <button id="btn-modal-create" class="btn btn-success"><i class="fa-solid fa-circle-check"></i> Crear
                     Misión</button>
                 <button id="btn-modal-cancel-create" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Preparación de la misión (plan de ruta VLM + lanzamiento) -->
+    <div id="modal-launch-progress" class="modal-overlay hidden">
+        <div class="modal-content glass launch-progress">
+            <h3><i class="fa-solid fa-route"></i> <span id="launch-progress-title">Preparando misión</span></h3>
+            <ol class="launch-steps" id="launch-steps">
+                <li data-step="plan"><i class="fa-regular fa-circle"></i> <span>Plan de ruta con el VLM</span></li>
+                <li data-step="map"><i class="fa-regular fa-circle"></i> <span>Actualizar waypoints en el mapa</span></li>
+                <li data-step="launch"><i class="fa-regular fa-circle"></i> <span>Lanzar misión en AirSim</span></li>
+            </ol>
+            <p class="launch-status" id="launch-status">Iniciando...</p>
+            <div class="launch-progress-bar"><div id="launch-progress-fill"></div></div>
+            <pre class="launch-log" id="launch-log"></pre>
+            <div class="modal-actions" style="justify-content: flex-end;">
+                <button id="btn-close-launch-progress" class="btn btn-secondary" disabled>Cerrar</button>
             </div>
         </div>
     </div>

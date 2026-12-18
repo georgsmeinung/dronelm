@@ -199,10 +199,25 @@ function drawRoute() {
         ctx.shadowBlur = 0;
     }
 
-    // 3. Dibujar Waypoints restantes (nodos azules, a partir del índice 1)
+    // 3. Dibujar Waypoints restantes (nodos azules, a partir del índice 1).
+    //    Los puntos de paso del plan VLM (planned_via) van chicos y en rosa.
     for (let i = 1; i < wps.length; i++) {
         const wp = wps[i];
         const pos = nedToCanvas(wp.x, wp.y);
+
+        if (wp.planned_via) {
+            ctx.beginPath();
+            ctx.arc(pos.x, pos.y, 4, 0, 2 * Math.PI);
+            ctx.fillStyle = '#F48FB1';
+            ctx.fill();
+            ctx.strokeStyle = '#000000';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.font = '9px JetBrains Mono';
+            ctx.fillStyle = '#F48FB1';
+            ctx.fillText(wp.label || 'VIA', pos.x + 7, pos.y - 4);
+            continue;
+        }
 
         ctx.beginPath();
         ctx.arc(pos.x, pos.y, 6, 0, 2 * Math.PI);
@@ -262,10 +277,14 @@ canvas.addEventListener('click', (e) => {
         label: ''
     };
     
-    clickedPt.label = `WP_${(activeManifest.waypoints ? activeManifest.waypoints.length : 0) + 1}`;
     if (!activeManifest.waypoints) {
         activeManifest.waypoints = [];
     }
+    // Etiqueta única: el plan de ruta asocia los puntos de paso a la etiqueta del destino.
+    const usedLabels = new Set(activeManifest.waypoints.map(w => w.label));
+    let n = activeManifest.waypoints.filter(w => !w.planned_via).length + 1;
+    while (usedLabels.has(`WP_${n}`)) n++;
+    clickedPt.label = `WP_${n}`;
     activeManifest.waypoints.push(clickedPt);
     showToast(`Waypoint #${activeManifest.waypoints.length} añadido a la trayectoria.`, 'success');
     
@@ -309,8 +328,9 @@ function renderWaypointList() {
     elActiveWaypointList.innerHTML = '';
     wps.forEach((wp, idx) => {
         const item = document.createElement('div');
-        item.className = 'waypoint-item';
-        
+        item.className = wp.planned_via ? 'waypoint-item via-item' : 'waypoint-item';
+        if (wp.planned_via) item.title = 'Punto de paso insertado por el plan de ruta del VLM (se recalcula en cada lanzamiento).';
+
         item.innerHTML = `
             <div class="waypoint-item-info">
                 <span class="waypoint-item-title">${wp.label ? `${idx+1}: ${wp.label}` : `WP #${idx+1}`}</span>
@@ -806,42 +826,293 @@ function setupInteractiveControls() {
         elBtnSaveScale.addEventListener('click', saveCurrentMapConfig);
     }
 
-    // 6. Lanzamiento de Misión
+    // 6. Lanzamiento de Misión (con plan de ruta VLM previo, opcional)
+    loadRoutePlanConfig();
+    refreshMissionStatus();
+    elBtnStopMission.addEventListener('click', stopMission);
+    elBtnCloseLaunchProgress.addEventListener('click', () => {
+        elModalLaunchProgress.classList.add('hidden');
+    });
+
     elBtnLaunchMission.addEventListener('click', async () => {
         if (!activeManifest) {
             showToast('No hay una misión activa para lanzar.', 'error');
             return;
         }
+        if (!activeManifest.waypoints || activeManifest.waypoints.length === 0) {
+            showToast('La misión no tiene waypoints.', 'error');
+            return;
+        }
 
         elBtnLaunchMission.disabled = true;
-        showToast('Guardando y lanzando misión en AirSim...', 'info');
+        const withPlan = elChkRoutePlan.checked;
+        const ownWps = activeManifest.waypoints.filter(w => !w.planned_via).length;
+        openLaunchProgress();
 
         try {
+            // Un solo dron: no planificar ni lanzar si ya hay una misión en vuelo.
+            const running = await refreshMissionStatus();
+            if (running.length) {
+                setStep('plan', 'skipped');
+                setStep('map', 'skipped');
+                setStep('launch', 'failed');
+                const msg = `Ya hay una misión en vuelo (${running.join(', ')}). Detenela antes de lanzar otra.`;
+                logLine(msg);
+                finishLaunchProgress(`Misión no lanzada. ${msg}`, true);
+                return;
+            }
+
+            // Paso 1-2: plan de ruta con el VLM y actualización del mapa
+            if (withPlan && ownWps >= 2) {
+                setStep('plan', 'active');
+                const ok = await runRoutePlan();
+                if (!ok) {
+                    finishLaunchProgress(`Misión no lanzada. ${elLaunchStatus.textContent}`, true);
+                    return;
+                }
+                setStep('plan', 'done');
+                setStep('map', 'done');
+            } else {
+                setStep('plan', 'skipped');
+                setStep('map', 'skipped');
+                if (withPlan) logLine('Plan de ruta omitido: hacen falta al menos dos waypoints.');
+            }
+
+            // Paso 3: lanzamiento
+            setStep('launch', 'active');
+            setLaunchStatus('Guardando el manifiesto y lanzando la misión en AirSim (despegue y lazo táctico)...');
             const response = await fetch('/api/launch', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    manifest: activeManifest
-                })
+                body: JSON.stringify({ manifest: activeManifest })
             });
-
             const data = await response.json();
             if (!response.ok) {
                 throw new Error(data.detail || 'Error al lanzar la misión.');
             }
-
-            showToast(data.message, 'success');
-
             if (data.manifest) {
                 activeManifest = data.manifest;
                 updateOriginalState();
+                syncManifestToEditor();
             }
+            setStep('launch', 'done');
+            finishLaunchProgress(data.message, false);
+            showToast(data.message, 'success');
+            refreshMissionStatus();
         } catch (err) {
             console.error(err);
+            setStep('launch', 'failed');
+            logLine(err.message);
+            finishLaunchProgress(err.message, true);
             showToast(err.message, 'error');
         } finally {
             elBtnLaunchMission.disabled = false;
         }
     });
+}
+
+// ----------------------------------------------------------------------------
+// Plan de ruta con VLM y ventana de preparación de la misión
+// ----------------------------------------------------------------------------
+const elChkRoutePlan = document.getElementById('chk-route-plan');
+const elModalLaunchProgress = document.getElementById('modal-launch-progress');
+const elLaunchProgressTitle = document.getElementById('launch-progress-title');
+const elLaunchStatus = document.getElementById('launch-status');
+const elLaunchLog = document.getElementById('launch-log');
+const elLaunchProgressFill = document.getElementById('launch-progress-fill');
+const elBtnCloseLaunchProgress = document.getElementById('btn-close-launch-progress');
+
+// ----------------------------------------------------------------------------
+// Misión en vuelo: estado y detención
+// ----------------------------------------------------------------------------
+const elMissionRunningBar = document.getElementById('mission-running-bar');
+const elMissionRunningId = document.getElementById('mission-running-id');
+const elBtnStopMission = document.getElementById('btn-stop-mission');
+let statusTimer = null;
+
+// Consulta /api/status, muestra u oculta la barra "En vuelo" y sigue consultando
+// cada 3 s mientras haya una misión en vuelo. Devuelve la lista de misiones.
+async function refreshMissionStatus() {
+    let running = [];
+    try {
+        const response = await fetch('/api/status');
+        if (response.ok) running = (await response.json()).running || [];
+    } catch (err) {
+        console.error('Error consultando el estado de la misión:', err);
+    }
+    elMissionRunningBar.classList.toggle('hidden', running.length === 0);
+    elMissionRunningId.textContent = running.join(', ');
+    clearTimeout(statusTimer);
+    if (running.length) {
+        statusTimer = setTimeout(refreshMissionStatus, 3000);
+    } else {
+        elBtnStopMission.disabled = false;
+        elBtnStopMission.innerHTML = '<i class="fa-solid fa-stop"></i> Detener';
+    }
+    return running;
+}
+
+async function stopMission() {
+    elBtnStopMission.disabled = true;
+    elBtnStopMission.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Aterrizando';
+    try {
+        const response = await fetch('/api/stop', { method: 'POST' });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || 'Error al detener la misión.');
+        showToast(data.message, 'warning');
+    } catch (err) {
+        console.error(err);
+        showToast(err.message, 'error');
+        elBtnStopMission.disabled = false;
+        elBtnStopMission.innerHTML = '<i class="fa-solid fa-stop"></i> Detener';
+    }
+    refreshMissionStatus();
+}
+
+const STEP_ICONS = {
+    pending: 'fa-regular fa-circle',
+    active: 'fa-solid fa-spinner fa-spin',
+    done: 'fa-solid fa-circle-check',
+    skipped: 'fa-solid fa-circle-minus',
+    failed: 'fa-solid fa-circle-xmark'
+};
+
+async function loadRoutePlanConfig() {
+    try {
+        const response = await fetch('/api/route-plan/config');
+        if (!response.ok) return;
+        const cfg = await response.json();
+        elChkRoutePlan.checked = !!cfg.enabled_default;
+        if (cfg.model) {
+            elChkRoutePlan.parentElement.title += ` Modelo: ${cfg.model}.`;
+        }
+    } catch (err) {
+        console.error('Error leyendo la configuración del plan de ruta:', err);
+    }
+}
+
+function setStep(step, state) {
+    const li = document.querySelector(`#launch-steps li[data-step="${step}"]`);
+    if (!li) return;
+    li.className = state === 'pending' ? '' : state;
+    li.querySelector('i').className = STEP_ICONS[state];
+}
+
+function setLaunchStatus(msg, isError = false) {
+    elLaunchStatus.textContent = msg;
+    elLaunchStatus.classList.toggle('error', isError);
+}
+
+function setLaunchProgress(fraction) {
+    elLaunchProgressFill.style.width = `${Math.round(Math.max(0, Math.min(1, fraction)) * 100)}%`;
+}
+
+function logLine(msg) {
+    elLaunchLog.textContent += msg + '\n';
+    elLaunchLog.scrollTop = elLaunchLog.scrollHeight;
+}
+
+function openLaunchProgress() {
+    elLaunchProgressTitle.textContent = `Preparando misión ${activeManifest.mission_id}`;
+    ['plan', 'map', 'launch'].forEach(s => setStep(s, 'pending'));
+    elLaunchLog.textContent = '';
+    setLaunchProgress(0);
+    setLaunchStatus('Iniciando...');
+    elBtnCloseLaunchProgress.disabled = true;
+    elModalLaunchProgress.classList.remove('hidden');
+}
+
+function finishLaunchProgress(msg, isError) {
+    setLaunchStatus(msg, isError);
+    if (!isError) setLaunchProgress(1);
+    elBtnCloseLaunchProgress.disabled = false;
+}
+
+// Pide el plan a /api/route-plan y procesa el progreso (NDJSON). Devuelve true si
+// el manifiesto quedó actualizado con el plan.
+async function runRoutePlan() {
+    setLaunchStatus('Solicitando el plan de ruta...');
+    const response = await fetch('/api/route-plan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ manifest: activeManifest })
+    });
+    if (!response.ok) {
+        let detail = 'Error al pedir el plan de ruta.';
+        try { detail = (await response.json()).detail || detail; } catch (e) { /* sin cuerpo JSON */ }
+        setStep('plan', 'failed');
+        setLaunchStatus(detail, true);
+        logLine(detail);
+        return false;
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let ok = false;
+    let failed = false;
+
+    const handle = (ev) => {
+        if (ev.type === 'status') {
+            setLaunchStatus(ev.msg);
+            logLine(ev.msg);
+        } else if (ev.type === 'log') {
+            logLine(ev.msg.replace(/^\[route_plan\]\s*/, ''));
+        } else if (ev.type === 'progress') {
+            const frac = ev.legs_total ? ev.legs_done / ev.legs_total : 0;
+            setLaunchProgress(frac * 0.9);
+            setLaunchStatus(`Analizando el mapa: tramo ${Math.min(ev.legs_done + 1, ev.legs_total)} de ${ev.legs_total} · ` +
+                `${ev.queries} consulta(s) al VLM` + (ev.errors ? ` · ${ev.errors} con error` : ''));
+        } else if (ev.type === 'error') {
+            failed = true;
+            setStep('plan', 'failed');
+            setLaunchStatus(ev.msg, true);
+            logLine(ev.msg);
+        } else if (ev.type === 'result') {
+            applyRoutePlanResult(ev);
+            ok = true;
+        }
+    };
+
+    while (true) {
+        const { value, done } = await reader.read();
+        if (value) buffer += decoder.decode(value, { stream: true });
+        let nl;
+        while ((nl = buffer.indexOf('\n')) >= 0) {
+            const line = buffer.slice(0, nl).trim();
+            buffer = buffer.slice(nl + 1);
+            if (line) handle(JSON.parse(line));
+        }
+        if (done) break;
+    }
+    if (buffer.trim()) handle(JSON.parse(buffer));
+
+    if (!ok && !failed) {
+        setStep('plan', 'failed');
+        setLaunchStatus('El plan de ruta terminó sin resultado.', true);
+    }
+    return ok && !failed;
+}
+
+function applyRoutePlanResult(ev) {
+    setStep('plan', 'done');
+    setStep('map', 'active');
+    activeManifest = ev.manifest;
+    syncManifestToEditor();
+
+    const s = ev.summary || {};
+    if (!ev.cached) {
+        (ev.legs || []).forEach(l => {
+            const desc = l.chosen === 'directo' ? 'recta' : `${l.chosen} (+${l.vias} punto(s) de paso)`;
+            logLine(`  ${l.from} -> ${l.to}: ${desc}`);
+        });
+    }
+    const resumen = `Plan de ruta listo${ev.cached ? ' (reutilizado)' : ''}: ` +
+        `${s.legs_rerouted ?? 0} tramo(s) desviado(s), ${s.vias ?? 0} punto(s) de paso` +
+        (ev.elapsed_s != null ? ` en ${ev.elapsed_s} s` : '') + '. Mapa actualizado.';
+    logLine(resumen);
+    setLaunchStatus(resumen);
+    setLaunchProgress(0.9);
+    showToast(resumen, 'success');
 }
 

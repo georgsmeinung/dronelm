@@ -51,6 +51,9 @@ MISSION_MAX_CYCLES = int(os.getenv("MISSION_MAX_CYCLES", "0"))  # 0 = sin límit
 # el detalle de la sincronizacion, que es aproximada por tiempo, exacta por
 # numero de ciclo). Opt-in (default off): no todo el mundo quiere pagar el
 # costo de escritura en cada ciclo.
+# Escaneo espacial pre-vuelo (src/agents/spatial_scan.py): barrido de 6 rumbos y una consulta al VLM.
+# Apagado por defecto (2026-12-18): solo emitia un aviso, y runner.py nunca lo corrio.
+INITIAL_SCAN_ENABLED = os.getenv("INITIAL_SCAN_ENABLED", "false").lower() == "true"
 FLIGHT_RECORD_VIDEO = os.getenv("FLIGHT_RECORD_VIDEO", "false").lower() == "true"
 # Opt-in: graba el viewport de UE lado a lado con la camara del drone.
 # Requiere mss + pywin32. El titulo de ventana se configura con VIEWPORT_WINDOW_TITLE.
@@ -167,13 +170,15 @@ def main() -> None:
     if waypoints_list:
         print(f"[Navegación] Cargados {len(waypoints_list)} waypoints de misión. Iniciando hacia {waypoints_list[0].get('label', 'WP_1')}.")
 
-    # Escaneo espacial inicial, parado y rotando, antes
+    # Escaneo espacial inicial (opcional, INITIAL_SCAN_ENABLED), parado y rotando, antes
     # de entrar al lazo tactico. Advisory: sesga el rumbo de arranque y sirve
     # de chequeo de cordura contra el plan de mision, nunca reemplaza al
     # ObstacleField por ciclo como autoridad de seguridad.
-    from src.agents.spatial_scan import run_initial_scan
+    initial_scene_context: dict = {}
+    if INITIAL_SCAN_ENABLED:
+        from src.agents.spatial_scan import run_initial_scan
 
-    initial_scene_context = run_initial_scan(airsim_client)
+        initial_scene_context = run_initial_scan(airsim_client)
     if initial_scene_context.get("available") and waypoints_list:
         wp0 = waypoints_list[0]
         pos0 = (airsim_client.get_telemetry() or {}).get("position", {}) or {}
@@ -284,9 +289,17 @@ def main() -> None:
     try:
         while True:
             mission_id = manifest_data.get("mission_id", "MOCK_MISSION")
-            if os.getenv(f"STOP_MISSION_{mission_id}") == "1":
-                print(f"[Ciclo] Detención solicitada para misión {mission_id}. Saliendo del bucle.")
+            # 2026-12-18: WebDCS corre el lazo como subproceso y no puede cambiar su entorno; pide la
+            # detencion creando el archivo AIRSIM_PLAN_STOP_FILE. Se aterriza suave antes de salir
+            # (antes, al detener, disconnect() desarmaba el dron en el aire).
+            stop_file = os.getenv("AIRSIM_PLAN_STOP_FILE")
+            if os.getenv(f"STOP_MISSION_{mission_id}") == "1" or (stop_file and os.path.exists(stop_file)):
+                print(f"[Ciclo] Detención solicitada para misión {mission_id}. Aterrizando y saliendo del bucle.")
                 mission_termination_reason = "stopped"
+                try:
+                    airsim_client.land_smooth()
+                except Exception as exc:  # pragma: no cover - depende del simulador
+                    print(f"[Ciclo] Aterrizaje al detener fallo: {exc}")
                 break
 
             # Verificar límites de tiempo y ciclos.
