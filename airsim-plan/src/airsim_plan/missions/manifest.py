@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
@@ -19,6 +19,9 @@ class Waypoint(BaseModel):
     y: float
     z: float
     label: Optional[str] = None
+    # Punto de paso insertado por el plan de ruta del VLM (airsim-loop/src/planning/route_planner.py).
+    # Al volver a planificar se descartan y se recalculan.
+    planned_via: Optional[bool] = None
 
 
 class MissionManifest(BaseModel):
@@ -43,6 +46,9 @@ class MissionManifest(BaseModel):
     summary: Optional[str] = None
     waypoints: List[Waypoint] = Field(min_length=1)
     map: Optional[str] = "map.png"
+    # Resumen del plan de ruta del VLM (modo, modelo, clave, puntos de paso, tramos desviados).
+    # Queda en el manifiesto guardado para que el registro del vuelo sepa con que plan volo.
+    route_plan: Optional[Dict[str, Any]] = None
 
     # ------------------------------------------------------------------ #
     # Validators                                                        #

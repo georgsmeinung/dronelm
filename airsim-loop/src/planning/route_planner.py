@@ -14,7 +14,9 @@ Procedimiento (una sola vez por mision, antes de despegar; la mision espera el r
      destino azul) y se le pregunta al VLM si la linea va en todo su recorrido sobre calles o espacios
      abiertos, sin pasar sobre edificios (si/no, decodificacion restringida, temperatura 0). La
      probabilidad de "si" se lee de los logprobs.
-  3. Entre las candidatas que el VLM aprobo se elige la de mayor probabilidad (a menos de
+  3. Con juicio por parches, si el VLM no ve ningun obstaculo en la recta (todos sus parches son calle o
+     estacionamiento) se vuela la recta. Si no, entre las candidatas que el VLM aprobo se elige la de
+     mayor probabilidad (a menos de
      ROUTE_TIE_EPS, la mas corta). Si no aprobo ninguna queda la recta: el lazo de vuelo resuelve como
      siempre. Los vertices intermedios de la elegida se insertan como waypoints `VIA_<WP>_<k>` antes de B,
      con `planned_via: true` y la altura de B.
@@ -59,7 +61,7 @@ ROUTE_HTTP_TIMEOUT_S = float(os.getenv("ROUTE_HTTP_TIMEOUT_S", "60"))
 # del tramo, norte arriba; version anterior, para comparar en el banco).
 ROUTE_RENDER = os.getenv("ROUTE_RENDER", "corridor")
 ROUTE_CORRIDOR_M = float(os.getenv("ROUTE_CORRIDOR_M", "10.0"))
-PLANNER_VERSION = "3"
+PLANNER_VERSION = "4"   # 4: con juicio por parches, la recta libre (sin parches obstaculo) no se desvia
 
 CHOICES = ["si", "no"]                     # valores internos (plan, registros, banco)
 # 2026-10-02: el modelo responde en ingles; read_judgement traduce a CHOICES.
@@ -395,11 +397,27 @@ def judge_candidate(mv: MapView, c: Dict[str, Any], cands: Sequence[Dict[str, An
     return img, {"judge": "image", **read_judgement((query or default_query)(img, alt_m=alt_m))}
 
 
+def straight_is_clear(direct: Dict[str, Any]) -> bool:
+    """La recta esta libre segun el propio VLM: tiene parches y todos fueron clasificados como suelo
+    transitable (PATCH_GROUND). Un parche sin respuesta (error) no cuenta como libre."""
+    patches = direct.get("patches") or []
+    return bool(patches) and all(p.get("answer") in PATCH_GROUND for p in patches)
+
+
 def choose(cands: Sequence[Dict[str, Any]], tie_eps: float = ROUTE_TIE_EPS) -> Tuple[Dict[str, Any], str]:
     """La de mayor puntaje; a menos de tie_eps de la mejor, la mas corta (la recta, si empata).
 
     Juicio 'image': solo cuentan las aprobadas (respuesta 'si'). Juicio 'patches': todas las puntuadas
-    (la puntuacion es relativa, no hay respuesta absoluta)."""
+    (la puntuacion es relativa, no hay respuesta absoluta).
+
+    2026-12-18 (PLANNER_VERSION 4): con juicio por parches, si ningun parche de la recta es obstaculo
+    (building, trees, elevated road) se vuela la recta sin comparar desvios. Antes un desvio ganaba por
+    diferencias de P(calle) entre candidatas todas "libres" (ruido del clasificador): en A_CITY_WITH_PLAN
+    una recta de 38 m por la calle perdio 0.62 a 0.68 contra un desvio de 88 m que cruzaba un edificio
+    cuyo techo el VLM tomo por estacionamiento."""
+    direct = next((c for c in cands if c["name"] == "directo"), None)
+    if direct is not None and direct.get("judge") == "patches" and straight_is_clear(direct):
+        return direct, "recta_libre"
     scored = [c for c in cands if c.get("p_si") is not None
               and (c.get("judge") == "patches" or c.get("answer") == "si")]
     if not scored:

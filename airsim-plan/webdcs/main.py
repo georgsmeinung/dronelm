@@ -97,6 +97,13 @@ async def save_manifest_endpoint(req: SaveRequest):
 async def launch_mission(req: SaveRequest, background_tasks: BackgroundTasks):
     settings = get_settings()
     planner = MissionPlanner()
+    # Un solo dron: dos lazos a la vez se pisan las ordenes (2026-12-18, A_CITY_WITH_PLAN).
+    running = _running_missions()
+    if running:
+        raise HTTPException(
+            status_code=409,
+            detail=f"Ya hay una misión en vuelo ({', '.join(running)}). Detenela antes de lanzar otra.",
+        )
     try:
         manifest = MissionManifest.from_dict(req.manifest)
 
@@ -122,7 +129,8 @@ async def launch_mission(req: SaveRequest, background_tasks: BackgroundTasks):
             except Exception as e:
                 print(f"Error ejecutando LoopRunner: {e}")
             finally:
-                active_runners.pop(manifest.mission_id, None)
+                if active_runners.get(manifest.mission_id) is runner:
+                    active_runners.pop(manifest.mission_id, None)
                 print(f"[WebDCS] Runner de misión {manifest.mission_id} liberado.")
 
         import threading
@@ -152,29 +160,188 @@ async def launch_mission(req: SaveRequest, background_tasks: BackgroundTasks):
         raise HTTPException(status_code=500, detail=f"Error al lanzar la misión: {exc}")
 
 
-@app.post("/api/stop")
-async def stop_mission():
-    global active_runners
-    stopped_count = 0
-    # Detener todos los runners activos
-    for mission_id, runner in list(active_runners.items()):
+# ---------------------------------------------------------------------------
+# Plan de ruta con el VLM antes del vuelo (airsim-loop/src/planning/route_planner.py)
+# ---------------------------------------------------------------------------
+# Es el mismo plan que usan experiments/runner.py y batch_runner.py: el VLM evalua
+# rutas candidatas sobre el mapa cenital y los vertices de la elegida se insertan
+# como waypoints VIA_<WP>_<k> (planned_via=true). La webapp lo pide antes de
+# /api/launch y recibe el progreso en vivo (NDJSON, un evento por linea).
+
+_LOOP_ROOT = Path(__file__).resolve().parents[2] / "airsim-loop"
+
+
+def _route_planner():
+    if str(_LOOP_ROOT) not in sys.path:
+        sys.path.insert(0, str(_LOOP_ROOT))
+    from src.planning import route_planner  # noqa: WPS433 (import diferido: cv2/openai)
+    return route_planner
+
+
+def _check_vlm(model: str) -> str | None:
+    """None si el servidor del VLM responde y tiene el modelo; si no, el motivo."""
+    import json
+    import urllib.request
+
+    base = os.getenv("LOCAL_LLM_URL", "http://localhost:11434/v1").rstrip("/")
+    try:
+        with urllib.request.urlopen(f"{base}/models", timeout=3) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except Exception as exc:
+        return f"el servidor del VLM no responde en {base} ({exc}). Inicialo con startOllama.ps1."
+    ids = [m.get("id") for m in data.get("data") or []]
+    if ids and model not in ids:
+        return f"el modelo {model} no esta cargado en {base} (disponibles: {', '.join(ids)})."
+    return None
+
+
+@app.get("/api/route-plan/config")
+async def route_plan_config():
+    mode = os.getenv("ROUTE_PLAN_MODE", "vlm").strip().lower()
+    model = os.getenv("ROUTE_LLM_MODEL_NAME") or os.getenv("LOCAL_LLM_MODEL_NAME", "")
+    return {"enabled_default": mode != "off", "model": model}
+
+
+@app.post("/api/route-plan")
+def route_plan(req: SaveRequest):
+    import json
+    import queue
+    import threading
+
+    from fastapi.responses import StreamingResponse
+
+    try:
+        manifest = MissionManifest.from_dict(req.manifest)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=f"Error de validación: {exc}")
+    data = manifest.model_dump()
+
+    # El plan asocia los puntos de paso a la etiqueta del waypoint destino:
+    # completar las que falten y rechazar repetidas.
+    own = [w for w in data["waypoints"] if not w.get("planned_via")]
+    for i, w in enumerate(own):
+        w["label"] = w.get("label") or f"WP_{i + 1}"
+    labels = [w["label"] for w in own]
+    dup = sorted({l for l in labels if labels.count(l) > 1})
+    if dup:
+        raise HTTPException(status_code=400, detail=f"Etiquetas de waypoint repetidas: {', '.join(dup)}")
+    if len(own) < 2:
+        raise HTTPException(status_code=400, detail="El plan de ruta necesita al menos dos waypoints.")
+
+    events: "queue.Queue[dict | None]" = queue.Queue()
+
+    def emit(kind: str, **payload):
+        events.put({"type": kind, **payload})
+
+    def work():
         try:
-            runner.stop()
-            stopped_count += 1
+            emit("status", msg="Cargando el planificador de ruta...")
+            rp = _route_planner()
+            model = rp.model_name()
+            n_legs = len(rp.legs(data))
+
+            key = rp.plan_key(data)
+            prev = data.get("route_plan") or {}
+            if prev.get("key") == key:
+                emit("status", msg=f"El plan de ruta {key} ya estaba calculado para estos waypoints: se reutiliza.")
+                emit("result", manifest=data, cached=True, summary=prev, legs=[])
+                return
+
+            emit("status", msg=f"Verificando el VLM ({model})...")
+            problem = _check_vlm(model)
+            if problem:
+                emit("error", msg=f"No se puede planificar la ruta: {problem}")
+                return
+
+            emit("status", msg=f"Analizando el mapa {data.get('map')} con {model}: "
+                               f"{n_legs} tramo(s), rutas candidatas por tramo...")
+            emit("progress", legs_done=0, legs_total=n_legs, queries=0, errors=0)
+            counters = {"legs": 0, "queries": 0, "errors": 0}
+
+            def patch_query(img):
+                counters["queries"] += 1
+                try:
+                    return rp.default_patch_query(img)
+                except Exception:
+                    counters["errors"] += 1
+                    raise
+                finally:
+                    if counters["queries"] % 5 == 0:
+                        emit("progress", legs_done=counters["legs"], legs_total=n_legs,
+                             queries=counters["queries"], errors=counters["errors"])
+
+            def log(msg: str):
+                if msg.startswith("[route_plan]") and "->" in msg:
+                    counters["legs"] += 1
+                    emit("progress", legs_done=counters["legs"], legs_total=n_legs,
+                         queries=counters["queries"], errors=counters["errors"])
+                emit("log", msg=msg)
+
+            out_dir = get_settings().mission_dir / "route_plans" / data["mission_id"].lower()
+            planned, plan = rp.plan_route(data, out_dir=out_dir, log=log, patch_query=patch_query)
+            MissionManifest.from_dict(planned)  # que el resultado siga siendo un manifiesto valido
+
+            if counters["queries"] and counters["errors"] == counters["queries"]:
+                emit("error", msg="El VLM no respondio ninguna consulta: no hay plan de ruta. "
+                                  "Revisá el servidor del VLM antes de lanzar.")
+                return
+            legs_summary = [{"from": l["from"], "to": l["to"], "chosen": l["chosen"],
+                             "reason": l["reason"], "vias": len(l["vias"])} for l in plan["legs"]]
+            emit("result", manifest=planned, cached=False, summary=planned["route_plan"],
+                 legs=legs_summary, elapsed_s=plan.get("elapsed_s"),
+                 queries=counters["queries"], errors=counters["errors"], out_dir=str(out_dir))
+        except Exception as exc:  # pragma: no cover - errores de entorno (cv2, mapa, VLM)
+            emit("error", msg=f"Fallo el plan de ruta: {exc}")
+        finally:
+            events.put(None)
+
+    threading.Thread(target=work, daemon=True).start()
+
+    def stream():
+        while True:
+            ev = events.get()
+            if ev is None:
+                break
+            yield json.dumps(ev, ensure_ascii=False) + "\n"
+
+    return StreamingResponse(stream(), media_type="application/x-ndjson")
+
+
+def _running_missions() -> list[str]:
+    """Misiones cuyo lazo sigue vivo. Un runner terminado se descarta aunque su hilo no haya
+    salido todavia (antes quedaba en active_runners si el hilo se colgaba)."""
+    for mission_id, runner in list(active_runners.items()):
+        if not runner.is_running:
             active_runners.pop(mission_id, None)
+    return list(active_runners.keys())
+
+
+@app.get("/api/status")
+def mission_status():
+    return {"running": _running_missions()}
+
+
+@app.post("/api/stop")
+def stop_mission():
+    # El lazo recibe la orden (archivo de detencion), aterriza, cierra sus registros y sale;
+    # LoopRunner termina el proceso si no sale a tiempo. El runner sigue en active_runners hasta
+    # que el lazo termina, asi no se puede lanzar otra mision mientras aterriza.
+    running = _running_missions()
+    for mission_id in running:
+        try:
+            active_runners[mission_id].stop()
         except Exception as e:
             print(f"Error al detener runner {mission_id}: {e}")
-    
-    # También forzar parada en variables de entorno por si acaso
-    import os
-    for key in list(os.environ.keys()):
-        if key.startswith("STOP_MISSION_"):
-            os.environ[key] = "1"
-            
-    return {"status": "success", "message": f"{stopped_count} misión(es) detenida(s)."}
+    if not running:
+        return {"status": "success", "stopped": [], "message": "No hay misiones en vuelo."}
+    return {"status": "success", "stopped": running,
+            "message": f"Deteniendo {', '.join(running)}: el dron aterriza y el lazo cierra sus registros."}
 
 @app.post("/api/reset")
-async def reset_simulation():
+def reset_simulation():
+    # Sincrono a proposito: FastAPI lo corre en un hilo aparte. El cliente RPC de
+    # AirSim (msgpackrpc/tornado) detiene el event loop en el que se crea; dentro
+    # de un handler async eso tiraba abajo uvicorn.
     settings = get_settings()
     try:
         import cosysairsim as airsim

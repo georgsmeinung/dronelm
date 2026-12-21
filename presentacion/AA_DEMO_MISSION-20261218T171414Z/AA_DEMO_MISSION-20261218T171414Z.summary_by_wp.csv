@@ -1,0 +1,9 @@
+wp_index,wp_label,cycles,duration_s,deliberative_cycles,deliberative_rate,deep_scan_events
+0,WP_1,7,2.5,0,0.0,0
+1,WP_2,127,44.28,0,0.0,0
+2,WP_2,31,6.46,0,0.0,0
+3,WP_3,155,45.66,0,0.0,0
+4,VIA_WP_4_1,31,9.46,0,0.0,0
+5,VIA_WP_4_2,195,51.64,0,0.0,0
+6,WP_4,59,14.1,0,0.0,0
+7,,1,0.0,0,0.0,0

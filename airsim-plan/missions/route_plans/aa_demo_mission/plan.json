@@ -1,0 +1,2266 @@
+{
+  "version": "4",
+  "key": "ca45cfbffd0c",
+  "model": "lfm2.5-vl-1.6b:q4km-ctx8k",
+  "judge": "patches",
+  "map": "citysim_ortho.png",
+  "legs": [
+    {
+      "from": "WP_1",
+      "to": "WP_2",
+      "chosen": "directo",
+      "reason": "recta_libre",
+      "vias": [],
+      "candidates": [
+        {
+          "name": "directo",
+          "points": [
+            [
+              -1.7,
+              3.5
+            ],
+            [
+              0.0,
+              79.5
+            ]
+          ],
+          "length_m": 76.0,
+          "judge": "patches",
+          "answer": null,
+          "p_si": 0.7058,
+          "p_min": 0.533,
+          "patches": [
+            {
+              "x": -1.7,
+              "y": 3.5,
+              "answer": "parking",
+              "p_ground": 0.6715
+            },
+            {
+              "x": -1.5,
+              "y": 11.9,
+              "answer": "parking",
+              "p_ground": 0.743
+            },
+            {
+              "x": -1.3,
+              "y": 20.4,
+              "answer": "parking",
+              "p_ground": 0.7591
+            },
+            {
+              "x": -1.1,
+              "y": 28.8,
+              "answer": "parking",
+              "p_ground": 0.6778
+            },
+            {
+              "x": -0.9,
+              "y": 37.3,
+              "answer": "parking",
+              "p_ground": 0.7117
+            },
+            {
+              "x": -0.8,
+              "y": 45.7,
+              "answer": "parking",
+              "p_ground": 0.6375
+            },
+            {
+              "x": -0.6,
+              "y": 54.2,
+              "answer": "parking",
+              "p_ground": 0.533
+            },
+            {
+              "x": -0.4,
+              "y": 62.6,
+              "answer": "parking",
+              "p_ground": 0.8392
+            },
+            {
+              "x": -0.2,
+              "y": 71.1,
+              "answer": "parking",
+              "p_ground": 0.6996
+            },
+            {
+              "x": 0.0,
+              "y": 79.5,
+              "answer": "parking",
+              "p_ground": 0.7859
+            }
+          ],
+          "latency_ms": 6050.6,
+          "image": "leg00_WP_2_directo.jpg"
+        },
+        {
+          "name": "desvio_izq_25m",
+          "points": [
+            [
+              -1.7,
+              3.5
+            ],
+            [
+              23.29,
+              2.94
+            ],
+            [
+              24.99,
+              78.94
+            ],
+            [
+              0.0,
+              79.5
+            ]
+          ],
+          "length_m": 126.0,
+          "judge": "patches",
+          "answer": null,
+          "p_si": 0.51,
+          "p_min": 0.356,
+          "patches": [
+            {
+              "x": -1.7,
+              "y": 3.5,
+              "answer": "parking",
+              "p_ground": 0.6715
+            },
+            {
+              "x": 6.6,
+              "y": 3.3,
+              "answer": "parking",
+              "p_ground": 0.5196
+            },
+            {
+              "x": 15.0,
+              "y": 3.1,
+              "answer": "building",
+              "p_ground": 0.3648
+            },
+            {
+              "x": 23.3,
+              "y": 2.9,
+              "answer": "building",
+              "p_ground": 0.356
+            },
+            {
+              "x": 23.5,
+              "y": 11.4,
+              "answer": "building",
+              "p_ground": 0.3788
+            },
+            {
+              "x": 23.7,
+              "y": 19.8,
+              "answer": "building",
+              "p_ground": 0.3999
+            },
+            {
+              "x": 23.9,
+              "y": 28.3,
+              "answer": "building",
+              "p_ground": 0.4347
+            },
+            {
+              "x": 24.0,
+              "y": 36.7,
+              "answer": "building",
+              "p_ground": 0.418
+            },
+            {
+              "x": 24.2,
+              "y": 45.2,
+              "answer": "parking",
+              "p_ground": 0.4597
+            },
+            {
+              "x": 24.4,
+              "y": 53.6,
+              "answer": "building",
+              "p_ground": 0.4144
+            },
+            {
+              "x": 24.6,
+              "y": 62.1,
+              "answer": "building",
+              "p_ground": 0.3942
+            },
+            {
+              "x": 24.8,
+              "y": 70.5,
+              "answer": "parking",
+              "p_ground": 0.5676
+            },
+            {
+              "x": 25.0,
+              "y": 78.9,
+              "answer": "building",
+              "p_ground": 0.4636
+            },
+            {
+              "x": 16.7,
+              "y": 79.1,
+              "answer": "parking",
+              "p_ground": 0.7466
+            },
+            {
+              "x": 8.3,
+              "y": 79.3,
+              "answer": "parking",
+              "p_ground": 0.7854
+            },
+            {
+              "x": 0.0,
+              "y": 79.5,
+              "answer": "parking",
+              "p_ground": 0.7859
+            }
+          ],
+          "latency_ms": 8390.6,
+          "image": "leg00_WP_2_desvio_izq_25m.jpg"
+        },
+        {
+          "name": "desvio_der_25m",
+          "points": [
+            [
+              -1.7,
+              3.5
+            ],
+            [
+              -26.69,
+              4.06
+            ],
+            [
+              -24.99,
+              80.06
+            ],
+            [
+              0.0,
+              79.5
+            ]
+          ],
+          "length_m": 126.0,
+          "judge": "patches",
+          "answer": null,
+          "p_si": 0.7313,
+          "p_min": 0.5692,
+          "patches": [
+            {
+              "x": -1.7,
+              "y": 3.5,
+              "answer": "parking",
+              "p_ground": 0.6715
+            },
+            {
+              "x": -10.0,
+              "y": 3.7,
+              "answer": "parking",
+              "p_ground": 0.7481
+            },
+            {
+              "x": -18.4,
+              "y": 3.9,
+              "answer": "parking",
+              "p_ground": 0.6836
+            },
+            {
+              "x": -26.7,
+              "y": 4.1,
+              "answer": "parking",
+              "p_ground": 0.8548
+            },
+            {
+              "x": -26.5,
+              "y": 12.5,
+              "answer": "parking",
+              "p_ground": 0.7827
+            },
+            {
+              "x": -26.3,
+              "y": 20.9,
+              "answer": "parking",
+              "p_ground": 0.7859
+            },
+            {
+              "x": -26.1,
+              "y": 29.4,
+              "answer": "parking",
+              "p_ground": 0.8481
+            },
+            {
+              "x": -25.9,
+              "y": 37.8,
+              "answer": "parking",
+              "p_ground": 0.8047
+            },
+            {
+              "x": -25.7,
+              "y": 46.3,
+              "answer": "parking",
+              "p_ground": 0.765
+            },
+            {
+              "x": -25.6,
+              "y": 54.7,
+              "answer": "parking",
+              "p_ground": 0.6347
+            },
+            {
+              "x": -25.4,
+              "y": 63.2,
+              "answer": "parking",
+              "p_ground": 0.5692
+            },
+            {
+              "x": -25.2,
+              "y": 71.6,
+              "answer": "parking",
+              "p_ground": 0.6576
+            },
+            {
+              "x": -25.0,
+              "y": 80.1,
+              "answer": "parking",
+              "p_ground": 0.6512
+            },
+            {
+              "x": -16.7,
+              "y": 79.9,
+              "answer": "parking",
+              "p_ground": 0.6402
+            },
+            {
+              "x": -8.3,
+              "y": 79.7,
+              "answer": "parking",
+              "p_ground": 0.8172
+            },
+            {
+              "x": 0.0,
+              "y": 79.5,
+              "answer": "parking",
+              "p_ground": 0.7859
+            }
+          ],
+          "latency_ms": 8199.8,
+          "image": "leg00_WP_2_desvio_der_25m.jpg"
+        },
+        {
+          "name": "desvio_izq_50m",
+          "points": [
+            [
+              -1.7,
+              3.5
+            ],
+            [
+              48.29,
+              2.38
+            ],
+            [
+              49.99,
+              78.38
+            ],
+            [
+              0.0,
+              79.5
+            ]
+          ],
+          "length_m": 176.0,
+          "judge": "patches",
+          "answer": null,
+          "p_si": 0.4553,
+          "p_min": 0.2672,
+          "patches": [
+            {
+              "x": -1.7,
+              "y": 3.5,
+              "answer": "parking",
+              "p_ground": 0.6715
+            },
+            {
+              "x": 6.6,
+              "y": 3.3,
+              "answer": "parking",
+              "p_ground": 0.5196
+            },
+            {
+              "x": 15.0,
+              "y": 3.1,
+              "answer": "building",
+              "p_ground": 0.3648
+            },
+            {
+              "x": 23.3,
+              "y": 2.9,
+              "answer": "building",
+              "p_ground": 0.356
+            },
+            {
+              "x": 31.6,
+              "y": 2.8,
+              "answer": "building",
+              "p_ground": 0.3511
+            },
+            {
+              "x": 40.0,
+              "y": 2.6,
+              "answer": "building",
+              "p_ground": 0.3562
+            },
+            {
+              "x": 48.3,
+              "y": 2.4,
+              "answer": "building",
+              "p_ground": 0.2735
+            },
+            {
+              "x": 48.5,
+              "y": 10.8,
+              "answer": "building",
+              "p_ground": 0.3679
+            },
+            {
+              "x": 48.7,
+              "y": 19.3,
+              "answer": "building",
+              "p_ground": 0.3016
+            },
+            {
+              "x": 48.9,
+              "y": 27.7,
+              "answer": "building",
+              "p_ground": 0.414
+            },
+            {
+              "x": 49.0,
+              "y": 36.2,
+              "answer": "building",
+              "p_ground": 0.3924
+            },
+            {
+              "x": 49.2,
+              "y": 44.6,
+              "answer": "building",
+              "p_ground": 0.3031
+            },
+            {
+              "x": 49.4,
+              "y": 53.0,
+              "answer": "building",
+              "p_ground": 0.3008
+            },
+            {
+              "x": 49.6,
+              "y": 61.5,
+              "answer": "building",
+              "p_ground": 0.2672
+            },
+            {
+              "x": 49.8,
+              "y": 69.9,
+              "answer": "parking",
+              "p_ground": 0.5111
+            },
+            {
+              "x": 50.0,
+              "y": 78.4,
+              "answer": "parking",
+              "p_ground": 0.5805
+            },
+            {
+              "x": 41.7,
+              "y": 78.6,
+              "answer": "building",
+              "p_ground": 0.4015
+            },
+            {
+              "x": 33.3,
+              "y": 78.8,
+              "answer": "parking",
+              "p_ground": 0.5029
+            },
+            {
+              "x": 25.0,
+              "y": 78.9,
+              "answer": "building",
+              "p_ground": 0.4636
+            },
+            {
+              "x": 16.7,
+              "y": 79.1,
+              "answer": "parking",
+              "p_ground": 0.7466
+            },
+            {
+              "x": 8.3,
+              "y": 79.3,
+              "answer": "parking",
+              "p_ground": 0.7854
+            },
+            {
+              "x": 0.0,
+              "y": 79.5,
+              "answer": "parking",
+              "p_ground": 0.7859
+            }
+          ],
+          "latency_ms": 7930.3,
+          "image": "leg00_WP_2_desvio_izq_50m.jpg"
+        },
+        {
+          "name": "desvio_der_50m",
+          "points": [
+            [
+              -1.7,
+              3.5
+            ],
+            [
+              -51.69,
+              4.62
+            ],
+            [
+              -49.99,
+              80.62
+            ],
+            [
+              0.0,
+              79.5
+            ]
+          ],
+          "length_m": 176.0,
+          "judge": "patches",
+          "answer": null,
+          "p_si": 0.7141,
+          "p_min": 0.5443,
+          "patches": [
+            {
+              "x": -1.7,
+              "y": 3.5,
+              "answer": "parking",
+              "p_ground": 0.6715
+            },
+            {
+              "x": -10.0,
+              "y": 3.7,
+              "answer": "parking",
+              "p_ground": 0.7481
+            },
+            {
+              "x": -18.4,
+              "y": 3.9,
+              "answer": "parking",
+              "p_ground": 0.6836
+            },
+            {
+              "x": -26.7,
+              "y": 4.1,
+              "answer": "parking",
+              "p_ground": 0.8548
+            },
+            {
+              "x": -35.0,
+              "y": 4.2,
+              "answer": "parking",
+              "p_ground": 0.7635
+            },
+            {
+              "x": -43.4,
+              "y": 4.4,
+              "answer": "parking",
+              "p_ground": 0.802
+            },
+            {
+              "x": -51.7,
+              "y": 4.6,
+              "answer": "parking",
+              "p_ground": 0.8057
+            },
+            {
+              "x": -51.5,
+              "y": 13.1,
+              "answer": "parking",
+              "p_ground": 0.7244
+            },
+            {
+              "x": -51.3,
+              "y": 21.5,
+              "answer": "parking",
+              "p_ground": 0.8195
+            },
+            {
+              "x": -51.1,
+              "y": 30.0,
+              "answer": "parking",
+              "p_ground": 0.8479
+            },
+            {
+              "x": -50.9,
+              "y": 38.4,
+              "answer": "parking",
+              "p_ground": 0.7736
+            },
+            {
+              "x": -50.7,
+              "y": 46.8,
+              "answer": "parking",
+              "p_ground": 0.705
+            },
+            {
+              "x": -50.6,
+              "y": 55.3,
+              "answer": "parking",
+              "p_ground": 0.5471
+            },
+            {
+              "x": -50.4,
+              "y": 63.7,
+              "answer": "parking",
+              "p_ground": 0.7464
+            },
+            {
+              "x": -50.2,
+              "y": 72.2,
+              "answer": "parking",
+              "p_ground": 0.6303
+            },
+            {
+              "x": -50.0,
+              "y": 80.6,
+              "answer": "parking",
+              "p_ground": 0.5443
+            },
+            {
+              "x": -41.7,
+              "y": 80.4,
+              "answer": "parking",
+              "p_ground": 0.5676
+            },
+            {
+              "x": -33.3,
+              "y": 80.2,
+              "answer": "parking",
+              "p_ground": 0.5813
+            },
+            {
+              "x": -25.0,
+              "y": 80.1,
+              "answer": "parking",
+              "p_ground": 0.6512
+            },
+            {
+              "x": -16.7,
+              "y": 79.9,
+              "answer": "parking",
+              "p_ground": 0.6402
+            },
+            {
+              "x": -8.3,
+              "y": 79.7,
+              "answer": "parking",
+              "p_ground": 0.8172
+            },
+            {
+              "x": 0.0,
+              "y": 79.5,
+              "answer": "parking",
+              "p_ground": 0.7859
+            }
+          ],
+          "latency_ms": 8435.3,
+          "image": "leg00_WP_2_desvio_der_50m.jpg"
+        }
+      ]
+    },
+    {
+      "from": "WP_2",
+      "to": "WP_3",
+      "chosen": "directo",
+      "reason": "mejor_puntaje",
+      "vias": [],
+      "candidates": [
+        {
+          "name": "directo",
+          "points": [
+            [
+              0.0,
+              79.5
+            ],
+            [
+              105.0,
+              78.5
+            ]
+          ],
+          "length_m": 105.0,
+          "judge": "patches",
+          "answer": null,
+          "p_si": 0.5654,
+          "p_min": 0.3293,
+          "patches": [
+            {
+              "x": 0.0,
+              "y": 79.5,
+              "answer": "parking",
+              "p_ground": 0.7859
+            },
+            {
+              "x": 8.1,
+              "y": 79.4,
+              "answer": "parking",
+              "p_ground": 0.8177
+            },
+            {
+              "x": 16.2,
+              "y": 79.3,
+              "answer": "parking",
+              "p_ground": 0.7281
+            },
+            {
+              "x": 24.2,
+              "y": 79.3,
+              "answer": "building",
+              "p_ground": 0.4652
+            },
+            {
+              "x": 32.3,
+              "y": 79.2,
+              "answer": "building",
+              "p_ground": 0.4023
+            },
+            {
+              "x": 40.4,
+              "y": 79.1,
+              "answer": "building",
+              "p_ground": 0.4364
+            },
+            {
+              "x": 48.5,
+              "y": 79.0,
+              "answer": "parking",
+              "p_ground": 0.554
+            },
+            {
+              "x": 56.5,
+              "y": 79.0,
+              "answer": "parking",
+              "p_ground": 0.5345
+            },
+            {
+              "x": 64.6,
+              "y": 78.9,
+              "answer": "building",
+              "p_ground": 0.3293
+            },
+            {
+              "x": 72.7,
+              "y": 78.8,
+              "answer": "parking",
+              "p_ground": 0.5584
+            },
+            {
+              "x": 80.8,
+              "y": 78.7,
+              "answer": "building",
+              "p_ground": 0.505
+            },
+            {
+              "x": 88.8,
+              "y": 78.7,
+              "answer": "parking",
+              "p_ground": 0.5498
+            },
+            {
+              "x": 96.9,
+              "y": 78.6,
+              "answer": "parking",
+              "p_ground": 0.6733
+            },
+            {
+              "x": 105.0,
+              "y": 78.5,
+              "answer": "parking",
+              "p_ground": 0.5762
+            }
+          ],
+          "latency_ms": 7638.2,
+          "image": "leg01_WP_3_directo.jpg"
+        },
+        {
+          "name": "desvio_izq_25m",
+          "points": [
+            [
+              0.0,
+              79.5
+            ],
+            [
+              -0.24,
+              54.5
+            ],
+            [
+              104.76,
+              53.5
+            ],
+            [
+              105.0,
+              78.5
+            ]
+          ],
+          "length_m": 155.0,
+          "judge": "patches",
+          "answer": null,
+          "p_si": 0.4652,
+          "p_min": 0.2068,
+          "patches": [
+            {
+              "x": 0.0,
+              "y": 79.5,
+              "answer": "parking",
+              "p_ground": 0.7859
+            },
+            {
+              "x": -0.1,
+              "y": 71.2,
+              "answer": "parking",
+              "p_ground": 0.73
+            },
+            {
+              "x": -0.2,
+              "y": 62.8,
+              "answer": "parking",
+              "p_ground": 0.8891
+            },
+            {
+              "x": -0.2,
+              "y": 54.5,
+              "answer": "parking",
+              "p_ground": 0.5839
+            },
+            {
+              "x": 7.8,
+              "y": 54.4,
+              "answer": "parking",
+              "p_ground": 0.6204
+            },
+            {
+              "x": 15.9,
+              "y": 54.3,
+              "answer": "building",
+              "p_ground": 0.3578
+            },
+            {
+              "x": 24.0,
+              "y": 54.3,
+              "answer": "building",
+              "p_ground": 0.4271
+            },
+            {
+              "x": 32.1,
+              "y": 54.2,
+              "answer": "building",
+              "p_ground": 0.2397
+            },
+            {
+              "x": 40.1,
+              "y": 54.1,
+              "answer": "building",
+              "p_ground": 0.2068
+            },
+            {
+              "x": 48.2,
+              "y": 54.0,
+              "answer": "building",
+              "p_ground": 0.3258
+            },
+            {
+              "x": 56.3,
+              "y": 54.0,
+              "answer": "building",
+              "p_ground": 0.3169
+            },
+            {
+              "x": 64.4,
+              "y": 53.9,
+              "answer": "building",
+              "p_ground": 0.2757
+            },
+            {
+              "x": 72.5,
+              "y": 53.8,
+              "answer": "building",
+              "p_ground": 0.3721
+            },
+            {
+              "x": 80.5,
+              "y": 53.7,
+              "answer": "building",
+              "p_ground": 0.3586
+            },
+            {
+              "x": 88.6,
+              "y": 53.7,
+              "answer": "building",
+              "p_ground": 0.4048
+            },
+            {
+              "x": 96.7,
+              "y": 53.6,
+              "answer": "building",
+              "p_ground": 0.4248
+            },
+            {
+              "x": 104.8,
+              "y": 53.5,
+              "answer": "building",
+              "p_ground": 0.4513
+            },
+            {
+              "x": 104.8,
+              "y": 61.8,
+              "answer": "building",
+              "p_ground": 0.4723
+            },
+            {
+              "x": 104.9,
+              "y": 70.2,
+              "answer": "building",
+              "p_ground": 0.4855
+            },
+            {
+              "x": 105.0,
+              "y": 78.5,
+              "answer": "parking",
+              "p_ground": 0.5762
+            }
+          ],
+          "latency_ms": 10565.0,
+          "image": "leg01_WP_3_desvio_izq_25m.jpg"
+        },
+        {
+          "name": "desvio_der_25m",
+          "points": [
+            [
+              0.0,
+              79.5
+            ],
+            [
+              0.24,
+              104.5
+            ],
+            [
+              105.24,
+              103.5
+            ],
+            [
+              105.0,
+              78.5
+            ]
+          ],
+          "length_m": 155.0,
+          "judge": "patches",
+          "answer": null,
+          "p_si": 0.5419,
+          "p_min": 0.3934,
+          "patches": [
+            {
+              "x": 0.0,
+              "y": 79.5,
+              "answer": "parking",
+              "p_ground": 0.7859
+            },
+            {
+              "x": 0.1,
+              "y": 87.8,
+              "answer": "parking",
+              "p_ground": 0.6546
+            },
+            {
+              "x": 0.2,
+              "y": 96.2,
+              "answer": "parking",
+              "p_ground": 0.7159
+            },
+            {
+              "x": 0.2,
+              "y": 104.5,
+              "answer": "parking",
+              "p_ground": 0.605
+            },
+            {
+              "x": 8.3,
+              "y": 104.4,
+              "answer": "parking",
+              "p_ground": 0.5618
+            },
+            {
+              "x": 16.4,
+              "y": 104.3,
+              "answer": "parking",
+              "p_ground": 0.6127
+            },
+            {
+              "x": 24.5,
+              "y": 104.3,
+              "answer": "parking",
+              "p_ground": 0.4778
+            },
+            {
+              "x": 32.5,
+              "y": 104.2,
+              "answer": "parking",
+              "p_ground": 0.6617
+            },
+            {
+              "x": 40.6,
+              "y": 104.1,
+              "answer": "building",
+              "p_ground": 0.4108
+            },
+            {
+              "x": 48.7,
+              "y": 104.0,
+              "answer": "building",
+              "p_ground": 0.443
+            },
+            {
+              "x": 56.8,
+              "y": 104.0,
+              "answer": "building",
+              "p_ground": 0.4585
+            },
+            {
+              "x": 64.9,
+              "y": 103.9,
+              "answer": "building",
+              "p_ground": 0.433
+            },
+            {
+              "x": 72.9,
+              "y": 103.8,
+              "answer": "building",
+              "p_ground": 0.4296
+            },
+            {
+              "x": 81.0,
+              "y": 103.7,
+              "answer": "building",
+              "p_ground": 0.3934
+            },
+            {
+              "x": 89.1,
+              "y": 103.7,
+              "answer": "parking",
+              "p_ground": 0.476
+            },
+            {
+              "x": 97.2,
+              "y": 103.6,
+              "answer": "parking",
+              "p_ground": 0.5047
+            },
+            {
+              "x": 105.2,
+              "y": 103.5,
+              "answer": "parking",
+              "p_ground": 0.5127
+            },
+            {
+              "x": 105.2,
+              "y": 95.2,
+              "answer": "parking",
+              "p_ground": 0.5327
+            },
+            {
+              "x": 105.1,
+              "y": 86.8,
+              "answer": "parking",
+              "p_ground": 0.5916
+            },
+            {
+              "x": 105.0,
+              "y": 78.5,
+              "answer": "parking",
+              "p_ground": 0.5762
+            }
+          ],
+          "latency_ms": 10518.9,
+          "image": "leg01_WP_3_desvio_der_25m.jpg"
+        },
+        {
+          "name": "desvio_izq_50m",
+          "points": [
+            [
+              0.0,
+              79.5
+            ],
+            [
+              -0.48,
+              29.5
+            ],
+            [
+              104.52,
+              28.5
+            ],
+            [
+              105.0,
+              78.5
+            ]
+          ],
+          "length_m": 205.0,
+          "judge": "patches",
+          "answer": null,
+          "p_si": 0.4882,
+          "p_min": 0.2559,
+          "patches": [
+            {
+              "x": 0.0,
+              "y": 79.5,
+              "answer": "parking",
+              "p_ground": 0.7859
+            },
+            {
+              "x": -0.1,
+              "y": 71.2,
+              "answer": "parking",
+              "p_ground": 0.73
+            },
+            {
+              "x": -0.2,
+              "y": 62.8,
+              "answer": "parking",
+              "p_ground": 0.8891
+            },
+            {
+              "x": -0.2,
+              "y": 54.5,
+              "answer": "parking",
+              "p_ground": 0.5839
+            },
+            {
+              "x": -0.3,
+              "y": 46.2,
+              "answer": "parking",
+              "p_ground": 0.5926
+            },
+            {
+              "x": -0.4,
+              "y": 37.8,
+              "answer": "parking",
+              "p_ground": 0.5789
+            },
+            {
+              "x": -0.5,
+              "y": 29.5,
+              "answer": "parking",
+              "p_ground": 0.7574
+            },
+            {
+              "x": 7.6,
+              "y": 29.4,
+              "answer": "parking",
+              "p_ground": 0.5429
+            },
+            {
+              "x": 15.7,
+              "y": 29.3,
+              "answer": "building",
+              "p_ground": 0.3941
+            },
+            {
+              "x": 23.8,
+              "y": 29.3,
+              "answer": "building",
+              "p_ground": 0.3108
+            },
+            {
+              "x": 31.8,
+              "y": 29.2,
+              "answer": "building",
+              "p_ground": 0.4367
+            },
+            {
+              "x": 39.9,
+              "y": 29.1,
+              "answer": "building",
+              "p_ground": 0.4321
+            },
+            {
+              "x": 48.0,
+              "y": 29.0,
+              "answer": "building",
+              "p_ground": 0.4225
+            },
+            {
+              "x": 56.1,
+              "y": 29.0,
+              "answer": "parking",
+              "p_ground": 0.5484
+            },
+            {
+              "x": 64.1,
+              "y": 28.9,
+              "answer": "building",
+              "p_ground": 0.4431
+            },
+            {
+              "x": 72.2,
+              "y": 28.8,
+              "answer": "building",
+              "p_ground": 0.3159
+            },
+            {
+              "x": 80.3,
+              "y": 28.7,
+              "answer": "building",
+              "p_ground": 0.3471
+            },
+            {
+              "x": 88.4,
+              "y": 28.7,
+              "answer": "building",
+              "p_ground": 0.2653
+            },
+            {
+              "x": 96.4,
+              "y": 28.6,
+              "answer": "building",
+              "p_ground": 0.2559
+            },
+            {
+              "x": 104.5,
+              "y": 28.5,
+              "answer": "building",
+              "p_ground": 0.2758
+            },
+            {
+              "x": 104.6,
+              "y": 36.8,
+              "answer": "building",
+              "p_ground": 0.3163
+            },
+            {
+              "x": 104.7,
+              "y": 45.2,
+              "answer": "parking",
+              "p_ground": 0.4836
+            },
+            {
+              "x": 104.8,
+              "y": 53.5,
+              "answer": "building",
+              "p_ground": 0.4513
+            },
+            {
+              "x": 104.8,
+              "y": 61.8,
+              "answer": "building",
+              "p_ground": 0.4723
+            },
+            {
+              "x": 104.9,
+              "y": 70.2,
+              "answer": "building",
+              "p_ground": 0.4855
+            },
+            {
+              "x": 105.0,
+              "y": 78.5,
+              "answer": "parking",
+              "p_ground": 0.5762
+            }
+          ],
+          "latency_ms": 10287.3,
+          "image": "leg01_WP_3_desvio_izq_50m.jpg"
+        },
+        {
+          "name": "desvio_der_50m",
+          "points": [
+            [
+              0.0,
+              79.5
+            ],
+            [
+              0.48,
+              129.5
+            ],
+            [
+              105.48,
+              128.5
+            ],
+            [
+              105.0,
+              78.5
+            ]
+          ],
+          "length_m": 205.0,
+          "judge": "patches",
+          "answer": null,
+          "p_si": 0.4801,
+          "p_min": 0.2093,
+          "patches": [
+            {
+              "x": 0.0,
+              "y": 79.5,
+              "answer": "parking",
+              "p_ground": 0.7859
+            },
+            {
+              "x": 0.1,
+              "y": 87.8,
+              "answer": "parking",
+              "p_ground": 0.6546
+            },
+            {
+              "x": 0.2,
+              "y": 96.2,
+              "answer": "parking",
+              "p_ground": 0.7159
+            },
+            {
+              "x": 0.2,
+              "y": 104.5,
+              "answer": "parking",
+              "p_ground": 0.605
+            },
+            {
+              "x": 0.3,
+              "y": 112.8,
+              "answer": "parking",
+              "p_ground": 0.5762
+            },
+            {
+              "x": 0.4,
+              "y": 121.2,
+              "answer": "parking",
+              "p_ground": 0.6398
+            },
+            {
+              "x": 0.5,
+              "y": 129.5,
+              "answer": "parking",
+              "p_ground": 0.6403
+            },
+            {
+              "x": 8.6,
+              "y": 129.4,
+              "answer": "building",
+              "p_ground": 0.2679
+            },
+            {
+              "x": 16.6,
+              "y": 129.3,
+              "answer": "building",
+              "p_ground": 0.2093
+            },
+            {
+              "x": 24.7,
+              "y": 129.3,
+              "answer": "building",
+              "p_ground": 0.285
+            },
+            {
+              "x": 32.8,
+              "y": 129.2,
+              "answer": "building",
+              "p_ground": 0.2222
+            },
+            {
+              "x": 40.9,
+              "y": 129.1,
+              "answer": "building",
+              "p_ground": 0.4103
+            },
+            {
+              "x": 48.9,
+              "y": 129.0,
+              "answer": "building",
+              "p_ground": 0.3599
+            },
+            {
+              "x": 57.0,
+              "y": 129.0,
+              "answer": "parking",
+              "p_ground": 0.5919
+            },
+            {
+              "x": 65.1,
+              "y": 128.9,
+              "answer": "parking",
+              "p_ground": 0.6278
+            },
+            {
+              "x": 73.2,
+              "y": 128.8,
+              "answer": "building",
+              "p_ground": 0.4592
+            },
+            {
+              "x": 81.2,
+              "y": 128.7,
+              "answer": "parking",
+              "p_ground": 0.4719
+            },
+            {
+              "x": 89.3,
+              "y": 128.7,
+              "answer": "building",
+              "p_ground": 0.3355
+            },
+            {
+              "x": 97.4,
+              "y": 128.6,
+              "answer": "building",
+              "p_ground": 0.2901
+            },
+            {
+              "x": 105.5,
+              "y": 128.5,
+              "answer": "building",
+              "p_ground": 0.3119
+            },
+            {
+              "x": 105.4,
+              "y": 120.2,
+              "answer": "building",
+              "p_ground": 0.3729
+            },
+            {
+              "x": 105.3,
+              "y": 111.8,
+              "answer": "building",
+              "p_ground": 0.4362
+            },
+            {
+              "x": 105.2,
+              "y": 103.5,
+              "answer": "parking",
+              "p_ground": 0.5127
+            },
+            {
+              "x": 105.2,
+              "y": 95.2,
+              "answer": "parking",
+              "p_ground": 0.5327
+            },
+            {
+              "x": 105.1,
+              "y": 86.8,
+              "answer": "parking",
+              "p_ground": 0.5916
+            },
+            {
+              "x": 105.0,
+              "y": 78.5,
+              "answer": "parking",
+              "p_ground": 0.5762
+            }
+          ],
+          "latency_ms": 10599.5,
+          "image": "leg01_WP_3_desvio_der_50m.jpg"
+        }
+      ]
+    },
+    {
+      "from": "WP_3",
+      "to": "WP_4",
+      "chosen": "desvio_izq_25m",
+      "reason": "mejor_puntaje",
+      "vias": [
+        {
+          "x": 129.98,
+          "y": 77.44,
+          "z": -10.0,
+          "label": "VIA_WP_4_1",
+          "planned_via": true
+        },
+        {
+          "x": 134.48,
+          "y": 183.44,
+          "z": -10.0,
+          "label": "VIA_WP_4_2",
+          "planned_via": true
+        }
+      ],
+      "candidates": [
+        {
+          "name": "directo",
+          "points": [
+            [
+              105.0,
+              78.5
+            ],
+            [
+              109.5,
+              184.5
+            ]
+          ],
+          "length_m": 106.1,
+          "judge": "patches",
+          "answer": null,
+          "p_si": 0.5151,
+          "p_min": 0.2832,
+          "patches": [
+            {
+              "x": 105.0,
+              "y": 78.5,
+              "answer": "parking",
+              "p_ground": 0.5762
+            },
+            {
+              "x": 105.3,
+              "y": 86.7,
+              "answer": "parking",
+              "p_ground": 0.561
+            },
+            {
+              "x": 105.7,
+              "y": 94.8,
+              "answer": "parking",
+              "p_ground": 0.5165
+            },
+            {
+              "x": 106.0,
+              "y": 103.0,
+              "answer": "parking",
+              "p_ground": 0.5563
+            },
+            {
+              "x": 106.4,
+              "y": 111.1,
+              "answer": "parking",
+              "p_ground": 0.4738
+            },
+            {
+              "x": 106.7,
+              "y": 119.3,
+              "answer": "building",
+              "p_ground": 0.3195
+            },
+            {
+              "x": 107.1,
+              "y": 127.4,
+              "answer": "building",
+              "p_ground": 0.2832
+            },
+            {
+              "x": 107.4,
+              "y": 135.6,
+              "answer": "building",
+              "p_ground": 0.3418
+            },
+            {
+              "x": 107.8,
+              "y": 143.7,
+              "answer": "building",
+              "p_ground": 0.4151
+            },
+            {
+              "x": 108.1,
+              "y": 151.9,
+              "answer": "parking",
+              "p_ground": 0.6596
+            },
+            {
+              "x": 108.5,
+              "y": 160.0,
+              "answer": "parking",
+              "p_ground": 0.6681
+            },
+            {
+              "x": 108.8,
+              "y": 168.2,
+              "answer": "parking",
+              "p_ground": 0.615
+            },
+            {
+              "x": 109.2,
+              "y": 176.3,
+              "answer": "parking",
+              "p_ground": 0.5645
+            },
+            {
+              "x": 109.5,
+              "y": 184.5,
+              "answer": "parking",
+              "p_ground": 0.6606
+            }
+          ],
+          "latency_ms": 7783.1,
+          "image": "leg02_WP_4_directo.jpg"
+        },
+        {
+          "name": "desvio_izq_25m",
+          "points": [
+            [
+              105.0,
+              78.5
+            ],
+            [
+              129.98,
+              77.44
+            ],
+            [
+              134.48,
+              183.44
+            ],
+            [
+              109.5,
+              184.5
+            ]
+          ],
+          "length_m": 156.1,
+          "judge": "patches",
+          "answer": null,
+          "p_si": 0.6493,
+          "p_min": 0.5702,
+          "patches": [
+            {
+              "x": 105.0,
+              "y": 78.5,
+              "answer": "parking",
+              "p_ground": 0.5762
+            },
+            {
+              "x": 113.3,
+              "y": 78.1,
+              "answer": "parking",
+              "p_ground": 0.6929
+            },
+            {
+              "x": 121.7,
+              "y": 77.8,
+              "answer": "parking",
+              "p_ground": 0.6636
+            },
+            {
+              "x": 130.0,
+              "y": 77.4,
+              "answer": "parking",
+              "p_ground": 0.6609
+            },
+            {
+              "x": 130.3,
+              "y": 85.6,
+              "answer": "parking",
+              "p_ground": 0.5702
+            },
+            {
+              "x": 130.7,
+              "y": 93.7,
+              "answer": "parking",
+              "p_ground": 0.6099
+            },
+            {
+              "x": 131.0,
+              "y": 101.9,
+              "answer": "parking",
+              "p_ground": 0.658
+            },
+            {
+              "x": 131.4,
+              "y": 110.1,
+              "answer": "parking",
+              "p_ground": 0.6779
+            },
+            {
+              "x": 131.7,
+              "y": 118.2,
+              "answer": "parking",
+              "p_ground": 0.5952
+            },
+            {
+              "x": 132.1,
+              "y": 126.4,
+              "answer": "parking",
+              "p_ground": 0.6306
+            },
+            {
+              "x": 132.4,
+              "y": 134.5,
+              "answer": "parking",
+              "p_ground": 0.5969
+            },
+            {
+              "x": 132.7,
+              "y": 142.7,
+              "answer": "parking",
+              "p_ground": 0.5824
+            },
+            {
+              "x": 133.1,
+              "y": 150.8,
+              "answer": "parking",
+              "p_ground": 0.7124
+            },
+            {
+              "x": 133.4,
+              "y": 159.0,
+              "answer": "parking",
+              "p_ground": 0.6331
+            },
+            {
+              "x": 133.8,
+              "y": 167.1,
+              "answer": "parking",
+              "p_ground": 0.6554
+            },
+            {
+              "x": 134.1,
+              "y": 175.3,
+              "answer": "parking",
+              "p_ground": 0.6763
+            },
+            {
+              "x": 134.5,
+              "y": 183.4,
+              "answer": "parking",
+              "p_ground": 0.8528
+            },
+            {
+              "x": 126.2,
+              "y": 183.8,
+              "answer": "parking",
+              "p_ground": 0.6203
+            },
+            {
+              "x": 117.8,
+              "y": 184.1,
+              "answer": "parking",
+              "p_ground": 0.66
+            },
+            {
+              "x": 109.5,
+              "y": 184.5,
+              "answer": "parking",
+              "p_ground": 0.6606
+            }
+          ],
+          "latency_ms": 10974.4,
+          "image": "leg02_WP_4_desvio_izq_25m.jpg"
+        },
+        {
+          "name": "desvio_der_25m",
+          "points": [
+            [
+              105.0,
+              78.5
+            ],
+            [
+              80.02,
+              79.56
+            ],
+            [
+              84.52,
+              185.56
+            ],
+            [
+              109.5,
+              184.5
+            ]
+          ],
+          "length_m": 156.1,
+          "judge": "patches",
+          "answer": null,
+          "p_si": 0.5311,
+          "p_min": 0.3976,
+          "patches": [
+            {
+              "x": 105.0,
+              "y": 78.5,
+              "answer": "parking",
+              "p_ground": 0.5762
+            },
+            {
+              "x": 96.7,
+              "y": 78.9,
+              "answer": "parking",
+              "p_ground": 0.8101
+            },
+            {
+              "x": 88.3,
+              "y": 79.2,
+              "answer": "parking",
+              "p_ground": 0.5608
+            },
+            {
+              "x": 80.0,
+              "y": 79.6,
+              "answer": "building",
+              "p_ground": 0.4393
+            },
+            {
+              "x": 80.4,
+              "y": 87.7,
+              "answer": "parking",
+              "p_ground": 0.5804
+            },
+            {
+              "x": 80.7,
+              "y": 95.9,
+              "answer": "building",
+              "p_ground": 0.41
+            },
+            {
+              "x": 81.1,
+              "y": 104.0,
+              "answer": "building",
+              "p_ground": 0.4369
+            },
+            {
+              "x": 81.4,
+              "y": 112.2,
+              "answer": "building",
+              "p_ground": 0.476
+            },
+            {
+              "x": 81.8,
+              "y": 120.3,
+              "answer": "building",
+              "p_ground": 0.3976
+            },
+            {
+              "x": 82.1,
+              "y": 128.5,
+              "answer": "building",
+              "p_ground": 0.4677
+            },
+            {
+              "x": 82.4,
+              "y": 136.6,
+              "answer": "building",
+              "p_ground": 0.4352
+            },
+            {
+              "x": 82.8,
+              "y": 144.8,
+              "answer": "parking",
+              "p_ground": 0.4755
+            },
+            {
+              "x": 83.1,
+              "y": 152.9,
+              "answer": "parking",
+              "p_ground": 0.5285
+            },
+            {
+              "x": 83.5,
+              "y": 161.1,
+              "answer": "parking",
+              "p_ground": 0.5029
+            },
+            {
+              "x": 83.8,
+              "y": 169.3,
+              "answer": "parking",
+              "p_ground": 0.4684
+            },
+            {
+              "x": 84.2,
+              "y": 177.4,
+              "answer": "parking",
+              "p_ground": 0.53
+            },
+            {
+              "x": 84.5,
+              "y": 185.6,
+              "answer": "parking",
+              "p_ground": 0.6409
+            },
+            {
+              "x": 92.8,
+              "y": 185.2,
+              "answer": "parking",
+              "p_ground": 0.5999
+            },
+            {
+              "x": 101.2,
+              "y": 184.9,
+              "answer": "parking",
+              "p_ground": 0.6252
+            },
+            {
+              "x": 109.5,
+              "y": 184.5,
+              "answer": "parking",
+              "p_ground": 0.6606
+            }
+          ],
+          "latency_ms": 10918.8,
+          "image": "leg02_WP_4_desvio_der_25m.jpg"
+        },
+        {
+          "name": "desvio_izq_50m",
+          "points": [
+            [
+              105.0,
+              78.5
+            ],
+            [
+              154.96,
+              76.38
+            ],
+            [
+              159.46,
+              182.38
+            ],
+            [
+              109.5,
+              184.5
+            ]
+          ],
+          "length_m": 206.1,
+          "judge": "patches",
+          "answer": null,
+          "p_si": 0.6656,
+          "p_min": 0.4621,
+          "patches": [
+            {
+              "x": 105.0,
+              "y": 78.5,
+              "answer": "parking",
+              "p_ground": 0.5762
+            },
+            {
+              "x": 113.3,
+              "y": 78.1,
+              "answer": "parking",
+              "p_ground": 0.6929
+            },
+            {
+              "x": 121.7,
+              "y": 77.8,
+              "answer": "parking",
+              "p_ground": 0.6636
+            },
+            {
+              "x": 130.0,
+              "y": 77.4,
+              "answer": "parking",
+              "p_ground": 0.6609
+            },
+            {
+              "x": 138.3,
+              "y": 77.1,
+              "answer": "parking",
+              "p_ground": 0.6911
+            },
+            {
+              "x": 146.6,
+              "y": 76.7,
+              "answer": "parking",
+              "p_ground": 0.6368
+            },
+            {
+              "x": 155.0,
+              "y": 76.4,
+              "answer": "parking",
+              "p_ground": 0.5606
+            },
+            {
+              "x": 155.3,
+              "y": 84.5,
+              "answer": "parking",
+              "p_ground": 0.6645
+            },
+            {
+              "x": 155.7,
+              "y": 92.7,
+              "answer": "parking",
+              "p_ground": 0.8379
+            },
+            {
+              "x": 156.0,
+              "y": 100.8,
+              "answer": "parking",
+              "p_ground": 0.73
+            },
+            {
+              "x": 156.3,
+              "y": 109.0,
+              "answer": "parking",
+              "p_ground": 0.7415
+            },
+            {
+              "x": 156.7,
+              "y": 117.1,
+              "answer": "parking",
+              "p_ground": 0.7652
+            },
+            {
+              "x": 157.0,
+              "y": 125.3,
+              "answer": "parking",
+              "p_ground": 0.7931
+            },
+            {
+              "x": 157.4,
+              "y": 133.5,
+              "answer": "parking",
+              "p_ground": 0.8356
+            },
+            {
+              "x": 157.7,
+              "y": 141.6,
+              "answer": "parking",
+              "p_ground": 0.6588
+            },
+            {
+              "x": 158.1,
+              "y": 149.8,
+              "answer": "parking",
+              "p_ground": 0.5753
+            },
+            {
+              "x": 158.4,
+              "y": 157.9,
+              "answer": "parking",
+              "p_ground": 0.5556
+            },
+            {
+              "x": 158.8,
+              "y": 166.1,
+              "answer": "parking",
+              "p_ground": 0.5717
+            },
+            {
+              "x": 159.1,
+              "y": 174.2,
+              "answer": "parking",
+              "p_ground": 0.5877
+            },
+            {
+              "x": 159.5,
+              "y": 182.4,
+              "answer": "parking",
+              "p_ground": 0.4621
+            },
+            {
+              "x": 151.1,
+              "y": 182.7,
+              "answer": "parking",
+              "p_ground": 0.523
+            },
+            {
+              "x": 142.8,
+              "y": 183.1,
+              "answer": "parking",
+              "p_ground": 0.7274
+            },
+            {
+              "x": 134.5,
+              "y": 183.4,
+              "answer": "parking",
+              "p_ground": 0.8528
+            },
+            {
+              "x": 126.2,
+              "y": 183.8,
+              "answer": "parking",
+              "p_ground": 0.6203
+            },
+            {
+              "x": 117.8,
+              "y": 184.1,
+              "answer": "parking",
+              "p_ground": 0.66
+            },
+            {
+              "x": 109.5,
+              "y": 184.5,
+              "answer": "parking",
+              "p_ground": 0.6606
+            }
+          ],
+          "latency_ms": 10738.3,
+          "image": "leg02_WP_4_desvio_izq_50m.jpg"
+        },
+        {
+          "name": "desvio_der_50m",
+          "points": [
+            [
+              105.0,
+              78.5
+            ],
+            [
+              55.04,
+              80.62
+            ],
+            [
+              59.54,
+              186.62
+            ],
+            [
+              109.5,
+              184.5
+            ]
+          ],
+          "length_m": 206.1,
+          "judge": "patches",
+          "answer": null,
+          "p_si": 0.5639,
+          "p_min": 0.2993,
+          "patches": [
+            {
+              "x": 105.0,
+              "y": 78.5,
+              "answer": "parking",
+              "p_ground": 0.5762
+            },
+            {
+              "x": 96.7,
+              "y": 78.9,
+              "answer": "parking",
+              "p_ground": 0.8101
+            },
+            {
+              "x": 88.3,
+              "y": 79.2,
+              "answer": "parking",
+              "p_ground": 0.5608
+            },
+            {
+              "x": 80.0,
+              "y": 79.6,
+              "answer": "building",
+              "p_ground": 0.4393
+            },
+            {
+              "x": 71.7,
+              "y": 79.9,
+              "answer": "building",
+              "p_ground": 0.5021
+            },
+            {
+              "x": 63.4,
+              "y": 80.3,
+              "answer": "building",
+              "p_ground": 0.3467
+            },
+            {
+              "x": 55.0,
+              "y": 80.6,
+              "answer": "parking",
+              "p_ground": 0.5752
+            },
+            {
+              "x": 55.4,
+              "y": 88.8,
+              "answer": "building",
+              "p_ground": 0.2993
+            },
+            {
+              "x": 55.7,
+              "y": 96.9,
+              "answer": "building",
+              "p_ground": 0.3673
+            },
+            {
+              "x": 56.1,
+              "y": 105.1,
+              "answer": "parking",
+              "p_ground": 0.4887
+            },
+            {
+              "x": 56.4,
+              "y": 113.2,
+              "answer": "parking",
+              "p_ground": 0.5551
+            },
+            {
+              "x": 56.8,
+              "y": 121.4,
+              "answer": "parking",
+              "p_ground": 0.4757
+            },
+            {
+              "x": 57.1,
+              "y": 129.5,
+              "answer": "parking",
+              "p_ground": 0.5785
+            },
+            {
+              "x": 57.5,
+              "y": 137.7,
+              "answer": "parking",
+              "p_ground": 0.4903
+            },
+            {
+              "x": 57.8,
+              "y": 145.9,
+              "answer": "building",
+              "p_ground": 0.4965
+            },
+            {
+              "x": 58.2,
+              "y": 154.0,
+              "answer": "parking",
+              "p_ground": 0.7287
+            },
+            {
+              "x": 58.5,
+              "y": 162.2,
+              "answer": "parking",
+              "p_ground": 0.6026
+            },
+            {
+              "x": 58.8,
+              "y": 170.3,
+              "answer": "parking",
+              "p_ground": 0.6261
+            },
+            {
+              "x": 59.2,
+              "y": 178.5,
+              "answer": "parking",
+              "p_ground": 0.636
+            },
+            {
+              "x": 59.5,
+              "y": 186.6,
+              "answer": "parking",
+              "p_ground": 0.7178
+            },
+            {
+              "x": 67.9,
+              "y": 186.3,
+              "answer": "parking",
+              "p_ground": 0.5912
+            },
+            {
+              "x": 76.2,
+              "y": 185.9,
+              "answer": "parking",
+              "p_ground": 0.6701
+            },
+            {
+              "x": 84.5,
+              "y": 185.6,
+              "answer": "parking",
+              "p_ground": 0.6409
+            },
+            {
+              "x": 92.8,
+              "y": 185.2,
+              "answer": "parking",
+              "p_ground": 0.5999
+            },
+            {
+              "x": 101.2,
+              "y": 184.9,
+              "answer": "parking",
+              "p_ground": 0.6252
+            },
+            {
+              "x": 109.5,
+              "y": 184.5,
+              "answer": "parking",
+              "p_ground": 0.6606
+            }
+          ],
+          "latency_ms": 10485.5,
+          "image": "leg02_WP_4_desvio_der_50m.jpg"
+        }
+      ]
+    }
+  ],
+  "elapsed_s": 139.8
+}

@@ -141,6 +141,35 @@ def test_patch_judge_keeps_straight_line_on_tie():
     assert best["name"] == "directo" and reason == "mejor_puntaje"
 
 
+def _patches(*answers):
+    return [{"x": float(i), "y": 0.0, "answer": a, "p_ground": 0.6} for i, a in enumerate(answers)]
+
+
+def test_patch_judge_flies_straight_when_vlm_sees_no_obstacle():
+    # Caso A_CITY_WITH_PLAN (2026-12-18): todo "parking", el desvio puntua mas alto solo por ruido.
+    cands = [{"name": "directo", "length_m": 38.0, "judge": "patches", "p_si": 0.62,
+              "patches": _patches("parking", "street", "parking")},
+             {"name": "desvio_izq_25m", "length_m": 88.0, "judge": "patches", "p_si": 0.68,
+              "patches": _patches("parking", "parking", "parking", "parking")}]
+    best, reason = rp.choose(cands)
+    assert best["name"] == "directo" and reason == "recta_libre"
+
+
+def test_patch_judge_compares_detours_when_straight_has_obstacle():
+    cands = [{"name": "directo", "length_m": 38.0, "judge": "patches", "p_si": 0.62,
+              "patches": _patches("parking", "building", "parking")},
+             {"name": "desvio_izq_25m", "length_m": 88.0, "judge": "patches", "p_si": 0.75,
+              "patches": _patches("street", "street", "parking", "street")}]
+    best, reason = rp.choose(cands)
+    assert best["name"] == "desvio_izq_25m" and reason == "mejor_puntaje"
+
+
+def test_unanswered_patch_does_not_count_as_clear():
+    direct = {"name": "directo", "judge": "patches", "patches": _patches("street", None)}
+    assert not rp.straight_is_clear(direct)
+    assert not rp.straight_is_clear({"name": "directo", "judge": "patches", "patches": []})
+
+
 def test_patch_cache_avoids_repeated_queries():
     mv = _map()
     calls = {"n": 0}

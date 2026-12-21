@@ -1,0 +1,35 @@
+{
+  "mission_id": "A_CITY_WITH_PLAN",
+  "summary": "Manifiesto de vuelo vacío creado manualmente.",
+  "waypoints": [
+    {
+      "x": -0.7,
+      "y": 19.2,
+      "z": -10.0,
+      "label": "WP_1",
+      "planned_via": null
+    },
+    {
+      "x": -2.7,
+      "y": 77.2,
+      "z": -10.0,
+      "label": "WP_2",
+      "planned_via": null
+    },
+    {
+      "x": 106.3,
+      "y": 79.2,
+      "z": -10.0,
+      "label": "WP_3",
+      "planned_via": null
+    },
+    {
+      "x": 94.3,
+      "y": 155.2,
+      "z": -10.0,
+      "label": "WP_4",
+      "planned_via": null
+    }
+  ],
+  "map": "citysim_ortho.png",
+}

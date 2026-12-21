@@ -26,13 +26,21 @@
           "x": {"type": "number"},
           "y": {"type": "number"},
           "z": {"type": "number"},
-          "label": {"type": "string"}
+          "label": {"type": "string"},
+          "planned_via": {
+            "type": ["boolean", "null"],
+            "description": "Point inserted by the VLM route plan (re-planned on every launch)."
+          }
         }
       }
     },
     "map": {
       "type": "string",
       "description": "The filename of the map image used for the mission."
+    },
+    "route_plan": {
+      "type": ["object", "null"],
+      "description": "Summary of the VLM route plan (mode, model, key, vias, legs_rerouted)."
     }
   }
 }

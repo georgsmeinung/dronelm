@@ -1,0 +1,29 @@
+{
+  "scenario": "AA_DEMO_MISSION",
+  "seed": 0,
+  "arm": "slm",
+  "code_version": "07aab56d-dirty",
+  "cycles": 606,
+  "duration_s": 186.74,
+  "success": true,
+  "collisions": 0,
+  "min_obstacle_dist_m": null,
+  "path_length_m": 363.48,
+  "slm_invocations": 112,
+  "deliberation_rate": 0.1848184818481848,
+  "slm_fallback_rate": 0.0,
+  "slm_timeout_rate": 0.0,
+  "route_histogram": {
+    "reactive": 516,
+    "evasive": 90
+  },
+  "deadlock_strategy": "depth",
+  "strategic_source": "depth",
+  "deadlock_events": 0,
+  "deep_scan_events": 0,
+  "deep_scan_resolution_rate": null,
+  "deep_scan_avg_cycles_to_resolve": null,
+  "deep_scan_futile_rate": null,
+  "vertical_escapes": 0,
+  "deep_scan_fallback_rate": null
+}
