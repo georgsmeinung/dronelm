@@ -1,0 +1,71 @@
+/* Identidad de la Universidad Austral, igual que informe/css/austral.css:
+   azul institucional #0F29A2, azul secundario #348ADA, Montserrat en títulos, Inter en el cuerpo. */
+:root { --azul: #0F29A2; --azul2: #348ADA; --tinta: #1F2328; --tinta2: #5B616B; --linea: #D5D8DE; --fondo2: #F4F6FB; }
+
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--tinta); background: #fff; font: 400 17px/1.65 Inter, Arial, sans-serif; }
+main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+.barra { max-width: 46rem; margin: 0 auto; padding: 1rem 1.25rem 0; display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: .85rem; }
+.logo { display: block; height: 3rem; width: auto; margin: 0 0 2rem; }
+
+h1, h2, h3 { font-family: Montserrat, Arial, sans-serif; color: var(--azul); line-height: 1.25; text-wrap: balance; }
+h1 { font-size: 1.9rem; font-weight: 700; margin: 0 0 1.25rem; }
+h2 { font-size: 1.3rem; font-weight: 700; margin: 2.5rem 0 .75rem; }
+h3 { font-size: 1.05rem; font-weight: 600; margin: 1.75rem 0 .5rem; }
+p, ul, ol { margin: 0 0 1rem; }
+li { margin-bottom: .45rem; }
+a { color: var(--azul); text-decoration-color: var(--azul2); text-underline-offset: .15em; }
+a:focus-visible { outline: 2px solid var(--azul2); outline-offset: 2px; }
+code { font-family: "JetBrains Mono", Consolas, monospace; font-size: .86em; font-variant-ligatures: none; }
+
+.portada p { color: var(--tinta2); }
+.portada p:not(:last-child) { color: var(--tinta); }
+.portada p:last-child { font-size: .88rem; }
+.resumen { background: var(--fondo2); padding: 1.25rem 1.5rem .5rem; margin: 2rem 0; border-radius: 6px; font-size: .94rem; }
+.resumen h2 { font-size: 1.05rem; margin: 1.25rem 0 .5rem; }
+.resumen h2:first-child { margin-top: 0; }
+
+figure { margin: 1.75rem 0; }
+figure svg { display: block; width: 100%; height: auto; }
+figcaption, .epigrafe { font-size: .85rem; line-height: 1.5; color: var(--tinta2); }
+figcaption { margin-top: .6rem; }
+.epigrafe { margin: 0 0 .5rem; }
+.tabla { margin: 1.5rem 0; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+thead { border-top: 1.5px solid var(--azul); border-bottom: 1px solid var(--azul); }
+tbody { border-bottom: 1.5px solid var(--azul); }
+tbody tr + tr { border-top: 1px solid var(--linea); }
+th, td { padding: .45rem .6rem; text-align: left; vertical-align: top; }
+th { font-weight: 600; }
+
+/* Referencias: sangría francesa */
+p:has(> .ref-anchor) { padding-left: 2em; text-indent: -2em; font-size: .88rem; line-height: 1.5; margin-bottom: .6rem; overflow-wrap: anywhere; }
+p:has(> .ref-anchor:target) { background: var(--fondo2); }
+
+@page {
+  size: A4;
+  margin: 2.1cm 2.2cm 2.2cm;
+  @top-right { content: "{{CORTO}}"; font: 400 8pt Inter, Arial, sans-serif; color: #5B616B; }
+  @bottom-center { content: counter(page); font: 400 8pt Inter, Arial, sans-serif; color: #5B616B; }
+}
+@page :first { @top-right { content: none; } }
+
+@media print {
+  html { font-size: 9.8pt; }  /* los tamaños en rem siguen al cuerpo */
+  body { font-size: 1rem; line-height: 1.5; }
+  main { max-width: none; padding: 0; }
+  .barra { display: none; }
+  .logo { height: 1.25cm; margin-bottom: .8cm; }
+  h1 { font-size: 17pt; }
+  h2 { font-size: 12.5pt; margin-top: 1.7em; }
+  h3 { font-size: 10.5pt; }
+  h2, h3, .epigrafe { break-after: avoid; }
+  p { orphans: 3; widows: 3; }
+  p, ul, ol { margin-bottom: .7em; }
+  figure, .tabla, tr { break-inside: avoid; }
+  figure { margin: 1.2em 0; }
+  figure svg { width: 88%; margin: 0 auto; }
+  .tabla { overflow: visible; margin: 1.2em 0; }
+  a { text-decoration: none; }
+  p:has(> .ref-anchor) { break-inside: avoid; }
+}

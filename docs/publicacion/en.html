@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recognizing Is Not Measuring: What a Small Vision-Language Model Can and Cannot Decide on a Drone</title>
+<meta name="author" content="Jorge Enrique Nicolau, Ezequiel Nuske">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;700&family=Montserrat:wght@600;700&display=swap">
+<style>
+/* Identidad de la Universidad Austral, igual que informe/css/austral.css:
+   azul institucional #0F29A2, azul secundario #348ADA, Montserrat en títulos, Inter en el cuerpo. */
+:root { --azul: #0F29A2; --azul2: #348ADA; --tinta: #1F2328; --tinta2: #5B616B; --linea: #D5D8DE; --fondo2: #F4F6FB; }
+
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--tinta); background: #fff; font: 400 17px/1.65 Inter, Arial, sans-serif; }
+main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+.barra { max-width: 46rem; margin: 0 auto; padding: 1rem 1.25rem 0; display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: .85rem; }
+.logo { display: block; height: 3rem; width: auto; margin: 0 0 2rem; }
+
+h1, h2, h3 { font-family: Montserrat, Arial, sans-serif; color: var(--azul); line-height: 1.25; text-wrap: balance; }
+h1 { font-size: 1.9rem; font-weight: 700; margin: 0 0 1.25rem; }
+h2 { font-size: 1.3rem; font-weight: 700; margin: 2.5rem 0 .75rem; }
+h3 { font-size: 1.05rem; font-weight: 600; margin: 1.75rem 0 .5rem; }
+p, ul, ol { margin: 0 0 1rem; }
+li { margin-bottom: .45rem; }
+a { color: var(--azul); text-decoration-color: var(--azul2); text-underline-offset: .15em; }
+a:focus-visible { outline: 2px solid var(--azul2); outline-offset: 2px; }
+code { font-family: "JetBrains Mono", Consolas, monospace; font-size: .86em; font-variant-ligatures: none; }
+
+.portada p { color: var(--tinta2); }
+.portada p:not(:last-child) { color: var(--tinta); }
+.portada p:last-child { font-size: .88rem; }
+.resumen { background: var(--fondo2); padding: 1.25rem 1.5rem .5rem; margin: 2rem 0; border-radius: 6px; font-size: .94rem; }
+.resumen h2 { font-size: 1.05rem; margin: 1.25rem 0 .5rem; }
+.resumen h2:first-child { margin-top: 0; }
+
+figure { margin: 1.75rem 0; }
+figure svg { display: block; width: 100%; height: auto; }
+figcaption, .epigrafe { font-size: .85rem; line-height: 1.5; color: var(--tinta2); }
+figcaption { margin-top: .6rem; }
+.epigrafe { margin: 0 0 .5rem; }
+.tabla { margin: 1.5rem 0; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+thead { border-top: 1.5px solid var(--azul); border-bottom: 1px solid var(--azul); }
+tbody { border-bottom: 1.5px solid var(--azul); }
+tbody tr + tr { border-top: 1px solid var(--linea); }
+th, td { padding: .45rem .6rem; text-align: left; vertical-align: top; }
+th { font-weight: 600; }
+
+/* Referencias: sangría francesa */
+p:has(> .ref-anchor) { padding-left: 2em; text-indent: -2em; font-size: .88rem; line-height: 1.5; margin-bottom: .6rem; overflow-wrap: anywhere; }
+p:has(> .ref-anchor:target) { background: var(--fondo2); }
+
+@page {
+  size: A4;
+  margin: 2.1cm 2.2cm 2.2cm;
+  @top-right { content: "Recognizing Is Not Measuring"; font: 400 8pt Inter, Arial, sans-serif; color: #5B616B; }
+  @bottom-center { content: counter(page); font: 400 8pt Inter, Arial, sans-serif; color: #5B616B; }
+}
+@page :first { @top-right { content: none; } }
+
+@media print {
+  html { font-size: 9.8pt; }  /* los tamaños en rem siguen al cuerpo */
+  body { font-size: 1rem; line-height: 1.5; }
+  main { max-width: none; padding: 0; }
+  .barra { display: none; }
+  .logo { height: 1.25cm; margin-bottom: .8cm; }
+  h1 { font-size: 17pt; }
+  h2 { font-size: 12.5pt; margin-top: 1.7em; }
+  h3 { font-size: 10.5pt; }
+  h2, h3, .epigrafe { break-after: avoid; }
+  p { orphans: 3; widows: 3; }
+  p, ul, ol { margin-bottom: .7em; }
+  figure, .tabla, tr { break-inside: avoid; }
+  figure { margin: 1.2em 0; }
+  figure svg { width: 88%; margin: 0 auto; }
+  .tabla { overflow: visible; margin: 1.2em 0; }
+  a { text-decoration: none; }
+  p:has(> .ref-anchor) { break-inside: avoid; }
+}
+
+</style>
+</head>
+<body>
+<nav class="barra"><a href="dronelm-findings.pdf">Download PDF</a><a href="index.html">Versión en español</a></nav>
+<main>
+<img class="logo" src="data:image/png;base64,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" alt="Universidad Austral">
+<header class="portada"><h1 id="recognizing-is-not-measuring-what-a-small-vision-language-model-can-and-cannot-decide-on-a-drone">Recognizing Is Not Measuring: What a Small Vision-Language Model Can and Cannot Decide on a Drone</h1>
+<p><strong>Jorge Enrique Nicolau</strong><br />
+Universidad Austral, Argentina</p>
+<p><strong>Ezequiel Nuske</strong><br />
+Universidad Austral, Argentina</p>
+<p><em>Condensed version of the master&rsquo;s thesis &ldquo;Navegación Autónoma de Drones en Entornos Urbanos Simulados con Visión Monocular&rdquo; (Autonomous Drone Navigation in Simulated Urban Environments with Monocular Vision), supervised by Rodrigo Del Rosso and Ezequiel Nuske. The <a href="https://jorgenicolau.ar/dronelm/informe/00-COVER.html">full report</a> (in Spanish), the <a href="https://github.com/georgsmeinung/dronelm">code</a> and the <a href="https://bit.ly/dlm-data">data</a> are public.</em></p>
+</header><section class="resumen"><h2 id="abstract">Abstract</h2>
+<p>We evaluate in simulation whether a small vision-language model (VLM) running on board can decide where a single-camera drone should fly, and whether an architecture with a deliberative layer flies better than simpler alternatives. The first question was measured offline against the simulator&rsquo;s exact depth; the second, with 210 flights over six scenarios and comparisons fixed before the data were collected. The 1.6 B-parameter VLM did not separate clear from blocked sectors (AUC 0.53, near chance). A 25 M-parameter monocular depth network did so on the same images (AUC 0.84) in a tenth of the time. The same VLM did carry signal when asked to recognize what appears in patches of an overhead map (AUC 0.81). In flight, the two-loop architecture took 1.4 to 2 times as long as a reactive controller on clear routes, without completing more missions. On obstructed routes, the reactive controller completed none of 20 missions in two of three scenarios, while a state machine with neither depth nor deliberation completed 18 of 20: what separates them is the ability to avoid obstacles and get out of a stall. The advantage of the deliberative layer over the state machine was not established. The hardest failures to diagnose lay in the interfaces between components: none raised a visible error, and while they lasted they hid the fact that the model did not discriminate.</p>
+<p><strong>Keywords:</strong> autonomous drones, monocular vision, vision-language models, monocular depth, optical flow, experimental evaluation, simulation.</p>
+</section><h2 id="1-the-question">1. The question</h2>
+<p>Language models are already used as a reasoning layer for robots, including simulated drones (<a href="#ref-vemprala-2023">Vemprala et al., 2023</a>). The idea is appealing: a state machine knows only the thresholds it was programmed with, whereas a model that looks at the scene might interpret a situation nobody anticipated. But most of the models that show this ability are large and run on servers. A drone flying between buildings, without a reliable link and on a small budget, needs something that fits in its own computer.</p>
+<p>Recent research advances mostly from the other end. There are models that go from image to action (<a href="#ref-sun-2026">Sun et al., 2026</a>) or follow natural-language instructions (<a href="#ref-saxena-2025">Saxena et al., 2025</a>), and a survey of the field concludes that deployment depends on verifiable interfaces between what the model says and what the drone does (<a href="#ref-tian-2025">Tian et al., 2025</a>). We do not propose a new model: we measure what a small one contributes and what breaks when it is integrated.</p>
+<p>This work starts from that constrained case, the onboard computer. The drone has a front RGB camera and its telemetry; it has no LiDAR and no depth sensor. All computation fits in an 8 GB consumer GPU, which is also shared with the simulator. Under these conditions we ask two questions:</p>
+<ol>
+<li><strong>Can a small VLM, on board and without task-specific training, tell where it is possible to fly?</strong></li>
+<li><strong>Does an architecture with a deliberative layer fly better than a state machine or a purely reactive controller?</strong></li>
+</ol>
+<p>The two are answered separately and with different instruments. This is the methodological decision that weighed most on the outcome: had the model been evaluated only in flight, poor performance would have been confused with control problems, and good performance with help from the rules around it.</p>
+<p>There are seven findings (Table 1).</p>
+<div class="tabla"><p class="epigrafe"><strong>Table 1.</strong> Findings and the section that develops each.</p><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Finding</th>
+<th>Section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The VLM does not tell clear from blocked; a depth network 64 times smaller does</td>
+<td><a href="#3-the-vlm-does-not-see-distance">3</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>The same VLM carries signal when the question is about recognition, not distance</td>
+<td><a href="#4-recognizing-yes-measuring-no">4</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>On clear routes deliberation costs time, and the cost does not come from waiting for the model</td>
+<td><a href="#5-on-clear-routes-deliberation-only-costs">5</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>With obstacles, what completes the mission is avoiding them and being able to get out of a stall</td>
+<td><a href="#6-with-obstacles-what-matters-is-getting-out">6</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>The advantage of the deliberative layer over a state machine is not established</td>
+<td><a href="#7-the-advantage-of-deliberating-is-not-established">7</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Perception validated at AUC 0.96 in guided scenarios barely beat chance in flight</td>
+<td><a href="#8-what-is-validated-on-the-ground-may-not-fly">8</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td>The costliest failures were silent and lay in the interfaces</td>
+<td><a href="#9-failures-that-give-no-warning">9</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-how-it-was-measured">2. How it was measured</h2>
+<h3 id="21-the-system">2.1 The system</h3>
+<p>The system places each model where its delay is tolerable (Figure 1).</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" font-family="Inter, Arial, Helvetica, sans-serif"><title>System overview: the VLM plans the route on the ground; on board, a fast loop based on optical flow commands velocities and a slow loop based on estimated depth proposes sub-goals</title><rect width="800" height="360" fill="#FFFFFF"/><defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B616B"/></marker></defs><text x="20" y="26" font-size="13" fill="#5B616B" text-anchor="start" font-weight="600">On the ground, before takeoff</text><text x="400" y="26" font-size="13" fill="#5B616B" text-anchor="start" font-weight="600">On board, in flight</text><rect x="20" y="44" width="270" height="134" rx="8" fill="#FFFFFF" stroke="#8A8F98" stroke-width="1.5"/><text x="36" y="72" font-size="15" fill="#1F2328" text-anchor="start" font-weight="600">Route plan: VLM</text><text x="36" y="96" font-size="13" fill="#5B616B" text-anchor="start" font-weight="400">Recognizes what is in patches</text><text x="36" y="116" font-size="13" fill="#5B616B" text-anchor="start" font-weight="400">of the overhead map and picks</text><text x="36" y="136" font-size="13" fill="#5B616B" text-anchor="start" font-weight="400">among candidate routes.</text><text x="36" y="156" font-size="13" fill="#5B616B" text-anchor="start" font-weight="400">Once per mission.</text><rect x="400" y="44" width="380" height="114" rx="8" fill="#FFFFFF" stroke="#0F29A2" stroke-width="1.5"/><text x="416" y="72" font-size="15" fill="#1F2328" text-anchor="start" font-weight="600">Fast loop: optical flow</text><text x="416" y="96" font-size="13" fill="#5B616B" text-anchor="start" font-weight="400">Guidance, avoidance and stall detection.</text><text x="416" y="116" font-size="13" fill="#5B616B" text-anchor="start" font-weight="400">Nominal 200 ms cycle.</text><text x="416" y="136" font-size="13" fill="#5B616B" text-anchor="start" font-weight="400">The only one that commands velocities.</text><rect x="400" y="226" width="380" height="114" rx="8" fill="#FFFFFF" stroke="#8A8F98" stroke-width="1.5"/><text x="416" y="254" font-size="15" fill="#1F2328" text-anchor="start" font-weight="600">Slow loop: estimated depth</text><text x="416" y="278" font-size="13" fill="#5B616B" text-anchor="start" font-weight="400">Judges which sectors are clear to 15 m.</text><text x="416" y="298" font-size="13" fill="#5B616B" text-anchor="start" font-weight="400">About 110 ms, in its own thread.</text><text x="416" y="318" font-size="13" fill="#5B616B" text-anchor="start" font-weight="400">Proposes sub-goals; never commands.</text><line x1="290" y1="101" x2="396" y2="101" stroke="#5B616B" stroke-width="1.5" marker-end="url(#f)"/><text x="343" y="91" font-size="12" fill="#5B616B" text-anchor="middle" font-weight="400">waypoints</text><line x1="500" y1="158" x2="500" y2="222" stroke="#5B616B" stroke-width="1.5" marker-end="url(#f)"/><text x="490" y="195" font-size="12" fill="#5B616B" text-anchor="end" font-weight="400">image and pose</text><line x1="680" y1="226" x2="680" y2="162" stroke="#5B616B" stroke-width="1.5" marker-end="url(#f)"/><text x="690" y="195" font-size="12" fill="#5B616B" text-anchor="start" font-weight="400">sub-goal</text></svg>
+<figcaption><strong>Figure 1.</strong> Configuration evaluated in flight. The VLM works only before takeoff. On board, the fast loop is the only one that moves the drone.</figcaption></figure>
+<p><strong>On the ground</strong>, the operator sets the waypoints and the VLM adjusts the route between them on an overhead map, once per mission.</p>
+<p><strong>On board there are two loops.</strong> The fast one repeats the cycle of looking, deciding and moving roughly every 200 ms. It estimates obstacles from optical flow, that is, the apparent displacement of each image point between two frames. From that flow it subtracts the part produced by the drone&rsquo;s rotation, which carries no information about distance (<a href="#ref-longuet-higgins-1980">Longuet-Higgins and Prazdny, 1980</a>), and from the remainder it computes the time to collision (TTC): how long until impact if nothing changes (<a href="#ref-lee-1976">Lee, 1976</a>). It uses no neural networks.</p>
+<p>The slow loop runs in its own thread. It takes a frame, divides it into a 3×3 grid of sectors and judges in which of them the drone can advance 15 m. If the direct path is blocked, it proposes a sub-goal: an intermediate point in world coordinates, computed from the drone&rsquo;s position when the image was taken, so that it remains valid even though the drone has moved. This is the classic arrangement of a reactive controller with a deliberative layer on top (<a href="#ref-gat-1998">Gat, 1998</a>).</p>
+<p>The source feeding the slow loop is interchangeable. The original design used the VLM; the configuration that flew uses a depth network, for the reasons shown in Section 3. <strong>In the 210 flights, no language model makes decisions on board.</strong></p>
+<h3 id="22-the-test-bench">2.2 The test bench</h3>
+<p>The bench answers the first question without flying. It takes images from earlier flights, asks each source the same question the slow loop would ask, and compares the answer with a reference label: a sector is clear if the 5th percentile of the simulator&rsquo;s depth is 15 m or more. The system never reads that depth in flight; it is used only for evaluation.</p>
+<p>A source passes if its balanced accuracy, the average of the hit rates in each class, is at least 65% and its 95% confidence interval lies above chance. As a complementary measure we report the AUC: the probability that the source scores a randomly chosen clear sector higher than a randomly chosen blocked one (<a href="#ref-fawcett-2006">Fawcett, 2006</a>). An AUC of 0.5 is a coin toss.</p>
+<p>The VLM is LFM2.5-VL-1.6B, quantized to 4 bits and used without fine-tuning (zero-shot). It was chosen because it fits in the memory the simulator leaves free and answers in under a second; the other candidate that fit, Qwen2.5-VL-3B, took 10 to 12 s per image query. The depth network is the small metric variant of Depth Anything V2 (<a href="#ref-yang-2024">Yang et al., 2024</a>).</p>
+<h3 id="23-the-flights">2.3 The flights</h3>
+<p>The flights answer the second question. They were run in Cosys-AirSim (<a href="#ref-jansen-2023">Jansen et al., 2023</a>), a vehicle simulator that runs on Unreal Engine 5.5: the graphics engine renders the front camera image (1080×720 pixels, 90° field of view) and the simulator computes the physics of a multirotor. The three environments are increasingly difficult. <strong>MiniSim</strong> is a flat plane with no objects at all. <strong>TownSim</strong>, built with the Downtown West pack, is a town with streets of varying width, façades and dense groves, whose see-through canopies confuse optical flow. <strong>CitySim</strong>, based on Epic Games&rsquo; Sample City, is a grid of blocks with buildings 50 to 100 m tall that form urban canyons. Graphics quality was lowered to leave memory for the models, but shadows were kept, because optical flow needs their texture. It is an idealized world: no wind, no sensor noise and no moving obstacles.</p>
+<p>There are three control scenarios, with a clear route, and three with obstructions (Table 2).</p>
+<div class="tabla"><p class="epigrafe"><strong>Table 2.</strong> Scenarios. The first three are the controls.</p><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Environment</th>
+<th>What it tests</th>
+<th style="text-align: right;">Route</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clear plane</td>
+<td>MiniSim</td>
+<td>Pure cost of each arm</td>
+<td style="text-align: right;">181 m</td>
+</tr>
+<tr>
+<td>Clear city</td>
+<td>CitySim</td>
+<td>Cost on a medium route</td>
+<td style="text-align: right;">421 m</td>
+</tr>
+<tr>
+<td>Clear town</td>
+<td>TownSim</td>
+<td>Cost on a long route</td>
+<td style="text-align: right;">598 m</td>
+</tr>
+<tr>
+<td>Tree-lined corridor</td>
+<td>TownSim</td>
+<td>Vegetation over the route</td>
+<td style="text-align: right;">343 m</td>
+</tr>
+<tr>
+<td>Frontal block</td>
+<td>TownSim</td>
+<td>A continuous façade straight ahead</td>
+<td style="text-align: right;">350 m</td>
+</tr>
+<tr>
+<td>City-block detour</td>
+<td>CitySim</td>
+<td>Choosing which street to go around by</td>
+<td style="text-align: right;">391 m</td>
+</tr>
+</tbody>
+</table></div>
+<p>We compare four ways of deciding, or arms. All share the camera, the optical-flow perception and the translation into velocities:</p>
+<ul>
+<li><strong><code>depth2loop</code></strong>: both loops. If the drone stalls, it turns to look in four headings and the depth network picks a way out.</li>
+<li><strong><code>fsm:depth</code></strong>: a state machine with fixed thresholds and no deliberative layer, which uses that same sweep when it stalls.</li>
+<li><strong><code>fsm:blind</code></strong>: the same state machine with a blind escape: when it stalls it climbs, without looking. It flies only in the obstructed scenarios.</li>
+<li><strong><code>reactive</code></strong>: heads for the next waypoint. It neither avoids obstacles nor knows how to get out of a stall. It is the lower bound.</li>
+</ul>
+<p>Each combination was repeated 10 times. With five repetitions, the statistical test used cannot yield a p-value below 0.0079, and no comparison would have survived the multiple-comparison correction even if one arm always won.</p>
+<p>In the controls we compare the time of completed missions. In the obstructed scenarios we compare SPL, which combines success with path efficiency: it is 0 if the drone does not arrive and approaches 1 the closer its path is to the reference one (<a href="#ref-anderson-2018">Anderson et al., 2018</a>). The 18 main comparisons, their metrics and the expected results were fixed before the data were collected. They are analyzed with an exact permutation test and Bonferroni correction (α ≈ 0.0028), and we report Cliff&rsquo;s δ (<a href="#ref-cliff-1993">Cliff, 1993</a>): +1 means that every run of the first arm beat every run of the second; 0, that neither dominates. None of the 210 runs was discarded.</p>
+<h2 id="3-the-vlm-does-not-see-distance">3. The VLM does not see distance</h2>
+<p>We asked the VLM, over 120 frames, which of the nine sectors were clear to 15 m. That makes 1080 judgments. <strong>Balanced accuracy was 53% [50–55%] and AUC was 0.53.</strong> The other formats did no better: of eight questions evaluated, none met the criterion and three always received the same answer. To &ldquo;can you fly straight for 15 m?&rdquo;, for example, it said yes on all 120 images.</p>
+<p>The model does not fail at random but in a recognizable way:</p>
+<ul>
+<li><strong>It is optimistic.</strong> It declares 82% of the sectors clear, when 56% are. Of the sectors that are actually blocked, it detects 21%.</li>
+<li><strong>It answers by position.</strong> The top and bottom rows of the grid came out clear in every image. In the middle row, the answer depends more on the column than on the scene.</li>
+</ul>
+<p>A system using these answers to choose a detour would be choosing by the place each cell occupies in the grid, not by what lies ahead of the drone.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 360" role="img" font-family="Inter, Arial, Helvetica, sans-serif"><title>AUC of each source: on the distance question, estimated depth reaches 0.84 and the VLM stays between 0.53 and 0.62; on the map-route question, the VLM reaches 0.81</title><rect width="780" height="360" fill="#FFFFFF"/><line x1="350.0" y1="76" x2="350.0" y2="300" stroke="#E3E5E9"/><text x="350.0" y="320" font-size="12" fill="#5B616B" text-anchor="middle" font-weight="400">0.4</text><line x1="480.0" y1="76" x2="480.0" y2="300" stroke="#E3E5E9"/><text x="480.0" y="320" font-size="12" fill="#5B616B" text-anchor="middle" font-weight="400">0.6</text><line x1="545.0" y1="76" x2="545.0" y2="300" stroke="#E3E5E9"/><text x="545.0" y="320" font-size="12" fill="#5B616B" text-anchor="middle" font-weight="400">0.7</text><line x1="610.0" y1="76" x2="610.0" y2="300" stroke="#E3E5E9"/><text x="610.0" y="320" font-size="12" fill="#5B616B" text-anchor="middle" font-weight="400">0.8</text><line x1="675.0" y1="76" x2="675.0" y2="300" stroke="#E3E5E9"/><text x="675.0" y="320" font-size="12" fill="#5B616B" text-anchor="middle" font-weight="400">0.9</text><line x1="740.0" y1="76" x2="740.0" y2="300" stroke="#E3E5E9"/><text x="740.0" y="320" font-size="12" fill="#5B616B" text-anchor="middle" font-weight="400">1.0</text><line x1="415.0" y1="76" x2="415.0" y2="300" stroke="#5B616B" stroke-dasharray="4 3"/><text x="415.0" y="320" font-size="12" fill="#5B616B" text-anchor="middle" font-weight="400">0.5 (chance)</text><text x="545.0" y="344" font-size="13" fill="#5B616B" text-anchor="middle" font-weight="400">AUC</text><circle cx="26" cy="22" r="6" fill="#0F29A2"/><text x="38" y="27" font-size="13" fill="#5B616B" text-anchor="start" font-weight="400">VLM</text><circle cx="92" cy="22" r="6" fill="#8A8F98"/><text x="104" y="27" font-size="13" fill="#5B616B" text-anchor="start" font-weight="400">Other source</text><rect x="16" y="45" width="454" height="22" fill="#FFFFFF"/><text x="20" y="60" font-size="13" fill="#1F2328" text-anchor="start" font-weight="600">Can the drone advance 15 m? (same 1080 sectors, front camera)</text><text x="330" y="97" font-size="13" fill="#1F2328" text-anchor="end" font-weight="400">Estimated depth (25 M parameters)</text><line x1="415.0" y1="92" x2="636.0" y2="92" stroke="#8A8F98" stroke-width="2"/><circle cx="636.0" cy="92" r="6" fill="#8A8F98"/><text x="649.0" y="97" font-size="13" fill="#1F2328" text-anchor="start" font-weight="600">0.84</text><text x="330" y="129" font-size="13" fill="#1F2328" text-anchor="end" font-weight="400">VLM, per-region question</text><line x1="415.0" y1="124" x2="493.0" y2="124" stroke="#0F29A2" stroke-width="2"/><circle cx="493.0" cy="124" r="6" fill="#0F29A2"/><text x="506.0" y="129" font-size="13" fill="#1F2328" text-anchor="start" font-weight="600">0.62</text><text x="330" y="161" font-size="13" fill="#1F2328" text-anchor="end" font-weight="400">VLM, in-flight question (1.6 B parameters)</text><line x1="415.0" y1="156" x2="434.5" y2="156" stroke="#0F29A2" stroke-width="2"/><circle cx="434.5" cy="156" r="6" fill="#0F29A2"/><text x="447.5" y="161" font-size="13" fill="#1F2328" text-anchor="start" font-weight="600">0.53</text><text x="330" y="193" font-size="13" fill="#1F2328" text-anchor="end" font-weight="400">Semantic segmentation</text><line x1="415.0" y1="188" x2="415.0" y2="188" stroke="#8A8F98" stroke-width="2"/><circle cx="415.0" cy="188" r="6" fill="#8A8F98"/><text x="428.0" y="193" font-size="13" fill="#1F2328" text-anchor="start" font-weight="600">0.50</text><rect x="16" y="223" width="454" height="22" fill="#FFFFFF"/><text x="20" y="238" font-size="13" fill="#1F2328" text-anchor="start" font-weight="600">Is the route clear? (59 candidates over 11 legs, overhead map)</text><text x="330" y="275" font-size="13" fill="#1F2328" text-anchor="end" font-weight="400">VLM, map patches</text><line x1="415.0" y1="270" x2="616.5" y2="270" stroke="#0F29A2" stroke-width="2"/><circle cx="616.5" cy="270" r="6" fill="#0F29A2"/><text x="629.5" y="275" font-size="13" fill="#1F2328" text-anchor="start" font-weight="600">0.81</text></svg>
+<figcaption><strong>Figure 2.</strong> The same VLM on two tasks. On the distance task, all four sources judge the same sectors against the same label. The map task uses a different label and a different sample, so its AUC is not directly comparable with those above.</figcaption></figure>
+<h3 id="31-the-answer-was-in-the-image">3.1 The answer was in the image</h3>
+<p>An AUC of 0.53 admits another explanation: that the question cannot be answered from a single image. That is not the case. With the same 1080 sectors and the same label, estimated depth achieved a <strong>balanced accuracy of 76% [73–81%] and an AUC of 0.84</strong>. On the full sample of 625 frames the result holds (75% and 0.83).</p>
+<p>The difference in cost points the same way. The depth network has about 25 M parameters, against the VLM&rsquo;s 1600 M, and answered in 82 ms against 880 ms. Its errors are also cautious: of the sectors it marks as clear, only 2% have an obstacle closer than 5 m.</p>
+<p>Semantic segmentation, which labels each pixel as building, tree or sky, did not work either (AUC 0.50). This is consistent with the VLM result: knowing <em>what</em> is there does not say <em>how far away</em> it is. For the same reason, rephrasing the question so that the VLM judged region by region was not enough; it reached 0.62.</p>
+<p>There is one caveat in the VLM&rsquo;s favor. The rule applied to the network uses the same statistic from which the label was built, the 5th percentile of depth, so it is tailored to the question. But that is precisely the practical advantage of a specific tool: it produces the quantity the controller needs.</p>
+<h3 id="32-scope">3.2 Scope</h3>
+<p>The result holds for one model, at one quantization, without fine-tuning and on synthetic images of one city. It does not prove that no small VLM can do this. It does show that a model that fits a drone&rsquo;s budget, and answers in flawless format, may not be looking at the scene, and that this goes unnoticed without a label to compare against.</p>
+<h2 id="4-recognizing-yes-measuring-no">4. Recognizing yes, measuring no</h2>
+<p>In a city, the straight line between two waypoints often crosses a block. From the camera, that is discovered on arrival; on an overhead map, it is visible before takeoff. And seen from above, the question is no longer about distance: one has to recognize whether a line runs along the street or over the buildings.</p>
+<p>The first attempt was to show the model the whole route drawn on the map. It did not work: the answer changed with the wording of the question and not with the image. What worked was <strong>breaking the problem into recognition questions</strong>. For each leg, the code generates candidate routes without looking at the map: the straight line, two L-shaped ones, and parallel detours at 25 and 50 m. Every 8 m along each candidate, the map is cropped and the VLM is asked what is in the patch: street, building, trees, parking lot or elevated highway. The route is scored by the mean probability of being passable, and the highest score wins. The model recognizes; the code builds the options and adds up.</p>
+<p>With this method, the score separated clear routes from blocked ones with an <strong>AUC of 0.81</strong>, over 59 candidates from 11 legs. It is the only task in the system where the VLM contributed a measurable signal.</p>
+<h3 id="41-having-signal-is-not-the-same-as-improving-the-plan">4.1 Having signal is not the same as improving the plan</h3>
+<p>The AUC should not be read as a demonstrated benefit, for two reasons.</p>
+<p>The first is the sample. Candidates from the same leg share the map and the endpoints, so the effective sample is closer to 11 than to 59, and the value has no reliable interval.</p>
+<p>The second matters more. The chosen route turned out clear in 10 of the 11 legs, <strong>the same count as always choosing the straight line</strong>. The plan fixed the only leg whose straight line was blocked, but on another leg it chose a blocked detour when the straight line was clear. On this bench, the net gain is zero. What can be claimed is that the model holds useful information about the map, not that the planner, as it stands, is better than flying straight.</p>
+<p>The leg it fixed belongs to the city-block detour. In that scenario, with the plan loaded, even the reactive controller completed all 10 missions, something it did not achieve in either of the other two obstructed scenarios. It hints at how much it can be worth to resolve an obstacle before takeoff. It is not proof, because the scenario was not flown without a plan.</p>
+<h2 id="5-on-clear-routes-deliberation-only-costs">5. On clear routes, deliberation only costs</h2>
+<p>With a clear route there is nothing to decide, and any delay is pure cost. The three controls measure that cost (Table 3).</p>
+<div class="tabla"><p class="epigrafe"><strong>Table 3.</strong> Mission time on clear routes. Medians over completed missions.</p><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th style="text-align: right;">Route</th>
+<th style="text-align: right;"><code>reactive</code></th>
+<th style="text-align: right;"><code>depth2loop</code></th>
+<th style="text-align: right;">Ratio</th>
+<th style="text-align: right;">Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clear plane</td>
+<td style="text-align: right;">181 m</td>
+<td style="text-align: right;">85 s</td>
+<td style="text-align: right;">165 s</td>
+<td style="text-align: right;">1.95</td>
+<td style="text-align: right;">80 s</td>
+</tr>
+<tr>
+<td>Clear city</td>
+<td style="text-align: right;">421 m</td>
+<td style="text-align: right;">192 s</td>
+<td style="text-align: right;">286 s</td>
+<td style="text-align: right;">1.49</td>
+<td style="text-align: right;">94 s</td>
+</tr>
+<tr>
+<td>Clear town</td>
+<td style="text-align: right;">598 m</td>
+<td style="text-align: right;">273 s</td>
+<td style="text-align: right;">380 s</td>
+<td style="text-align: right;">1.39</td>
+<td style="text-align: right;">107 s</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><code>depth2loop</code> took 1.4 to 2 times as long as <code>reactive</code>, without completing more missions</strong>: 29 of 30 against 30 of 30. Nor did it fly farther from structures. All three differences are significant and the separation is complete: its fastest run was slower than the slowest <code>reactive</code> run.</p>
+<p>The prior hypothesis held that this cost would be nearly fixed per mission rather than a percentage. The data are compatible with it: from the shortest to the longest scenario the route grows by a factor of 3.3 and the time difference by only 1.3. If the pattern holds, the cost weighs heavily on short missions and dilutes on long ones. With a single scenario per environment, and environments that differ in more than length, this is a description and not a law.</p>
+<h3 id="51-the-prediction-was-right-for-the-wrong-reason">5.1 The prediction was right for the wrong reason</h3>
+<p>The hypothesis also proposed a cause: the number of queries multiplied by the time each one takes. <strong>That part turned out to be false.</strong> The network answers in 104 to 125 ms from its own thread, and the drone never stops to wait for it.</p>
+<p>The time goes to two places. One is the sub-goals the layer proposes even when the route is clear: on the empty plane, where there are no obstacles, it diverted the drone in 27% of the queries and the path was 17% longer. The other is a governor that lowers the speed when visual evidence is missing or after a maneuver, and that was active in 27 to 43% of the cycles. The design does not allow the cost to be split between them.</p>
+<p>To make this architecture cheaper, speeding up the model does not help. What is needed is a better decision about when to divert and when to slow down.</p>
+<h2 id="6-with-obstacles-what-matters-is-getting-out">6. With obstacles, what matters is getting out</h2>
+<p>Table 4 shows who arrives when the route is obstructed.</p>
+<div class="tabla"><p class="epigrafe"><strong>Table 4.</strong> Missions completed, out of 10, in the obstructed scenarios.</p><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th style="text-align: right;"><code>depth2loop</code></th>
+<th style="text-align: right;"><code>fsm:depth</code></th>
+<th style="text-align: right;"><code>fsm:blind</code></th>
+<th style="text-align: right;"><code>reactive</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tree-lined corridor</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td>Frontal block</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td>City-block detour</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the tree-lined corridor and the frontal block, <code>reactive</code> got stuck in all 20 runs and exhausted the 20-minute limit. The other three arms completed between 5 and 9 out of 10. This is the firmest result of the work.</p>
+<p>It would be easy to credit deliberation or depth, but the <code>fsm:blind</code> column rules that out. <strong>That arm has no deliberative layer and uses depth in no decision, and it completed 18 of those 20 missions.</strong> When it gets stuck, it climbs without looking.</p>
+<p>The direct comparison points the same way. Between the two state machines, which differ only in how they get out of a stall, the one that looks with depth was no better in these two scenarios: δ on SPL was −0.49 and −0.40, in favor of the blind one, although without statistical significance.</p>
+<p>What the three arms that arrive have in common, and the one that does not lacks, is avoidance based on optical flow and <strong>some way of getting out of a stall, however crude</strong>. The experiment does not separate how much each of those two abilities contributes.</p>
+<p>The city-block detour qualifies the conclusion. Among buildings 50 to 100 m tall, climbing no longer clears the obstacle, and <code>fsm:blind</code> fell to 5 of 10 against 9 of 10 for the version with depth. The difference is not significant, but it goes in the expected direction: a blind escape works as long as the environment forgives.</p>
+<h3 id="61-zero-collisions-does-not-mean-safe-flight">6.1 &ldquo;Zero collisions&rdquo; does not mean safe flight</h3>
+<p>The simulator recorded no collisions in the 210 flights. But its detector sees neither brushing against foliage nor a drone resting on a ledge. Of the 23 missions that failed in the arms with avoidance, <strong>21 ended with the drone resting on or embedded in the geometry</strong>, and in the scenarios with vegetation and façades the minimum distance fell to between 10 and 25 cm.</p>
+<p>The safety of this system, then, has not been measured. We report it this way because the indicator, on its own, would lead to the opposite conclusion.</p>
+<h2 id="7-the-advantage-of-deliberating-is-not-established">7. The advantage of deliberating is not established</h2>
+<p>The central hypothesis was that, with an obstructed route, <code>depth2loop</code> would outperform the state machine. Figure 3 shows the nine planned comparisons.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" role="img" font-family="Inter, Arial, Helvetica, sans-serif"><title>Nine SPL comparisons under obstruction: three are significant, all three in favor of depth2loop; in the frontal block the intervals cross zero</title><rect width="820" height="470" fill="#FFFFFF"/><line x1="290.0" y1="46" x2="290.0" y2="412" stroke="#E3E5E9"/><text x="290.0" y="432" font-size="12" fill="#5B616B" text-anchor="middle" font-weight="400">−1</text><line x1="402.5" y1="46" x2="402.5" y2="412" stroke="#E3E5E9"/><text x="402.5" y="432" font-size="12" fill="#5B616B" text-anchor="middle" font-weight="400">−0.5</text><line x1="515.0" y1="46" x2="515.0" y2="412" stroke="#5B616B"/><text x="515.0" y="432" font-size="12" fill="#5B616B" text-anchor="middle" font-weight="400">0</text><line x1="627.5" y1="46" x2="627.5" y2="412" stroke="#E3E5E9"/><text x="627.5" y="432" font-size="12" fill="#5B616B" text-anchor="middle" font-weight="400">0.5</text><line x1="740.0" y1="46" x2="740.0" y2="412" stroke="#E3E5E9"/><text x="740.0" y="432" font-size="12" fill="#5B616B" text-anchor="middle" font-weight="400">1</text><text x="290.0" y="454" font-size="12" fill="#5B616B" text-anchor="start" font-weight="400">← second is better</text><text x="740.0" y="454" font-size="12" fill="#5B616B" text-anchor="end" font-weight="400">first is better →</text><text x="515.0" y="454" font-size="13" fill="#5B616B" text-anchor="middle" font-weight="400">Cliff's δ</text><circle cx="26" cy="20" r="6" fill="#0F29A2"/><text x="38" y="25" font-size="13" fill="#5B616B" text-anchor="start" font-weight="400">Significant after Bonferroni</text><circle cx="252" cy="20" r="6" fill="#FFFFFF" stroke="#8A8F98" stroke-width="2"/><text x="264" y="25" font-size="13" fill="#5B616B" text-anchor="start" font-weight="400">Not significant</text><text x="20" y="63" font-size="13" fill="#1F2328" text-anchor="start" font-weight="600">Tree-lined corridor</text><text x="266" y="91" font-size="13" fill="#1F2328" text-anchor="end" font-weight="400">depth2loop vs. fsm:blind</text><line x1="578.0" y1="86" x2="740.0" y2="86" stroke="#8A8F98" stroke-width="2"/><circle cx="679.2" cy="86" r="6" fill="#FFFFFF" stroke="#8A8F98" stroke-width="2"/><text x="762" y="91" font-size="13" fill="#1F2328" text-anchor="start" font-weight="400">+0.73</text><text x="266" y="119" font-size="13" fill="#1F2328" text-anchor="end" font-weight="400">fsm:depth vs. fsm:blind</text><line x1="312.5" y1="114" x2="515.0" y2="114" stroke="#8A8F98" stroke-width="2"/><circle cx="404.8" cy="114" r="6" fill="#FFFFFF" stroke="#8A8F98" stroke-width="2"/><text x="762" y="119" font-size="13" fill="#1F2328" text-anchor="start" font-weight="400">−0.49</text><text x="266" y="147" font-size="13" fill="#1F2328" text-anchor="end" font-weight="400">depth2loop vs. fsm:depth</text><line x1="605.0" y1="142" x2="740.0" y2="142" stroke="#0F29A2" stroke-width="2"/><circle cx="697.2" cy="142" r="6" fill="#0F29A2" stroke="#0F29A2" stroke-width="2"/><text x="762" y="147" font-size="13" fill="#1F2328" text-anchor="start" font-weight="600">+0.81</text><text x="20" y="187" font-size="13" fill="#1F2328" text-anchor="start" font-weight="600">Frontal block</text><text x="266" y="215" font-size="13" fill="#1F2328" text-anchor="end" font-weight="400">depth2loop vs. fsm:blind</text><line x1="398.0" y1="210" x2="654.5" y2="210" stroke="#8A8F98" stroke-width="2"/><circle cx="526.2" cy="210" r="6" fill="#FFFFFF" stroke="#8A8F98" stroke-width="2"/><text x="762" y="215" font-size="13" fill="#1F2328" text-anchor="start" font-weight="400">+0.05</text><text x="266" y="243" font-size="13" fill="#1F2328" text-anchor="end" font-weight="400">fsm:depth vs. fsm:blind</text><line x1="330.5" y1="238" x2="542.0" y2="238" stroke="#8A8F98" stroke-width="2"/><circle cx="425.0" cy="238" r="6" fill="#FFFFFF" stroke="#8A8F98" stroke-width="2"/><text x="762" y="243" font-size="13" fill="#1F2328" text-anchor="start" font-weight="400">−0.40</text><text x="266" y="271" font-size="13" fill="#1F2328" text-anchor="end" font-weight="400">depth2loop vs. fsm:depth</text><line x1="398.0" y1="266" x2="663.5" y2="266" stroke="#8A8F98" stroke-width="2"/><circle cx="537.5" cy="266" r="6" fill="#FFFFFF" stroke="#8A8F98" stroke-width="2"/><text x="762" y="271" font-size="13" fill="#1F2328" text-anchor="start" font-weight="400">+0.10</text><text x="20" y="311" font-size="13" fill="#1F2328" text-anchor="start" font-weight="600">City-block detour</text><text x="266" y="339" font-size="13" fill="#1F2328" text-anchor="end" font-weight="400">depth2loop vs. fsm:blind</text><line x1="740.0" y1="334" x2="740.0" y2="334" stroke="#0F29A2" stroke-width="2"/><circle cx="740.0" cy="334" r="6" fill="#0F29A2" stroke="#0F29A2" stroke-width="2"/><text x="762" y="339" font-size="13" fill="#1F2328" text-anchor="start" font-weight="600">+1.00</text><text x="266" y="367" font-size="13" fill="#1F2328" text-anchor="end" font-weight="400">fsm:depth vs. fsm:blind</text><line x1="481.2" y1="362" x2="704.0" y2="362" stroke="#8A8F98" stroke-width="2"/><circle cx="602.8" cy="362" r="6" fill="#FFFFFF" stroke="#8A8F98" stroke-width="2"/><text x="762" y="367" font-size="13" fill="#1F2328" text-anchor="start" font-weight="400">+0.39</text><text x="266" y="395" font-size="13" fill="#1F2328" text-anchor="end" font-weight="400">depth2loop vs. fsm:depth</text><line x1="740.0" y1="390" x2="740.0" y2="390" stroke="#0F29A2" stroke-width="2"/><circle cx="740.0" cy="390" r="6" fill="#0F29A2" stroke="#0F29A2" stroke-width="2"/><text x="762" y="395" font-size="13" fill="#1F2328" text-anchor="start" font-weight="600">+1.00</text></svg>
+<figcaption><strong>Figure 3.</strong> Cliff&rsquo;s δ on SPL, with 95% bootstrap intervals. Ten runs per arm. Three comparisons are significant: <code>depth2loop</code> against <code>fsm:depth</code> in the tree-lined corridor and against both state machines in the city-block detour.</figcaption></figure>
+<p>At first sight the hypothesis holds in two of three scenarios: <code>depth2loop</code> beats <code>fsm:depth</code> in the tree-lined corridor (δ = +0.81) and both state machines in the city-block detour (δ = +1.00). No state machine beats it in any case. Even so, <strong>the advantage cannot be attributed to the deliberative layer</strong>, for four reasons:</p>
+<ol>
+<li><strong>The rival was handicapped.</strong> Analysis of the flights revealed two defects in the implementation of the state machine. It counted the initial climb as lack of progress, declared itself stalled right after takeoff and left in another direction. And above 30 m, each attempt to escape upward became a turn that took it off the route. Both make it slower and more prone to failure, and the data do not allow us to estimate by how much. Every comparison against it is biased in favor of <code>depth2loop</code>.</li>
+<li><strong>Where it should have helped most, it did not.</strong> The frontal block was the clearest case for an intelligent detour. There was no difference in SPL there, and <code>depth2loop</code> completed 5 missions of 10, fewer than either state machine.</li>
+<li><strong>In the city-block detour, the obstruction was already solved.</strong> The route plan, common to all arms, went around the only blocked leg, to the point that <code>reactive</code> completed all 10 missions.</li>
+<li><strong>The decisive comparison is missing.</strong> No arm flies <code>depth2loop</code> without its deliberative layer. That arm also has other rules the state machine lacks, such as reacting when the accelerometer detects a contact. The contribution of each part cannot be separated.</li>
+</ol>
+<h3 id="71-what-the-sub-goals-did">7.1 What the sub-goals did</h3>
+<p>There is a more direct measurement: how far the drone advances toward its destination in the 20 s following each answer from the layer (Table 5).</p>
+<div class="tabla"><p class="epigrafe"><strong>Table 5.</strong> Progress toward the destination 20 s after each answer.</p><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th style="text-align: right;">After a sub-goal</th>
+<th style="text-align: right;">After &ldquo;the direct path is clear&rdquo;</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tree-lined corridor</td>
+<td style="text-align: right;">20.3 m</td>
+<td style="text-align: right;">14.1 m</td>
+</tr>
+<tr>
+<td>Frontal block</td>
+<td style="text-align: right;">12.0 m</td>
+<td style="text-align: right;">15.7 m</td>
+</tr>
+<tr>
+<td>City-block detour</td>
+<td style="text-align: right;">18.5 m</td>
+<td style="text-align: right;">19.0 m</td>
+</tr>
+</tbody>
+</table></div>
+<p>The layer does not always give the same answer: under obstruction it declared the direct path clear in two thirds to three quarters of the queries, and proposed detours in almost all the rest. But those detours are associated with more progress only in the tree-lined corridor. In the frontal block, with less. The comparison is unfair to the layer, because sub-goals appear precisely where the path is blocked. It does not show that the layer helps.</p>
+<p>Nor was the third hypothesis confirmed, that the effect of deliberating relative to the state machine would change sign: harmful on clear routes and favorable with obstacles. <code>depth2loop</code> won or tied in all six scenarios, including the clear ones, where it was expected to lose. The most likely reason is, once again, the rival&rsquo;s defects.</p>
+<p>The correct conclusion is not that deliberation is useless, but that <strong>this experiment cannot tell</strong>. A less careful analysis would have reported the opposite: two scenarios out of three, large effects, and corrected p-values as low as 0.0002.</p>
+<h2 id="8-what-is-validated-on-the-ground-may-not-fly">8. What is validated on the ground may not fly</h2>
+<p>The time-to-collision estimator was validated before the flights, on three guided runs: an approach to a façade, a stretch between buildings, and turns in place. For detecting a collision within 1, 2 or 3 seconds, AUC was <strong>0.96 to 0.97</strong>, although it fell to between 0.85 and 0.93 in the frontal approach, the most dangerous case.</p>
+<p>That validation already held a lesson. The linear correlation between estimated and true time was null (Pearson −0.03), while the rank correlation was moderate (Spearman 0.53). The estimator <strong>ranks risk but does not time it</strong>: it knows that one sector is more dangerous than another, not that 3.2 seconds remain. Ranking is enough to decide when to evade, as long as thresholds are set from data and not read as seconds.</p>
+<p>In flight, it was another story. We compared what the system believed it saw with the true distance at 11,642 instants of the <code>depth2loop</code> flights. With an obstacle closer than 5 m, the central sector was marked blocked 23% of the time. <strong>Without an obstacle, 17%.</strong> Perception that looked almost perfect on the ground did little better than chance in the air.</p>
+<p>The two measurements do not use the same label, and in flight foliage predominates, which is a hard case. Even so, the gap is too large to be put down to that alone. We identified three differences between what was validated and what flew:</p>
+<ul>
+<li>An internal check in the estimator had its sign inverted, which kept TTC confidence low almost all the time.</li>
+<li>The thresholds were calibrated on images 320 pixels wide and used on images 640 pixels wide.</li>
+<li>The estimator is suppressed during turns, and a drone that dodges turns a lot: in the arms that maneuver, perception was fresh in only 37 to 41% of the cycles.</li>
+</ul>
+<p>The natural thought is that fixing the sign would be enough. We tried it, offline, on three recorded runs. Obstacle detection rose from 0.20 to 0.37, but false alarms rose with it, from 0.27 to 0.38. <strong>More evasions, with no better judgment.</strong> The error was real, but it was not the explanation.</p>
+<p>This finding also changes the reading of Section 6. If perception discriminated so little in flight, then the fact that the arms with avoidance complete their missions is probably due less to seeing well than to being able to get unstuck.</p>
+<p>The recommendation is general: an AUC obtained on controlled runs describes those runs. Before trusting it, it must be measured again on the data the complete system produces when it decides for itself, because its own maneuvers change what the camera sees.</p>
+<h2 id="9-failures-that-give-no-warning">9. Failures that give no warning</h2>
+<p>When a system includes a language model, suspicion tends to fall on the model: that it makes things up, reasons badly, or answers in an invalid format. In this project, the hardest failures to find lay <strong>in the interfaces: in what one component delivers and how the next one interprets it</strong>. They occurred during development, in diagnostic runs prior to the 210 flights, and are documented as cases, without measuring their frequency. They fall into six families (Table 6).</p>
+<div class="tabla"><p class="epigrafe"><strong>Table 6.</strong> Families of interface failures.</p><table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>What happened</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Empty read as clear</td>
+<td>Perception without data returned an empty list and control understood &ldquo;there are no obstacles&rdquo;</td>
+<td>Flying blind</td>
+</tr>
+<tr>
+<td>Misaligned images</td>
+<td>Frames arrived repeated or from another moment</td>
+<td>Wrongly inferred motion</td>
+</tr>
+<tr>
+<td>Wrong scale</td>
+<td>A normalization factor of 1/8 was missing</td>
+<td>Obstacles everywhere</td>
+</tr>
+<tr>
+<td>Discarded state</td>
+<td>The graph library silently dropped undeclared variables</td>
+<td>Accumulated climb of about 356 m</td>
+</tr>
+<tr>
+<td>Degraded sensors</td>
+<td>Swapped color channels; attitude always at zero</td>
+<td>Decisions on corrupt data</td>
+</tr>
+<tr>
+<td>Answer wrongly executed</td>
+<td>The VLM&rsquo;s answer was interpreted in another reference frame, or not read</td>
+<td>Maneuvers contrary or unrelated to what the model said</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last family illustrates the problem well. In one case, the model indicated that the heading toward the destination was clear, and the drone turned the other way: the images were labeled with absolute heading and the program read that number as a relative angle. In another, the code looked in the answer for a field that did not exist and, not finding it, used a default value. Every answer ended in the same command, evade right, regardless of what the model had said.</p>
+<p><strong>None of these failures raised an error.</strong> The model returned valid JSON, the program carried on, and the drone flew. Aggregate indicators did not reveal them either; in that period they recorded 75 to 80% of stalls as &ldquo;resolved&rdquo;, in flights that never reached their destination.</p>
+<h3 id="91-the-interface-prevented-evaluating-the-model">9.1 The interface prevented evaluating the model</h3>
+<p>The most serious consequence was for knowledge, not for flight. While the interface distorted the answers, every bad result had a ready explanation that was not the model. One bug was fixed, a rule was added to compensate for another, and the underlying question, whether the model discriminates at all, remained unanswered. As many as six layers of rules piled up on top of the model&rsquo;s decision. When their effect was measured, none brought the drone closer to its destination.</p>
+<p>Only with the interface fixed and a bench with independent labels did the result of Section 3 appear. The ultimate limit was the model&rsquo;s ability; the interface had kept it from being seen.</p>
+<h3 id="92-what-did-help-find-them">9.2 What did help find them</h3>
+<p>Four practices worked:</p>
+<ol>
+<li><strong>Distinguish &ldquo;there is none&rdquo; from &ldquo;I don&rsquo;t know&rdquo;.</strong> Perception returns an object that states whether it has evidence, and no component may read its absence as free space. It is, in software, the classic warning from statistics: absence of evidence is not evidence of absence (<a href="#ref-altman-1995">Altman and Bland, 1995</a>).</li>
+<li><strong>Store exactly what the model received.</strong> The color swap was discovered by looking at the images sent, not the ones captured.</li>
+<li><strong>Reject instead of filling in.</strong> If an answer does not satisfy the schema, it produces no action. A default value turns an error into a command.</li>
+<li><strong>Test the assembled system.</strong> The discarded variables disappeared only with the compiled graph; the tests of each part in isolation passed.</li>
+</ol>
+<h2 id="10-takeaways-for-system-designers">10. Takeaways for system designers</h2>
+<p><strong>Choose the tool by the question.</strong> If the decision depends on a distance, use a model that produces distances. A small VLM can be useful where the decision depends on recognizing something. Being more general did not make it better at the specific task, and it did make it ten times slower.</p>
+<p><strong>Measure the source before letting it decide.</strong> A bench with reference labels costs far less than a flight campaign and answers something flights cannot: whether the component knows how to answer what it is asked. Two checks proved revealing: comparing the answer with the one it would give without looking at the image, and putting the same question to another source to confirm that it has an answer.</p>
+<p><strong>Start with the emergency exit.</strong> Before adding intelligence to choose the best path, make sure the system can get unstuck. In two of three scenarios, simple avoidance with an elementary escape completed 9 missions out of 10 where the controller with neither completed 0.</p>
+<p><strong>Give the rival the same care as your own system.</strong> The main limitation of this work is a baseline with defects, detected once the flights had been made. A weak reference does not invalidate what was measured, but it leaves the most interesting question unanswered.</p>
+<p><strong>Include the missing arm.</strong> To claim that a component contributes, the system must be run without it.</p>
+<h2 id="11-limitations">11. Limitations</h2>
+<p>In addition to those already noted, the following should be kept in mind:</p>
+<ul>
+<li><strong>Everything is simulation.</strong> The simulated dynamics were compared with telemetry from commercial drones and proved more agile and less damped than the real ones; that gap was not corrected. There were no hardware flights.</li>
+<li><strong>The images are synthetic.</strong> The depth network was evaluated on the same render its labels come from, and may perform worse with a real camera.</li>
+<li><strong>Repetitions are not independent samples of the world.</strong> The 10 runs of each arm start from the same position, in the same simulator session. The intervals describe the variability of that session, not that of other routes or cities.</li>
+<li><strong>There is one scenario per type of difficulty.</strong> Until replicated, each effect is a property of that geometry.</li>
+<li><strong>Power is limited.</strong> With 10 runs, a large effect may fail to reach significance. This happened with <code>depth2loop</code> against <code>fsm:blind</code> in the tree-lined corridor (δ = +0.73, corrected p = 0.071). &ldquo;Not significant&rdquo; reads here as &ldquo;not detected&rdquo;, not as &ldquo;nonexistent&rdquo;.</li>
+<li><strong>Times on clear routes count only completed missions</strong>, so they do not penalize failures.</li>
+</ul>
+<h2 id="12-what-comes-next">12. What comes next</h2>
+<p>The immediate step is to close the question left open: fix the state machine, repeat the comparisons and add a <code>depth2loop</code> arm without the deliberative layer. Also, fly the obstructed scenarios with and without the route plan, and measure contacts with a detector that sees foliage.</p>
+<p>For the VLM there are two paths. One is to repeat the bench with other models, including some that do not fit on board today, to learn whether the limit lies in size, quantization or the task. The other is fine-tuning on the more than 7,500 queries recorded in the obstructed flights, which can be labeled automatically with the simulator&rsquo;s depth. After that comes the transfer to an onboard computer and a real quadrotor.</p>
+<h2 id="13-conclusion">13. Conclusion</h2>
+<p>A 1.6 B-parameter VLM, on board and without fine-tuning, was of no use for deciding where to fly: it answered in perfect format and with no useful relation to the scene. A depth network 64 times smaller answered the same question from the same images. The VLM showed signal elsewhere, recognizing on a map what lies beneath a route, though still without a demonstrated net improvement.</p>
+<p>In flight, deliberation cost time when it was not needed, and it could not be shown to help when it was. What separated completing the mission from getting stuck was more modest: avoiding obstacles and having a way out.</p>
+<p>The negative results of this work share an origin. In each case there was an indicator that said otherwise: well-formed answers, &ldquo;resolved&rdquo; stalls, zero collisions, an AUC of 0.96, significant differences. What made it possible to read them correctly was having an independent reference to compare them with. <strong>In a system that combines classical control and learned models, auditing what happens between components is a condition for being able to say anything about any one of them.</strong></p>
+<h2 id="author-contributions">Author contributions</h2>
+<p>Jorge Enrique Nicolau designed and built the system, ran the experiments and the analysis, and wrote the paper. Ezequiel Nuske supervised the research, reviewed the work and challenged its claims.</p>
+<h2 id="data-and-code">Data and code</h2>
+<ul>
+<li><strong>Data from the 210 flights</strong> (on Google Drive, no DOI yet): <a href="https://bit.ly/dlm-data">bit.ly/dlm-data</a></li>
+<li><strong>Six selected flights</strong> (with DOI): <a href="https://doi.org/10.57967/hf/12470">doi.org/10.57967/hf/12470</a></li>
+<li><strong>Simulation environments</strong>: <a href="https://bit.ly/dlm-ueenv">bit.ly/dlm-ueenv</a></li>
+<li><strong>Code and notebooks</strong>: <a href="https://github.com/georgsmeinung/dronelm">github.com/georgsmeinung/dronelm</a>. NB1 reproduces the flight analysis and NB5 the test-bench analysis.</li>
+<li><strong>Flights to watch in the browser</strong>: <a href="https://jorgenicolau.ar/dronelm/vuelos/">jorgenicolau.ar/dronelm/vuelos</a></li>
+<li><strong>Details in the full report (in Spanish)</strong>: <a href="https://jorgenicolau.ar/dronelm/informe/10-METODOLOGIA-EXPERIMENTAL.html">methodology</a>, <a href="https://jorgenicolau.ar/dronelm/informe/11-RESULTADOS.html">results</a>, <a href="https://jorgenicolau.ar/dronelm/informe/07-ESTIMACION-TTC.html">TTC validation</a>, <a href="https://jorgenicolau.ar/dronelm/informe/09-MODOS-DE-FALLA-LLM.html">failure modes</a> and <a href="https://jorgenicolau.ar/dronelm/informe/12-CONCLUSIONES.html">conclusions</a></li>
+</ul>
+<p>In the code and data, <code>depth2loop</code> appears as <code>slm</code>, a name inherited from the versions in which the slow loop queried the VLM. The six scenarios of Section 2.3 are, in order, <code>minisim_clear</code>, <code>citysim_clear</code>, <code>townsim_clear</code>, <code>townsim_ini</code>, <code>townsim_calib_cruce_frontal</code> and <code>citysim_pilot</code>.</p>
+<h2 id="references">References</h2>
+<p><a id="ref-altman-1995" class="ref-anchor"></a>Altman, D. G., &amp; Bland, J. M. (1995). Statistics notes: Absence of evidence is not evidence of absence. <em>BMJ</em>, <em>311</em>(7003), 485. <a href="https://doi.org/10.1136/bmj.311.7003.485">https://doi.org/10.1136/bmj.311.7003.485</a></p>
+<p><a id="ref-anderson-2018" class="ref-anchor"></a>Anderson, P., Chang, A., Chaplot, D. S., Dosovitskiy, A., Gupta, S., Koltun, V., Kosecka, J., Malik, J., Mottaghi, R., Savva, M., &amp; Zamir, A. R. (2018). <em>On Evaluation of Embodied Navigation Agents</em>. arXiv:1807.06757. <a href="https://arxiv.org/abs/1807.06757">https://arxiv.org/abs/1807.06757</a></p>
+<p><a id="ref-cliff-1993" class="ref-anchor"></a>Cliff, N. (1993). Dominance statistics: Ordinal analyses to answer ordinal questions. <em>Psychological Bulletin</em>, <em>114</em>(3), 494-509. <a href="https://doi.org/10.1037/0033-2909.114.3.494">https://doi.org/10.1037/0033-2909.114.3.494</a></p>
+<p><a id="ref-fawcett-2006" class="ref-anchor"></a>Fawcett, T. (2006). An introduction to ROC analysis. <em>Pattern Recognition Letters</em>, <em>27</em>(8), 861-874. <a href="https://doi.org/10.1016/j.patrec.2005.10.010">https://doi.org/10.1016/j.patrec.2005.10.010</a></p>
+<p><a id="ref-gat-1998" class="ref-anchor"></a>Gat, E. (1998). On three-layer architectures. In D. Kortenkamp, R. P. Bonasso, &amp; R. Murphy (Eds.), <em>Artificial Intelligence and Mobile Robots: Case Studies of Successful Robot Systems</em> (pp. 195-210). AAAI Press / MIT Press. <a href="https://u.cs.biu.ac.il/~kaminkg/teach/current/intsys/readings/on-three-layer-arch-tla-1998.pdf">https://u.cs.biu.ac.il/~kaminkg/teach/current/intsys/readings/on-three-layer-arch-tla-1998.pdf</a></p>
+<p><a id="ref-jansen-2023" class="ref-anchor"></a>Jansen, W., Verreycken, E., Schenck, A., Blanquart, J.-E., Verhulst, C., Huebel, N., &amp; Steckel, J. (2023). <em>Cosys-AirSim: A Real-Time Simulation Framework Expanded for Complex Industrial Applications</em>. <a href="https://arxiv.org/abs/2303.13381">https://arxiv.org/abs/2303.13381</a></p>
+<p><a id="ref-lee-1976" class="ref-anchor"></a>Lee, D. N. (1976). A theory of visual control of braking based on information about time-to-collision. <em>Perception</em>, <em>5</em>(4), 437-459. <a href="https://doi.org/10.1068/p050437">https://doi.org/10.1068/p050437</a></p>
+<p><a id="ref-longuet-higgins-1980" class="ref-anchor"></a>Longuet-Higgins, H. C., &amp; Prazdny, K. (1980). The interpretation of a moving retinal image. <em>Proceedings of the Royal Society of London. Series B. Biological Sciences</em>, <em>208</em>(1173), 385-397. <a href="https://doi.org/10.1098/rspb.1980.0057">https://doi.org/10.1098/rspb.1980.0057</a></p>
+<p><a id="ref-saxena-2025" class="ref-anchor"></a>Saxena, P., Raghuvanshi, N., &amp; Goveas, N. (2025). <em>UAV-VLN: End-to-End Vision Language guided Navigation for UAVs</em>. <a href="https://arxiv.org/abs/2504.21432">https://arxiv.org/abs/2504.21432</a></p>
+<p><a id="ref-sun-2026" class="ref-anchor"></a>Sun, X., Si, W., Ni, W., Li, Y., Wu, D., Xie, F., Guan, R., Xu, H.-Y., Ding, H., &amp; Wu, Y. (2026). <em>AutoFly: Vision-Language-Action model for UAV autonomous navigation in the wild</em>. arXiv:2602.09657. <a href="https://arxiv.org/abs/2602.09657">https://arxiv.org/abs/2602.09657</a></p>
+<p><a id="ref-tian-2025" class="ref-anchor"></a>Tian, Y., Lin, F., Li, Y., Zhang, T., Zhang, Q., Fu, X., Huang, J., Dai, X., Wang, Y., Tian, C., Li, B., Lv, Y., Kovács, L., &amp; Wang, F.-Y. (2025). UAVs meet LLMs: Overviews and perspectives toward agentic low-altitude mobility. <em>Information Fusion</em>. arXiv:2501.02341. <a href="https://arxiv.org/abs/2501.02341">https://arxiv.org/abs/2501.02341</a></p>
+<p><a id="ref-vemprala-2023" class="ref-anchor"></a>Vemprala, S., Bonatti, R., Bucker, A., &amp; Kapoor, A. (2023). <em>ChatGPT for robotics: Design principles and model abilities</em>. arXiv:2306.17582. <a href="https://arxiv.org/abs/2306.17582">https://arxiv.org/abs/2306.17582</a></p>
+<p><a id="ref-yang-2024" class="ref-anchor"></a>Yang, L., Kang, B., Huang, Z., Zhao, Z., Xu, X., Feng, J., &amp; Zhao, H. (2024). Depth Anything V2. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, <em>37</em>. arXiv:2406.09414. <a href="https://arxiv.org/abs/2406.09414">https://arxiv.org/abs/2406.09414</a>. Code and models: <a href="https://github.com/DepthAnything/Depth-Anything-V2">https://github.com/DepthAnything/Depth-Anything-V2</a></p>
+</main>
+</body>
+</html>

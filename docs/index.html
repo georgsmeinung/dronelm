@@ -25,6 +25,7 @@
         <a href="grafo-de-control.html">Grafo de control</a>
         <a href="explorador.html">Explorador 3D</a>
         <a href="informe/00-COVER.html">Informe</a>
+        <a href="publicacion/index.html">Publicación</a>
         <a class="out" href="https://github.com/georgsmeinung/dronelm" target="_blank" rel="noopener">GitHub</a>
         <a href="defensa-tesis-dronelm.pdf">Presentación</a>
       </nav>
@@ -50,6 +51,7 @@
           <li><a href="#cuadernos">Cuadernos de Cálculo</a></li>
           <li><a href="#instalacion">Instalación y Uso</a></li>
           <li><a href="#informe">Informe de Tesis</a></li>
+          <li><a href="#publicacion">Publicación</a></li>
         </ul>
     </div>
   </nav>
@@ -1176,6 +1178,27 @@ python -m uvicorn webdcs.main:app --reload</code></pre>
         <p style="margin-top:1rem;font-size:0.875rem;color:var(--text-muted,#888);">Para regenerar: <code>.\informe\build.ps1</code> desde la raíz del repositorio.</p>
       </section>
 
+      <!-- Publicación resumida -->
+      <section id="publicacion">
+        <h2>Publicación</h2>
+        <p>Versión resumida de la tesis, centrada en los hallazgos, con Ezequiel Nuske como coautor. Está completa en español y en inglés.</p>
+        <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+          <div class="card" style="text-align:center;">
+            <h4>Español</h4>
+            <p>Reconocer no es medir: qué puede y qué no puede decidir un modelo de visión-lenguaje pequeño en un dron.</p>
+            <a href="publicacion/index.html" class="badge-pill badge-teal" style="display:inline-block;margin-top:8px;">Leer (HTML)</a>
+            <a href="publicacion/dronelm-hallazgos.pdf" class="badge-pill badge-blue" style="display:inline-block;margin-top:8px;">Descargar PDF</a>
+          </div>
+          <div class="card" style="text-align:center;">
+            <h4>Inglés</h4>
+            <p lang="en">Recognizing Is Not Measuring: What a Small Vision-Language Model Can and Cannot Decide on a Drone.</p>
+            <a href="publicacion/en.html" class="badge-pill badge-teal" style="display:inline-block;margin-top:8px;">Leer (HTML)</a>
+            <a href="publicacion/dronelm-findings.pdf" class="badge-pill badge-blue" style="display:inline-block;margin-top:8px;">Descargar PDF</a>
+          </div>
+        </div>
+        <p style="margin-top:1rem;font-size:0.875rem;color:var(--text-muted,#888);">Para regenerar: <code>python publicacion/build.py</code> desde la raíz del repositorio.</p>
+      </section>
+
   </main>
 
   <footer class="footer">
@@ -1190,6 +1213,8 @@ python -m uvicorn webdcs.main:app --reload</code></pre>
         <a class="nav-page" href="explorador.html">Explorador interactivo (3D)</a>
         <a class="nav-page" href="informe/00-COVER.html">Informe de Tesis (HTML)</a>
         <a class="nav-page" href="informe/tesis-dronelm.pdf">Informe de Tesis (PDF)</a>
+        <a class="nav-page" href="publicacion/index.html">Publicación resumida (español)</a>
+        <a class="nav-page" href="publicacion/en.html">Publicación resumida (inglés)</a>
         <a class="nav-page" href="https://github.com/georgsmeinung/dronelm" target="_blank" rel="noopener">Repositorio en GitHub</a>
       </nav>
     </div>
